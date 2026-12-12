@@ -1,0 +1,2564 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_tr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'generated/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('tr'),
+  ];
+
+  /// No description provided for @appTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'G-TECH'**
+  String get appTitle;
+
+  /// No description provided for @appSubtitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Akıllı Kör Nokta Algılama ve Risk Uyarı Sistemi'**
+  String get appSubtitle;
+
+  /// No description provided for @teamName.
+  ///
+  /// In tr, this message translates to:
+  /// **'G-TECH DENEYAP Teknoloji Takımı'**
+  String get teamName;
+
+  /// No description provided for @researchBadge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araştırma prototipi'**
+  String get researchBadge;
+
+  /// No description provided for @researchDisclaimer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu uygulama eğitim ve araştırma prototipidir. Sertifikalı bir güvenlik sistemi değildir; gerçek trafikte güvenlik amacıyla kullanılmamalıdır.'**
+  String get researchDisclaimer;
+
+  /// No description provided for @ok.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tamam'**
+  String get ok;
+
+  /// No description provided for @cancel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Vazgeç'**
+  String get cancel;
+
+  /// No description provided for @save.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydet'**
+  String get save;
+
+  /// No description provided for @delete.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sil'**
+  String get delete;
+
+  /// No description provided for @edit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenle'**
+  String get edit;
+
+  /// No description provided for @duplicate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kopyala'**
+  String get duplicate;
+
+  /// No description provided for @close.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapat'**
+  String get close;
+
+  /// No description provided for @start.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başlat'**
+  String get start;
+
+  /// No description provided for @stop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durdur'**
+  String get stop;
+
+  /// No description provided for @pause.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklat'**
+  String get pause;
+
+  /// No description provided for @resume.
+  ///
+  /// In tr, this message translates to:
+  /// **'Devam et'**
+  String get resume;
+
+  /// No description provided for @reset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıfırla'**
+  String get reset;
+
+  /// No description provided for @stepOnce.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adım at'**
+  String get stepOnce;
+
+  /// No description provided for @next.
+  ///
+  /// In tr, this message translates to:
+  /// **'İleri'**
+  String get next;
+
+  /// No description provided for @back.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri'**
+  String get back;
+
+  /// No description provided for @done.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bitti'**
+  String get done;
+
+  /// No description provided for @add.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekle'**
+  String get add;
+
+  /// No description provided for @remove.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldır'**
+  String get remove;
+
+  /// No description provided for @exportAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dışa aktar'**
+  String get exportAction;
+
+  /// No description provided for @importAction.
+  ///
+  /// In tr, this message translates to:
+  /// **'İçe al'**
+  String get importAction;
+
+  /// No description provided for @share.
+  ///
+  /// In tr, this message translates to:
+  /// **'Paylaş'**
+  String get share;
+
+  /// No description provided for @select.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seç'**
+  String get select;
+
+  /// No description provided for @active.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etkin'**
+  String get active;
+
+  /// No description provided for @all.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get all;
+
+  /// No description provided for @details.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayrıntılar'**
+  String get details;
+
+  /// No description provided for @noData.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri yok'**
+  String get noData;
+
+  /// No description provided for @notMeasured.
+  ///
+  /// In tr, this message translates to:
+  /// **'ölçülmedi'**
+  String get notMeasured;
+
+  /// No description provided for @unknown.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilinmiyor'**
+  String get unknown;
+
+  /// No description provided for @syntheticTag.
+  ///
+  /// In tr, this message translates to:
+  /// **'SENTETİK'**
+  String get syntheticTag;
+
+  /// No description provided for @realTag.
+  ///
+  /// In tr, this message translates to:
+  /// **'GERÇEK'**
+  String get realTag;
+
+  /// No description provided for @sampleTag.
+  ///
+  /// In tr, this message translates to:
+  /// **'ÖRNEK'**
+  String get sampleTag;
+
+  /// No description provided for @experimentalTag.
+  ///
+  /// In tr, this message translates to:
+  /// **'DENEYSEL'**
+  String get experimentalTag;
+
+  /// No description provided for @estimateTag.
+  ///
+  /// In tr, this message translates to:
+  /// **'TAHMİN'**
+  String get estimateTag;
+
+  /// No description provided for @simulationTag.
+  ///
+  /// In tr, this message translates to:
+  /// **'SİMÜLASYON'**
+  String get simulationTag;
+
+  /// No description provided for @saved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedildi'**
+  String get saved;
+
+  /// No description provided for @deleted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Silindi'**
+  String get deleted;
+
+  /// No description provided for @copiedToClipboard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Panoya kopyalandı'**
+  String get copiedToClipboard;
+
+  /// No description provided for @errorWithMessage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hata: {message}'**
+  String errorWithMessage(String message);
+
+  /// No description provided for @confirmDeleteTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Silinsin mi?'**
+  String get confirmDeleteTitle;
+
+  /// No description provided for @confirmDeleteBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"{name}\" kalıcı olarak silinecek.'**
+  String confirmDeleteBody(String name);
+
+  /// No description provided for @valueWithUnit.
+  ///
+  /// In tr, this message translates to:
+  /// **'{value} {unit}'**
+  String valueWithUnit(String unit, String value);
+
+  /// No description provided for @navDashboard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Panel'**
+  String get navDashboard;
+
+  /// No description provided for @navRadar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Radar'**
+  String get navRadar;
+
+  /// No description provided for @navSimulation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Simülasyon'**
+  String get navSimulation;
+
+  /// No description provided for @navVehicles.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araçlar'**
+  String get navVehicles;
+
+  /// No description provided for @navMore.
+  ///
+  /// In tr, this message translates to:
+  /// **'Diğer'**
+  String get navMore;
+
+  /// No description provided for @titleDashboard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ana kontrol paneli'**
+  String get titleDashboard;
+
+  /// No description provided for @titleVehicleProfiles.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç profilleri'**
+  String get titleVehicleProfiles;
+
+  /// No description provided for @titleGeometryEditor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç tasarımı ve geometri'**
+  String get titleGeometryEditor;
+
+  /// No description provided for @titleSensorLayout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör yerleşimi'**
+  String get titleSensorLayout;
+
+  /// No description provided for @titleRadar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Canlı radar'**
+  String get titleRadar;
+
+  /// No description provided for @titleSimulationLab.
+  ///
+  /// In tr, this message translates to:
+  /// **'Simülasyon laboratuvarı'**
+  String get titleSimulationLab;
+
+  /// No description provided for @titleScenarioEditor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo oluşturma'**
+  String get titleScenarioEditor;
+
+  /// No description provided for @titleCamera.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera ve yapay zekâ'**
+  String get titleCamera;
+
+  /// No description provided for @titleSensorCenter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör yönetim merkezi'**
+  String get titleSensorCenter;
+
+  /// No description provided for @titleFusion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör füzyonu analizi'**
+  String get titleFusion;
+
+  /// No description provided for @titleTracking.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nesne takibi'**
+  String get titleTracking;
+
+  /// No description provided for @titleRisk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Risk analizi'**
+  String get titleRisk;
+
+  /// No description provided for @titleAlertHistory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarı geçmişi'**
+  String get titleAlertHistory;
+
+  /// No description provided for @titleCalibration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalibrasyon merkezi'**
+  String get titleCalibration;
+
+  /// No description provided for @titleTestCenter.
+  ///
+  /// In tr, this message translates to:
+  /// **'Test ve doğrulama merkezi'**
+  String get titleTestCenter;
+
+  /// No description provided for @titleStatistics.
+  ///
+  /// In tr, this message translates to:
+  /// **'İstatistikler'**
+  String get titleStatistics;
+
+  /// No description provided for @titleReports.
+  ///
+  /// In tr, this message translates to:
+  /// **'Rapor yönetimi'**
+  String get titleReports;
+
+  /// No description provided for @titleSystemHealth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sistem sağlığı ve hatalar'**
+  String get titleSystemHealth;
+
+  /// No description provided for @titleSettings.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ayarlar'**
+  String get titleSettings;
+
+  /// No description provided for @titleAbout.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje ve ekip'**
+  String get titleAbout;
+
+  /// No description provided for @titleMountingGuide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Teknik montaj rehberi'**
+  String get titleMountingGuide;
+
+  /// No description provided for @titleOnboarding.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk kurulum'**
+  String get titleOnboarding;
+
+  /// No description provided for @sectionPerception.
+  ///
+  /// In tr, this message translates to:
+  /// **'Algılama'**
+  String get sectionPerception;
+
+  /// No description provided for @sectionVehicle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç ve sensörler'**
+  String get sectionVehicle;
+
+  /// No description provided for @sectionData.
+  ///
+  /// In tr, this message translates to:
+  /// **'Test ve veriler'**
+  String get sectionData;
+
+  /// No description provided for @sectionApp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uygulama'**
+  String get sectionApp;
+
+  /// No description provided for @vehicleTypeCar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otomobil'**
+  String get vehicleTypeCar;
+
+  /// No description provided for @vehicleTypeMotorcycle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Motosiklet'**
+  String get vehicleTypeMotorcycle;
+
+  /// No description provided for @vehicleTypeMinibus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Minibüs'**
+  String get vehicleTypeMinibus;
+
+  /// No description provided for @vehicleTypePanelVan.
+  ///
+  /// In tr, this message translates to:
+  /// **'Panelvan'**
+  String get vehicleTypePanelVan;
+
+  /// No description provided for @vehicleTypePickup.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamyonet'**
+  String get vehicleTypePickup;
+
+  /// No description provided for @vehicleTypeTruck.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamyon'**
+  String get vehicleTypeTruck;
+
+  /// No description provided for @vehicleTypeBus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otobüs'**
+  String get vehicleTypeBus;
+
+  /// No description provided for @vehicleTypeTractor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çekici'**
+  String get vehicleTypeTractor;
+
+  /// No description provided for @vehicleTypeTractorTrailer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Treylerli araç'**
+  String get vehicleTypeTractorTrailer;
+
+  /// No description provided for @vehicleTypeConstructionMachine.
+  ///
+  /// In tr, this message translates to:
+  /// **'İş makinesi'**
+  String get vehicleTypeConstructionMachine;
+
+  /// No description provided for @vehicleTypeCustom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Özel araç'**
+  String get vehicleTypeCustom;
+
+  /// No description provided for @sensorTypeCamera.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera'**
+  String get sensorTypeCamera;
+
+  /// No description provided for @sensorTypeRadar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Radar'**
+  String get sensorTypeRadar;
+
+  /// No description provided for @sensorTypeLidar.
+  ///
+  /// In tr, this message translates to:
+  /// **'LiDAR'**
+  String get sensorTypeLidar;
+
+  /// No description provided for @sensorTypeUltrasonic.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ultrasonik'**
+  String get sensorTypeUltrasonic;
+
+  /// No description provided for @sensorTypeTof.
+  ///
+  /// In tr, this message translates to:
+  /// **'ToF'**
+  String get sensorTypeTof;
+
+  /// No description provided for @sensorTypeImu.
+  ///
+  /// In tr, this message translates to:
+  /// **'IMU'**
+  String get sensorTypeImu;
+
+  /// No description provided for @sensorTypeGps.
+  ///
+  /// In tr, this message translates to:
+  /// **'GPS/GNSS'**
+  String get sensorTypeGps;
+
+  /// No description provided for @sensorTypeMagnetometer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Manyetometre'**
+  String get sensorTypeMagnetometer;
+
+  /// No description provided for @sensorTypeWheelSpeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tekerlek hızı'**
+  String get sensorTypeWheelSpeed;
+
+  /// No description provided for @sensorTypeSteeringAngle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Direksiyon açısı'**
+  String get sensorTypeSteeringAngle;
+
+  /// No description provided for @sensorTypeArticulationAngle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mafsal açısı'**
+  String get sensorTypeArticulationAngle;
+
+  /// No description provided for @sensorTypeAmbientLight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortam ışığı'**
+  String get sensorTypeAmbientLight;
+
+  /// No description provided for @sensorTypeRain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yağmur'**
+  String get sensorTypeRain;
+
+  /// No description provided for @sensorTypeTemperature.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıcaklık'**
+  String get sensorTypeTemperature;
+
+  /// No description provided for @sensorTypeHumidity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nem'**
+  String get sensorTypeHumidity;
+
+  /// No description provided for @sensorTypeVibration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Titreşim'**
+  String get sensorTypeVibration;
+
+  /// No description provided for @sensorTypePower.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güç ve enerji'**
+  String get sensorTypePower;
+
+  /// No description provided for @objectClassUnknown.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilinmeyen nesne'**
+  String get objectClassUnknown;
+
+  /// No description provided for @objectClassPedestrian.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaya'**
+  String get objectClassPedestrian;
+
+  /// No description provided for @objectClassBicycle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bisiklet'**
+  String get objectClassBicycle;
+
+  /// No description provided for @objectClassMotorcycle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Motosiklet'**
+  String get objectClassMotorcycle;
+
+  /// No description provided for @objectClassCar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otomobil'**
+  String get objectClassCar;
+
+  /// No description provided for @objectClassTruck.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamyon'**
+  String get objectClassTruck;
+
+  /// No description provided for @objectClassBus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otobüs'**
+  String get objectClassBus;
+
+  /// No description provided for @objectClassAnimal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hayvan'**
+  String get objectClassAnimal;
+
+  /// No description provided for @objectClassStaticObstacle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sabit engel'**
+  String get objectClassStaticObstacle;
+
+  /// No description provided for @objectClassBarrier.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bariyer'**
+  String get objectClassBarrier;
+
+  /// No description provided for @objectClassWall.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duvar'**
+  String get objectClassWall;
+
+  /// No description provided for @objectClassTrafficCone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Trafik konisi'**
+  String get objectClassTrafficCone;
+
+  /// No description provided for @riskNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Risk yok'**
+  String get riskNone;
+
+  /// No description provided for @riskLow.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşük risk'**
+  String get riskLow;
+
+  /// No description provided for @riskMedium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta risk'**
+  String get riskMedium;
+
+  /// No description provided for @riskHigh.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüksek risk'**
+  String get riskHigh;
+
+  /// No description provided for @riskCritical.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kritik risk'**
+  String get riskCritical;
+
+  /// No description provided for @riskInsufficientData.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri yetersiz'**
+  String get riskInsufficientData;
+
+  /// No description provided for @riskSensorFault.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör arızası'**
+  String get riskSensorFault;
+
+  /// No description provided for @sideLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sol'**
+  String get sideLeft;
+
+  /// No description provided for @sideRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sağ'**
+  String get sideRight;
+
+  /// No description provided for @sideFront.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ön'**
+  String get sideFront;
+
+  /// No description provided for @sideRear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arka'**
+  String get sideRear;
+
+  /// No description provided for @modeFullSimulation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tam simülasyon'**
+  String get modeFullSimulation;
+
+  /// No description provided for @modePhoneSensors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon sensörleri'**
+  String get modePhoneSensors;
+
+  /// No description provided for @modeHybrid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hibrit'**
+  String get modeHybrid;
+
+  /// No description provided for @modeReplay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt oynatma'**
+  String get modeReplay;
+
+  /// No description provided for @modeFullSimulationDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütün sensör verileri yazılımla üretilir. İzin ve donanım gerektirmez.'**
+  String get modeFullSimulationDesc;
+
+  /// No description provided for @modePhoneSensorsDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonun fiziksel sensörlerinden gerçek veri okunur.'**
+  String get modePhoneSensorsDesc;
+
+  /// No description provided for @modeHybridDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek telefon sensörleri ve sanal sensörler birlikte çalışır; veriler ayrı işaretlenir.'**
+  String get modeHybridDesc;
+
+  /// No description provided for @modeReplayDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önceden kaydedilmiş bir oturum yeniden oynatılır.'**
+  String get modeReplayDesc;
+
+  /// No description provided for @sourcePhone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon'**
+  String get sourcePhone;
+
+  /// No description provided for @sourceSimulated.
+  ///
+  /// In tr, this message translates to:
+  /// **'Simülasyon'**
+  String get sourceSimulated;
+
+  /// No description provided for @sourceReplay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt'**
+  String get sourceReplay;
+
+  /// No description provided for @sourceExternal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harici donanım'**
+  String get sourceExternal;
+
+  /// No description provided for @reasonInBlindSpot.
+  ///
+  /// In tr, this message translates to:
+  /// **'{side} kör noktada {object}'**
+  String reasonInBlindSpot(String object, String side);
+
+  /// No description provided for @reasonApproachingInBlindSpot.
+  ///
+  /// In tr, this message translates to:
+  /// **'{side} kör noktaya yaklaşan {object}'**
+  String reasonApproachingInBlindSpot(String object, String side);
+
+  /// No description provided for @reasonManeuverTowardObject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Manevra yönünde ({side}) {object} var'**
+  String reasonManeuverTowardObject(String object, String side);
+
+  /// No description provided for @reasonTurnPathConflict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönüş alanı ile {object} konumunun tahmini kesişimi ({side})'**
+  String reasonTurnPathConflict(String object, String side);
+
+  /// No description provided for @reasonReversePathConflict.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri manevra yolunda {object}'**
+  String reasonReversePathConflict(String object);
+
+  /// No description provided for @reasonCollisionCourse.
+  ///
+  /// In tr, this message translates to:
+  /// **'{side} tarafta çarpışma geometrisi: {object}'**
+  String reasonCollisionCourse(String object, String side);
+
+  /// No description provided for @reasonCloseProximity.
+  ///
+  /// In tr, this message translates to:
+  /// **'{side} tarafta çok yakın {object}'**
+  String reasonCloseProximity(String object, String side);
+
+  /// No description provided for @reasonMoveOffProximity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalkış alanında {object}'**
+  String reasonMoveOffProximity(String object);
+
+  /// No description provided for @reasonInWarningZone.
+  ///
+  /// In tr, this message translates to:
+  /// **'{side} uyarı bölgesinde {object}'**
+  String reasonInWarningZone(String object, String side);
+
+  /// No description provided for @reasonLowConfidence.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşük güvenilirlikli ölçüm'**
+  String get reasonLowConfidence;
+
+  /// No description provided for @reasonPredictedOnly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum tahmine dayanıyor (ölçüm yok)'**
+  String get reasonPredictedOnly;
+
+  /// No description provided for @reasonEstimatedRange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesafe ölçüm değil, kamera tahmini'**
+  String get reasonEstimatedRange;
+
+  /// No description provided for @reasonSensorFault.
+  ///
+  /// In tr, this message translates to:
+  /// **'{side} tarafı izleyen sensörde arıza'**
+  String reasonSensorFault(String side);
+
+  /// No description provided for @reasonInsufficientData.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yetersiz sensör verisi nedeniyle risk değerlendirilemiyor ({side})'**
+  String reasonInsufficientData(String side);
+
+  /// No description provided for @speechCritical.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dikkat! {side} tarafta kritik risk.'**
+  String speechCritical(String side);
+
+  /// No description provided for @speechSensorFault.
+  ///
+  /// In tr, this message translates to:
+  /// **'{side} sensöründe arıza.'**
+  String speechSensorFault(String side);
+
+  /// No description provided for @maneuverStationary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duruyor'**
+  String get maneuverStationary;
+
+  /// No description provided for @maneuverStraight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düz ilerliyor'**
+  String get maneuverStraight;
+
+  /// No description provided for @maneuverTurningLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sola dönüyor'**
+  String get maneuverTurningLeft;
+
+  /// No description provided for @maneuverTurningRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sağa dönüyor'**
+  String get maneuverTurningRight;
+
+  /// No description provided for @maneuverLaneChangeLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sola şerit değiştiriyor'**
+  String get maneuverLaneChangeLeft;
+
+  /// No description provided for @maneuverLaneChangeRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sağa şerit değiştiriyor'**
+  String get maneuverLaneChangeRight;
+
+  /// No description provided for @maneuverReversing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri gidiyor'**
+  String get maneuverReversing;
+
+  /// No description provided for @connDisabled.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı'**
+  String get connDisabled;
+
+  /// No description provided for @connConnecting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlanıyor'**
+  String get connConnecting;
+
+  /// No description provided for @connActive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etkin'**
+  String get connActive;
+
+  /// No description provided for @connStale.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri gecikiyor'**
+  String get connStale;
+
+  /// No description provided for @connFault.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri yok / arıza'**
+  String get connFault;
+
+  /// No description provided for @connBlocked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görüş kapalı'**
+  String get connBlocked;
+
+  /// No description provided for @connDegraded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gürültülü'**
+  String get connDegraded;
+
+  /// No description provided for @zoneKindBlindSpot.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kör nokta'**
+  String get zoneKindBlindSpot;
+
+  /// No description provided for @zoneKindWarning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarı bölgesi'**
+  String get zoneKindWarning;
+
+  /// No description provided for @zoneKindManeuver.
+  ///
+  /// In tr, this message translates to:
+  /// **'Manevra alanı'**
+  String get zoneKindManeuver;
+
+  /// No description provided for @dataQualitySample.
+  ///
+  /// In tr, this message translates to:
+  /// **'Örnek ölçüler (doğrulanmamış)'**
+  String get dataQualitySample;
+
+  /// No description provided for @dataQualityUserMeasured.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanıcı ölçümü'**
+  String get dataQualityUserMeasured;
+
+  /// No description provided for @dataQualityVerified.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğrulanmış veri'**
+  String get dataQualityVerified;
+
+  /// No description provided for @calibrationNotCalibrated.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalibre edilmedi'**
+  String get calibrationNotCalibrated;
+
+  /// No description provided for @calibrationEstimated.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmini'**
+  String get calibrationEstimated;
+
+  /// No description provided for @calibrationCalibrated.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalibre edildi'**
+  String get calibrationCalibrated;
+
+  /// No description provided for @onboardingWelcomeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'G-TECH\'e hoş geldiniz'**
+  String get onboardingWelcomeTitle;
+
+  /// No description provided for @onboardingWelcomeBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Farklı araç türlerinin kör noktalarındaki nesneleri algılayan, risk seviyesini hesaplayan ve sürücüyü uyaran bir sistemin mobil prototipi.'**
+  String get onboardingWelcomeBody;
+
+  /// No description provided for @onboardingSimTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önce simülasyon'**
+  String get onboardingSimTitle;
+
+  /// No description provided for @onboardingSimBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Radar, LiDAR, ultrasonik, IMU ve GPS sensörleri yazılımla simüle edilir. Harici donanım veya internet gerekmez.'**
+  String get onboardingSimBody;
+
+  /// No description provided for @onboardingProfilesTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her araç için tek uygulama'**
+  String get onboardingProfilesTitle;
+
+  /// No description provided for @onboardingProfilesBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç geometrisi, sensör konumları ve risk bölgeleri araç profilinden gelir. Profili değiştirdiğinizde radar ve risk bölgeleri de değişir.'**
+  String get onboardingProfilesBody;
+
+  /// No description provided for @onboardingSafetyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güvenlik uyarısı'**
+  String get onboardingSafetyTitle;
+
+  /// No description provided for @onboardingAccept.
+  ///
+  /// In tr, this message translates to:
+  /// **'Okudum, anladım'**
+  String get onboardingAccept;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Başla'**
+  String get onboardingStart;
+
+  /// No description provided for @dashActiveProfile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etkin araç profili'**
+  String get dashActiveProfile;
+
+  /// No description provided for @dashMode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışma modu'**
+  String get dashMode;
+
+  /// No description provided for @dashTargets.
+  ///
+  /// In tr, this message translates to:
+  /// **'Algılanan hedef'**
+  String get dashTargets;
+
+  /// No description provided for @dashSensors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etkin sensör'**
+  String get dashSensors;
+
+  /// No description provided for @dashSensorsValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{active} / {total}'**
+  String dashSensorsValue(String active, String total);
+
+  /// No description provided for @dashRisk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Risk seviyesi'**
+  String get dashRisk;
+
+  /// No description provided for @dashHealth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sistem sağlığı'**
+  String get dashHealth;
+
+  /// No description provided for @dashHealthOk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sorun yok'**
+  String get dashHealthOk;
+
+  /// No description provided for @dashHealthIssues.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} sensörde sorun'**
+  String dashHealthIssues(String count);
+
+  /// No description provided for @dashPerformance.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem performansı'**
+  String get dashPerformance;
+
+  /// No description provided for @dashPerformanceValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ms} ms · {hz} Hz'**
+  String dashPerformanceValue(String hz, String ms);
+
+  /// No description provided for @dashSessionIdle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum çalışmıyor'**
+  String get dashSessionIdle;
+
+  /// No description provided for @dashSessionRunning.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum çalışıyor'**
+  String get dashSessionRunning;
+
+  /// No description provided for @dashSessionPaused.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duraklatıldı'**
+  String get dashSessionPaused;
+
+  /// No description provided for @dashSessionFinished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo tamamlandı'**
+  String get dashSessionFinished;
+
+  /// No description provided for @dashOpenRadar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Radarı aç'**
+  String get dashOpenRadar;
+
+  /// No description provided for @dashQuickActions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hızlı işlemler'**
+  String get dashQuickActions;
+
+  /// No description provided for @dashTopRisks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Öne çıkan riskler'**
+  String get dashTopRisks;
+
+  /// No description provided for @dashNoRisks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an bildirilen risk yok.'**
+  String get dashNoRisks;
+
+  /// No description provided for @dashEgoSpeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç hızı'**
+  String get dashEgoSpeed;
+
+  /// No description provided for @dashScenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo'**
+  String get dashScenario;
+
+  /// No description provided for @dashChangeProfile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profili değiştir'**
+  String get dashChangeProfile;
+
+  /// No description provided for @radarLayers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katmanlar'**
+  String get radarLayers;
+
+  /// No description provided for @radarLayerZones.
+  ///
+  /// In tr, this message translates to:
+  /// **'Risk bölgeleri'**
+  String get radarLayerZones;
+
+  /// No description provided for @radarLayerCoverage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör kapsama alanları'**
+  String get radarLayerCoverage;
+
+  /// No description provided for @radarLayerRaw.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ham algılamalar'**
+  String get radarLayerRaw;
+
+  /// No description provided for @radarLayerPredictions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmini hareket yolları'**
+  String get radarLayerPredictions;
+
+  /// No description provided for @radarLayerTruth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek konumlar (yalnızca simülasyon)'**
+  String get radarLayerTruth;
+
+  /// No description provided for @radarLayerLanes.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yol ve şeritler'**
+  String get radarLayerLanes;
+
+  /// No description provided for @radarResetView.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görünümü sıfırla'**
+  String get radarResetView;
+
+  /// No description provided for @radarZoomIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakınlaştır'**
+  String get radarZoomIn;
+
+  /// No description provided for @radarZoomOut.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzaklaştır'**
+  String get radarZoomOut;
+
+  /// No description provided for @radarNoSession.
+  ///
+  /// In tr, this message translates to:
+  /// **'Radar verisi için bir oturum başlatın.'**
+  String get radarNoSession;
+
+  /// No description provided for @radarTrackTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef #{id}'**
+  String radarTrackTitle(String id);
+
+  /// No description provided for @radarDistance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mesafe'**
+  String get radarDistance;
+
+  /// No description provided for @radarSpeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız'**
+  String get radarSpeed;
+
+  /// No description provided for @radarRelativeSpeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaklaşma hızı'**
+  String get radarRelativeSpeed;
+
+  /// No description provided for @radarHeading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hareket yönü'**
+  String get radarHeading;
+
+  /// No description provided for @radarTrackAge.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takip süresi'**
+  String get radarTrackAge;
+
+  /// No description provided for @radarLastSeen.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son ölçüm'**
+  String get radarLastSeen;
+
+  /// No description provided for @radarConfidence.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takip güveni'**
+  String get radarConfidence;
+
+  /// No description provided for @radarClassConfidence.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınıf güveni'**
+  String get radarClassConfidence;
+
+  /// No description provided for @radarSensors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Katkı veren sensörler'**
+  String get radarSensors;
+
+  /// No description provided for @radarTtc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çarpışmaya kalan süre (TTC)'**
+  String get radarTtc;
+
+  /// No description provided for @radarTtcNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çarpışma geometrisi yok'**
+  String get radarTtcNone;
+
+  /// No description provided for @radarMinDistance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tahmini en küçük mesafe'**
+  String get radarMinDistance;
+
+  /// No description provided for @radarPositionStd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum belirsizliği'**
+  String get radarPositionStd;
+
+  /// No description provided for @radarCoasting.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum tahmine dayanıyor'**
+  String get radarCoasting;
+
+  /// No description provided for @radarBearingAmbiguous.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yön bilinmiyor (yalnızca mesafe ölçümü)'**
+  String get radarBearingAmbiguous;
+
+  /// No description provided for @radarScale.
+  ///
+  /// In tr, this message translates to:
+  /// **'{meters} m'**
+  String radarScale(String meters);
+
+  /// No description provided for @agoSeconds.
+  ///
+  /// In tr, this message translates to:
+  /// **'{seconds} s önce'**
+  String agoSeconds(String seconds);
+
+  /// No description provided for @indicatorLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sol sinyal'**
+  String get indicatorLeft;
+
+  /// No description provided for @indicatorRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sağ sinyal'**
+  String get indicatorRight;
+
+  /// No description provided for @gearReverse.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geri vites'**
+  String get gearReverse;
+
+  /// No description provided for @simScenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo'**
+  String get simScenario;
+
+  /// No description provided for @simChooseScenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo seç'**
+  String get simChooseScenario;
+
+  /// No description provided for @simBuiltInScenarios.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır senaryolar'**
+  String get simBuiltInScenarios;
+
+  /// No description provided for @simCustomScenarios.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kendi senaryolarım'**
+  String get simCustomScenarios;
+
+  /// No description provided for @simSpeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Simülasyon hızı'**
+  String get simSpeed;
+
+  /// No description provided for @simSpeedValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{factor}×'**
+  String simSpeedValue(String factor);
+
+  /// No description provided for @simTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo zamanı'**
+  String get simTime;
+
+  /// No description provided for @simTimeValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} / {total} s'**
+  String simTimeValue(String time, String total);
+
+  /// No description provided for @simSeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tohum: {seed}'**
+  String simSeed(String seed);
+
+  /// No description provided for @simManualDrive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Elle sürüş'**
+  String get simManualDrive;
+
+  /// No description provided for @simManualDriveHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açıkken senaryodaki sürüş komutları yerine aşağıdaki değerler kullanılır.'**
+  String get simManualDriveHint;
+
+  /// No description provided for @simTargetSpeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hedef hız'**
+  String get simTargetSpeed;
+
+  /// No description provided for @simSteering.
+  ///
+  /// In tr, this message translates to:
+  /// **'Direksiyon'**
+  String get simSteering;
+
+  /// No description provided for @simEditMode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sahneyi düzenle'**
+  String get simEditMode;
+
+  /// No description provided for @simEditHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nesneleri sürükleyerek taşıyın. Seçmek için dokunun.'**
+  String get simEditHint;
+
+  /// No description provided for @simAddObject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nesne ekle'**
+  String get simAddObject;
+
+  /// No description provided for @simRemoveObject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nesneyi kaldır'**
+  String get simRemoveObject;
+
+  /// No description provided for @simObjectSpeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nesne hızı'**
+  String get simObjectSpeed;
+
+  /// No description provided for @simObjectHeading.
+  ///
+  /// In tr, this message translates to:
+  /// **'Nesne yönü'**
+  String get simObjectHeading;
+
+  /// No description provided for @simSaveScenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo olarak kaydet'**
+  String get simSaveScenario;
+
+  /// No description provided for @simScenarioName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo adı'**
+  String get simScenarioName;
+
+  /// No description provided for @simScenarioSaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo kaydedildi'**
+  String get simScenarioSaved;
+
+  /// No description provided for @simEnvironment.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortam koşulları'**
+  String get simEnvironment;
+
+  /// No description provided for @simLight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Işık'**
+  String get simLight;
+
+  /// No description provided for @simRain.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yağmur'**
+  String get simRain;
+
+  /// No description provided for @simFog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sis'**
+  String get simFog;
+
+  /// No description provided for @simEnvironmentNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortam etkileri temsilîdir; gerçek sensör performansını göstermez.'**
+  String get simEnvironmentNote;
+
+  /// No description provided for @simUsesProfile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu senaryo şu profille çalışır: {name}'**
+  String simUsesProfile(String name);
+
+  /// No description provided for @simExpectHazard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklenti: tehlike uyarısı'**
+  String get simExpectHazard;
+
+  /// No description provided for @simExpectNoHazard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklenti: tehlike uyarısı yok'**
+  String get simExpectNoHazard;
+
+  /// No description provided for @simExpectFault.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklenti: sensör arızası bildirimi'**
+  String get simExpectFault;
+
+  /// No description provided for @simFinished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo tamamlandı. Yeniden başlatmak için sıfırlayın.'**
+  String get simFinished;
+
+  /// No description provided for @simControls.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kontroller'**
+  String get simControls;
+
+  /// No description provided for @vehBuiltIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır profil'**
+  String get vehBuiltIn;
+
+  /// No description provided for @vehCustom.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kullanıcı profili'**
+  String get vehCustom;
+
+  /// No description provided for @vehSetActive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etkin profil yap'**
+  String get vehSetActive;
+
+  /// No description provided for @vehIsActive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etkin profil'**
+  String get vehIsActive;
+
+  /// No description provided for @vehNewProfile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeni profil'**
+  String get vehNewProfile;
+
+  /// No description provided for @vehName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil adı'**
+  String get vehName;
+
+  /// No description provided for @vehBrand.
+  ///
+  /// In tr, this message translates to:
+  /// **'Marka'**
+  String get vehBrand;
+
+  /// No description provided for @vehModel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Model'**
+  String get vehModel;
+
+  /// No description provided for @vehType.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç türü'**
+  String get vehType;
+
+  /// No description provided for @vehLength.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzunluk'**
+  String get vehLength;
+
+  /// No description provided for @vehWidth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Genişlik'**
+  String get vehWidth;
+
+  /// No description provided for @vehHeight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yükseklik'**
+  String get vehHeight;
+
+  /// No description provided for @vehWheelbase.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dingil mesafesi'**
+  String get vehWheelbase;
+
+  /// No description provided for @vehFrontOverhang.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ön çıkıntı'**
+  String get vehFrontOverhang;
+
+  /// No description provided for @vehRearOverhang.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arka çıkıntı'**
+  String get vehRearOverhang;
+
+  /// No description provided for @vehTurnRadius.
+  ///
+  /// In tr, this message translates to:
+  /// **'Minimum dönüş yarıçapı'**
+  String get vehTurnRadius;
+
+  /// No description provided for @vehMaxSteer.
+  ///
+  /// In tr, this message translates to:
+  /// **'En büyük direksiyon açısı'**
+  String get vehMaxSteer;
+
+  /// No description provided for @vehTrailer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Treyler'**
+  String get vehTrailer;
+
+  /// No description provided for @vehHasTrailer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Treyler bağlı'**
+  String get vehHasTrailer;
+
+  /// No description provided for @vehTrailerLength.
+  ///
+  /// In tr, this message translates to:
+  /// **'Treyler uzunluğu'**
+  String get vehTrailerLength;
+
+  /// No description provided for @vehTrailerWidth.
+  ///
+  /// In tr, this message translates to:
+  /// **'Treyler genişliği'**
+  String get vehTrailerWidth;
+
+  /// No description provided for @vehKingpinToAxle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Mafsal–aks mesafesi'**
+  String get vehKingpinToAxle;
+
+  /// No description provided for @vehSensorCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} sensör'**
+  String vehSensorCount(String count);
+
+  /// No description provided for @vehZoneCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} risk bölgesi'**
+  String vehZoneCount(String count);
+
+  /// No description provided for @vehDimensions.
+  ///
+  /// In tr, this message translates to:
+  /// **'{length} × {width} m'**
+  String vehDimensions(String length, String width);
+
+  /// No description provided for @vehCopySuffix.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} (kopya)'**
+  String vehCopySuffix(String name);
+
+  /// No description provided for @vehBuiltInReadOnly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır profiller değiştirilemez. Düzenlemek için kopyalayın.'**
+  String get vehBuiltInReadOnly;
+
+  /// No description provided for @vehAutoZones.
+  ///
+  /// In tr, this message translates to:
+  /// **'Risk bölgelerini ölçülerden otomatik türet'**
+  String get vehAutoZones;
+
+  /// No description provided for @vehAutoSensors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör yerleşimini ölçülerden otomatik türet'**
+  String get vehAutoSensors;
+
+  /// No description provided for @vehPreview.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önizleme'**
+  String get vehPreview;
+
+  /// No description provided for @vehExportTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil JSON'**
+  String get vehExportTitle;
+
+  /// No description provided for @vehImportTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profil içe al'**
+  String get vehImportTitle;
+
+  /// No description provided for @vehImportHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dışa aktarılmış profil JSON metnini yapıştırın.'**
+  String get vehImportHint;
+
+  /// No description provided for @vehImportInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir profil değil: {message}'**
+  String vehImportInvalid(String message);
+
+  /// No description provided for @vehCannotDeleteActive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etkin profil silinemez.'**
+  String get vehCannotDeleteActive;
+
+  /// No description provided for @vehEditGeometry.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geometriyi düzenle'**
+  String get vehEditGeometry;
+
+  /// No description provided for @vehEditSensors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensörleri düzenle'**
+  String get vehEditSensors;
+
+  /// No description provided for @errDimensionsMustBePositive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ölçüler sıfırdan büyük olmalı.'**
+  String get errDimensionsMustBePositive;
+
+  /// No description provided for @errWheelbaseMustBePositive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dingil mesafesi sıfırdan büyük olmalı.'**
+  String get errWheelbaseMustBePositive;
+
+  /// No description provided for @errOverhangMustNotBeNegative.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkıntılar negatif olamaz.'**
+  String get errOverhangMustNotBeNegative;
+
+  /// No description provided for @errLengthMismatch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uzunluk; dingil mesafesi, ön ve arka çıkıntının toplamına eşit olmalı.'**
+  String get errLengthMismatch;
+
+  /// No description provided for @errTurnRadiusTooSmall.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dönüş yarıçapı dingil mesafesinden küçük olamaz.'**
+  String get errTurnRadiusTooSmall;
+
+  /// No description provided for @errTrailerDimensionsInvalid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Treyler ölçüleri geçersiz.'**
+  String get errTrailerDimensionsInvalid;
+
+  /// No description provided for @errNameRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad gerekli.'**
+  String get errNameRequired;
+
+  /// No description provided for @errInvalidNumber.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçerli bir sayı girin.'**
+  String get errInvalidNumber;
+
+  /// No description provided for @sensPosition.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum (x, y, z)'**
+  String get sensPosition;
+
+  /// No description provided for @sensYaw.
+  ///
+  /// In tr, this message translates to:
+  /// **'Montaj açısı'**
+  String get sensYaw;
+
+  /// No description provided for @sensFov.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görüş açısı'**
+  String get sensFov;
+
+  /// No description provided for @sensRange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Menzil'**
+  String get sensRange;
+
+  /// No description provided for @sensMinRange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Minimum menzil'**
+  String get sensMinRange;
+
+  /// No description provided for @sensMaxRange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Maksimum menzil'**
+  String get sensMaxRange;
+
+  /// No description provided for @sensRate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ölçüm sıklığı'**
+  String get sensRate;
+
+  /// No description provided for @sensLatency.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gecikme'**
+  String get sensLatency;
+
+  /// No description provided for @sensNoise.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ölçüm gürültüsü'**
+  String get sensNoise;
+
+  /// No description provided for @sensMissProbability.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaçırma olasılığı'**
+  String get sensMissProbability;
+
+  /// No description provided for @sensFalseAlarm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış hedef oranı'**
+  String get sensFalseAlarm;
+
+  /// No description provided for @sensBeams.
+  ///
+  /// In tr, this message translates to:
+  /// **'Işın sayısı'**
+  String get sensBeams;
+
+  /// No description provided for @sensSource.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri kaynağı'**
+  String get sensSource;
+
+  /// No description provided for @sensLastData.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son veri'**
+  String get sensLastData;
+
+  /// No description provided for @sensLoss.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri kaybı'**
+  String get sensLoss;
+
+  /// No description provided for @sensFrames.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınan çerçeve'**
+  String get sensFrames;
+
+  /// No description provided for @sensNever.
+  ///
+  /// In tr, this message translates to:
+  /// **'hiç gelmedi'**
+  String get sensNever;
+
+  /// No description provided for @sensEnabled.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör etkin'**
+  String get sensEnabled;
+
+  /// No description provided for @sensNoneConfigured.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanımlı sensör yok.'**
+  String get sensNoneConfigured;
+
+  /// No description provided for @sensNoDataVsNoTarget.
+  ///
+  /// In tr, this message translates to:
+  /// **'\"Veri yok\", sensörden hiç ölçüm gelmediği anlamına gelir. Sensör çalışıp hedef görmüyorsa durum \"Etkin\" kalır.'**
+  String get sensNoDataVsNoTarget;
+
+  /// No description provided for @sensAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör ekle'**
+  String get sensAdd;
+
+  /// No description provided for @sensName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör adı'**
+  String get sensName;
+
+  /// No description provided for @sensId.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kimlik'**
+  String get sensId;
+
+  /// No description provided for @sensCalibration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalibrasyon'**
+  String get sensCalibration;
+
+  /// No description provided for @alertEmpty.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz uyarı kaydı yok.'**
+  String get alertEmpty;
+
+  /// No description provided for @alertFilterAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümü'**
+  String get alertFilterAll;
+
+  /// No description provided for @alertFilterSimulated.
+  ///
+  /// In tr, this message translates to:
+  /// **'Simülasyon'**
+  String get alertFilterSimulated;
+
+  /// No description provided for @alertFilterReal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek'**
+  String get alertFilterReal;
+
+  /// No description provided for @alertClearAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçmişi temizle'**
+  String get alertClearAll;
+
+  /// No description provided for @alertClearConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütün uyarı geçmişi silinecek.'**
+  String get alertClearConfirm;
+
+  /// No description provided for @alertChannels.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kanallar'**
+  String get alertChannels;
+
+  /// No description provided for @channelVisual.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görsel'**
+  String get channelVisual;
+
+  /// No description provided for @channelSound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ses'**
+  String get channelSound;
+
+  /// No description provided for @channelVibration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Titreşim'**
+  String get channelVibration;
+
+  /// No description provided for @channelSpeech.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşma'**
+  String get channelSpeech;
+
+  /// No description provided for @channelLog.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt'**
+  String get channelLog;
+
+  /// No description provided for @alertTtcValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'TTC {seconds} s'**
+  String alertTtcValue(String seconds);
+
+  /// No description provided for @alertDistanceValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{meters} m'**
+  String alertDistanceValue(String meters);
+
+  /// No description provided for @setAppearance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görünüm'**
+  String get setAppearance;
+
+  /// No description provided for @setTheme.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tema'**
+  String get setTheme;
+
+  /// No description provided for @setThemeSystem.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sistem'**
+  String get setThemeSystem;
+
+  /// No description provided for @setThemeLight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık'**
+  String get setThemeLight;
+
+  /// No description provided for @setThemeDark.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koyu'**
+  String get setThemeDark;
+
+  /// No description provided for @setLanguage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dil'**
+  String get setLanguage;
+
+  /// No description provided for @setLanguageTr.
+  ///
+  /// In tr, this message translates to:
+  /// **'Türkçe'**
+  String get setLanguageTr;
+
+  /// No description provided for @setLanguageEn.
+  ///
+  /// In tr, this message translates to:
+  /// **'English'**
+  String get setLanguageEn;
+
+  /// No description provided for @setSpeedUnit.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız birimi'**
+  String get setSpeedUnit;
+
+  /// No description provided for @setAlerts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarılar'**
+  String get setAlerts;
+
+  /// No description provided for @setSound.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sesli uyarı'**
+  String get setSound;
+
+  /// No description provided for @setVibration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Titreşim'**
+  String get setVibration;
+
+  /// No description provided for @setSpeech.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konuşmalı uyarı'**
+  String get setSpeech;
+
+  /// No description provided for @setMinLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'En düşük uyarı seviyesi'**
+  String get setMinLevel;
+
+  /// No description provided for @setMinLevelHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu seviyenin altındaki riskler yalnızca ekranda gösterilir.'**
+  String get setMinLevelHint;
+
+  /// No description provided for @setTestAlert.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarıyı dene'**
+  String get setTestAlert;
+
+  /// No description provided for @setRisk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Risk eşikleri'**
+  String get setRisk;
+
+  /// No description provided for @setRiskNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Eşikler deneyseldir; saha verisiyle doğrulanmamıştır ve bir düzenlemeye uygunluk iddiası taşımaz.'**
+  String get setRiskNote;
+
+  /// No description provided for @setTtcCritical.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kritik TTC eşiği'**
+  String get setTtcCritical;
+
+  /// No description provided for @setTtcHigh.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yüksek risk TTC eşiği'**
+  String get setTtcHigh;
+
+  /// No description provided for @setTtcMedium.
+  ///
+  /// In tr, this message translates to:
+  /// **'Orta risk TTC eşiği'**
+  String get setTtcMedium;
+
+  /// No description provided for @setHighDistance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakın geçiş mesafesi'**
+  String get setHighDistance;
+
+  /// No description provided for @setProximity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yakınlık mesafesi'**
+  String get setProximity;
+
+  /// No description provided for @setRestoreDefaults.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayılanlara dön'**
+  String get setRestoreDefaults;
+
+  /// No description provided for @setPerformance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Performans'**
+  String get setPerformance;
+
+  /// No description provided for @setPerformanceMode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Performans modu'**
+  String get setPerformanceMode;
+
+  /// No description provided for @setPerformanceModeHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düşük donanımlı telefonlar için işlem sıklığını ve çizim ayrıntısını azaltır.'**
+  String get setPerformanceModeHint;
+
+  /// No description provided for @setData.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri ve gizlilik'**
+  String get setData;
+
+  /// No description provided for @setRecordSessions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturumları kaydet'**
+  String get setRecordSessions;
+
+  /// No description provided for @setRecordSessionsHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör verileri yeniden oynatma için saklanır. Kamera görüntüleri kaydedilmez.'**
+  String get setRecordSessionsHint;
+
+  /// No description provided for @setRetention.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt saklama süresi'**
+  String get setRetention;
+
+  /// No description provided for @setRetentionDays.
+  ///
+  /// In tr, this message translates to:
+  /// **'{days} gün'**
+  String setRetentionDays(String days);
+
+  /// No description provided for @setRetentionForever.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süresiz'**
+  String get setRetentionForever;
+
+  /// No description provided for @setStorageUsed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri tabanı boyutu'**
+  String get setStorageUsed;
+
+  /// No description provided for @setClearHistory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütün geçmiş kayıtları sil'**
+  String get setClearHistory;
+
+  /// No description provided for @setClearHistoryConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarılar, oturumlar, kayıtlar ve test sonuçları silinecek. Profiller ve ayarlar korunur.'**
+  String get setClearHistoryConfirm;
+
+  /// No description provided for @setPrivacyNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera görüntüsü ve konum verisi cihazdan çıkmaz. Uygulama hesap, bulut veya sunucu kullanmaz.'**
+  String get setPrivacyNote;
+
+  /// No description provided for @setShowOnboarding.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk kurulum ekranını yeniden göster'**
+  String get setShowOnboarding;
+
+  /// No description provided for @aboutProject.
+  ///
+  /// In tr, this message translates to:
+  /// **'Proje'**
+  String get aboutProject;
+
+  /// No description provided for @aboutProjectBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'G-TECH, tüm araç türlerine uyarlanabilir akıllı kör nokta algılama ve risk uyarı sistemidir. Her araç için ayrı uygulama yerine ortak bir yazılım çekirdeği ve dinamik araç profilleri kullanır.'**
+  String get aboutProjectBody;
+
+  /// No description provided for @aboutTeam.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekip'**
+  String get aboutTeam;
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sürüm'**
+  String get aboutVersion;
+
+  /// No description provided for @aboutPrinciples.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geliştirme ilkeleri'**
+  String get aboutPrinciples;
+
+  /// No description provided for @aboutLicenses.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açık kaynak lisansları'**
+  String get aboutLicenses;
+
+  /// No description provided for @aboutLimitations.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sınırlamalar'**
+  String get aboutLimitations;
+
+  /// No description provided for @aboutLimitationsBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Fren, gaz veya direksiyona müdahale etmez. Tek bir telefon kamerası bütün kör noktaları göremez. Monoküler görüntüden mesafe yalnızca tahmin edilir. Simülasyon sonuçları gerçek dünya performansını temsil etmez. UNECE R151/R159 gibi düzenlemelere uygunluk doğrulanmamıştır.'**
+  String get aboutLimitationsBody;
+
+  /// No description provided for @moreComingPhase.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu ekran {phase}. aşamada eklenecek.'**
+  String moreComingPhase(String phase);
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'tr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'tr':
+      return AppLocalizationsTr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

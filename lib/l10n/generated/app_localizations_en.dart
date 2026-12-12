@@ -1,0 +1,1322 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appTitle => 'G-TECH';
+
+  @override
+  String get appSubtitle =>
+      'Smart Blind Spot Detection and Risk Warning System';
+
+  @override
+  String get teamName => 'G-TECH DENEYAP Technology Team';
+
+  @override
+  String get researchBadge => 'Research prototype';
+
+  @override
+  String get researchDisclaimer =>
+      'This app is an educational and research prototype. It is not a certified safety system and must not be relied on in real traffic.';
+
+  @override
+  String get ok => 'OK';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get duplicate => 'Duplicate';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get start => 'Start';
+
+  @override
+  String get stop => 'Stop';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get resume => 'Resume';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get stepOnce => 'Step';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get add => 'Add';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get exportAction => 'Export';
+
+  @override
+  String get importAction => 'Import';
+
+  @override
+  String get share => 'Share';
+
+  @override
+  String get select => 'Select';
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String get details => 'Details';
+
+  @override
+  String get noData => 'No data';
+
+  @override
+  String get notMeasured => 'not measured';
+
+  @override
+  String get unknown => 'Unknown';
+
+  @override
+  String get syntheticTag => 'SYNTHETIC';
+
+  @override
+  String get realTag => 'REAL';
+
+  @override
+  String get sampleTag => 'SAMPLE';
+
+  @override
+  String get experimentalTag => 'EXPERIMENTAL';
+
+  @override
+  String get estimateTag => 'ESTIMATE';
+
+  @override
+  String get simulationTag => 'SIMULATION';
+
+  @override
+  String get saved => 'Saved';
+
+  @override
+  String get deleted => 'Deleted';
+
+  @override
+  String get copiedToClipboard => 'Copied to clipboard';
+
+  @override
+  String errorWithMessage(String message) {
+    return 'Error: $message';
+  }
+
+  @override
+  String get confirmDeleteTitle => 'Delete?';
+
+  @override
+  String confirmDeleteBody(String name) {
+    return '\"$name\" will be permanently deleted.';
+  }
+
+  @override
+  String valueWithUnit(String unit, String value) {
+    return '$value $unit';
+  }
+
+  @override
+  String get navDashboard => 'Dashboard';
+
+  @override
+  String get navRadar => 'Radar';
+
+  @override
+  String get navSimulation => 'Simulation';
+
+  @override
+  String get navVehicles => 'Vehicles';
+
+  @override
+  String get navMore => 'More';
+
+  @override
+  String get titleDashboard => 'Main dashboard';
+
+  @override
+  String get titleVehicleProfiles => 'Vehicle profiles';
+
+  @override
+  String get titleGeometryEditor => 'Vehicle design and geometry';
+
+  @override
+  String get titleSensorLayout => 'Sensor layout';
+
+  @override
+  String get titleRadar => 'Live radar';
+
+  @override
+  String get titleSimulationLab => 'Simulation lab';
+
+  @override
+  String get titleScenarioEditor => 'Scenario editor';
+
+  @override
+  String get titleCamera => 'Camera and AI';
+
+  @override
+  String get titleSensorCenter => 'Sensor center';
+
+  @override
+  String get titleFusion => 'Sensor fusion analysis';
+
+  @override
+  String get titleTracking => 'Object tracking';
+
+  @override
+  String get titleRisk => 'Risk analysis';
+
+  @override
+  String get titleAlertHistory => 'Alert history';
+
+  @override
+  String get titleCalibration => 'Calibration center';
+
+  @override
+  String get titleTestCenter => 'Test and validation center';
+
+  @override
+  String get titleStatistics => 'Statistics';
+
+  @override
+  String get titleReports => 'Reports';
+
+  @override
+  String get titleSystemHealth => 'System health and errors';
+
+  @override
+  String get titleSettings => 'Settings';
+
+  @override
+  String get titleAbout => 'Project and team';
+
+  @override
+  String get titleMountingGuide => 'Mounting guide';
+
+  @override
+  String get titleOnboarding => 'First setup';
+
+  @override
+  String get sectionPerception => 'Perception';
+
+  @override
+  String get sectionVehicle => 'Vehicle and sensors';
+
+  @override
+  String get sectionData => 'Tests and data';
+
+  @override
+  String get sectionApp => 'Application';
+
+  @override
+  String get vehicleTypeCar => 'Car';
+
+  @override
+  String get vehicleTypeMotorcycle => 'Motorcycle';
+
+  @override
+  String get vehicleTypeMinibus => 'Minibus';
+
+  @override
+  String get vehicleTypePanelVan => 'Panel van';
+
+  @override
+  String get vehicleTypePickup => 'Pickup';
+
+  @override
+  String get vehicleTypeTruck => 'Truck';
+
+  @override
+  String get vehicleTypeBus => 'Bus';
+
+  @override
+  String get vehicleTypeTractor => 'Tractor unit';
+
+  @override
+  String get vehicleTypeTractorTrailer => 'Tractor-trailer';
+
+  @override
+  String get vehicleTypeConstructionMachine => 'Construction machine';
+
+  @override
+  String get vehicleTypeCustom => 'Custom vehicle';
+
+  @override
+  String get sensorTypeCamera => 'Camera';
+
+  @override
+  String get sensorTypeRadar => 'Radar';
+
+  @override
+  String get sensorTypeLidar => 'LiDAR';
+
+  @override
+  String get sensorTypeUltrasonic => 'Ultrasonic';
+
+  @override
+  String get sensorTypeTof => 'ToF';
+
+  @override
+  String get sensorTypeImu => 'IMU';
+
+  @override
+  String get sensorTypeGps => 'GPS/GNSS';
+
+  @override
+  String get sensorTypeMagnetometer => 'Magnetometer';
+
+  @override
+  String get sensorTypeWheelSpeed => 'Wheel speed';
+
+  @override
+  String get sensorTypeSteeringAngle => 'Steering angle';
+
+  @override
+  String get sensorTypeArticulationAngle => 'Articulation angle';
+
+  @override
+  String get sensorTypeAmbientLight => 'Ambient light';
+
+  @override
+  String get sensorTypeRain => 'Rain';
+
+  @override
+  String get sensorTypeTemperature => 'Temperature';
+
+  @override
+  String get sensorTypeHumidity => 'Humidity';
+
+  @override
+  String get sensorTypeVibration => 'Vibration';
+
+  @override
+  String get sensorTypePower => 'Power and energy';
+
+  @override
+  String get objectClassUnknown => 'Unknown object';
+
+  @override
+  String get objectClassPedestrian => 'Pedestrian';
+
+  @override
+  String get objectClassBicycle => 'Bicycle';
+
+  @override
+  String get objectClassMotorcycle => 'Motorcycle';
+
+  @override
+  String get objectClassCar => 'Car';
+
+  @override
+  String get objectClassTruck => 'Truck';
+
+  @override
+  String get objectClassBus => 'Bus';
+
+  @override
+  String get objectClassAnimal => 'Animal';
+
+  @override
+  String get objectClassStaticObstacle => 'Static obstacle';
+
+  @override
+  String get objectClassBarrier => 'Barrier';
+
+  @override
+  String get objectClassWall => 'Wall';
+
+  @override
+  String get objectClassTrafficCone => 'Traffic cone';
+
+  @override
+  String get riskNone => 'No risk';
+
+  @override
+  String get riskLow => 'Low risk';
+
+  @override
+  String get riskMedium => 'Medium risk';
+
+  @override
+  String get riskHigh => 'High risk';
+
+  @override
+  String get riskCritical => 'Critical risk';
+
+  @override
+  String get riskInsufficientData => 'Insufficient data';
+
+  @override
+  String get riskSensorFault => 'Sensor fault';
+
+  @override
+  String get sideLeft => 'Left';
+
+  @override
+  String get sideRight => 'Right';
+
+  @override
+  String get sideFront => 'Front';
+
+  @override
+  String get sideRear => 'Rear';
+
+  @override
+  String get modeFullSimulation => 'Full simulation';
+
+  @override
+  String get modePhoneSensors => 'Phone sensors';
+
+  @override
+  String get modeHybrid => 'Hybrid';
+
+  @override
+  String get modeReplay => 'Replay';
+
+  @override
+  String get modeFullSimulationDesc =>
+      'All sensor data is generated in software. Needs no permissions or hardware.';
+
+  @override
+  String get modePhoneSensorsDesc =>
+      'Real data is read from the phone\'s physical sensors.';
+
+  @override
+  String get modeHybridDesc =>
+      'Real phone sensors and virtual sensors run together; data is labelled separately.';
+
+  @override
+  String get modeReplayDesc => 'A previously recorded session is played back.';
+
+  @override
+  String get sourcePhone => 'Phone';
+
+  @override
+  String get sourceSimulated => 'Simulated';
+
+  @override
+  String get sourceReplay => 'Replay';
+
+  @override
+  String get sourceExternal => 'External hardware';
+
+  @override
+  String reasonInBlindSpot(String object, String side) {
+    return '$object in the $side blind spot';
+  }
+
+  @override
+  String reasonApproachingInBlindSpot(String object, String side) {
+    return '$object approaching the $side blind spot';
+  }
+
+  @override
+  String reasonManeuverTowardObject(String object, String side) {
+    return '$object on the maneuver side ($side)';
+  }
+
+  @override
+  String reasonTurnPathConflict(String object, String side) {
+    return 'Predicted turn path conflict with $object ($side)';
+  }
+
+  @override
+  String reasonReversePathConflict(String object) {
+    return '$object in the reversing path';
+  }
+
+  @override
+  String reasonCollisionCourse(String object, String side) {
+    return 'Collision course on the $side: $object';
+  }
+
+  @override
+  String reasonCloseProximity(String object, String side) {
+    return '$object very close on the $side';
+  }
+
+  @override
+  String reasonMoveOffProximity(String object) {
+    return '$object in the move-off area';
+  }
+
+  @override
+  String reasonInWarningZone(String object, String side) {
+    return '$object in the $side warning zone';
+  }
+
+  @override
+  String get reasonLowConfidence => 'Low-confidence measurement';
+
+  @override
+  String get reasonPredictedOnly => 'Position is predicted (no measurement)';
+
+  @override
+  String get reasonEstimatedRange =>
+      'Range is a camera estimate, not a measurement';
+
+  @override
+  String reasonSensorFault(String side) {
+    return 'Fault in a sensor monitoring the $side';
+  }
+
+  @override
+  String reasonInsufficientData(String side) {
+    return 'Risk cannot be assessed due to insufficient sensor data ($side)';
+  }
+
+  @override
+  String speechCritical(String side) {
+    return 'Warning! Critical risk on the $side.';
+  }
+
+  @override
+  String speechSensorFault(String side) {
+    return 'Sensor fault on the $side.';
+  }
+
+  @override
+  String get maneuverStationary => 'Stationary';
+
+  @override
+  String get maneuverStraight => 'Driving straight';
+
+  @override
+  String get maneuverTurningLeft => 'Turning left';
+
+  @override
+  String get maneuverTurningRight => 'Turning right';
+
+  @override
+  String get maneuverLaneChangeLeft => 'Changing lane left';
+
+  @override
+  String get maneuverLaneChangeRight => 'Changing lane right';
+
+  @override
+  String get maneuverReversing => 'Reversing';
+
+  @override
+  String get connDisabled => 'Disabled';
+
+  @override
+  String get connConnecting => 'Connecting';
+
+  @override
+  String get connActive => 'Active';
+
+  @override
+  String get connStale => 'Data delayed';
+
+  @override
+  String get connFault => 'No data / fault';
+
+  @override
+  String get connBlocked => 'View blocked';
+
+  @override
+  String get connDegraded => 'Degraded';
+
+  @override
+  String get zoneKindBlindSpot => 'Blind spot';
+
+  @override
+  String get zoneKindWarning => 'Warning zone';
+
+  @override
+  String get zoneKindManeuver => 'Maneuver area';
+
+  @override
+  String get dataQualitySample => 'Sample dimensions (unverified)';
+
+  @override
+  String get dataQualityUserMeasured => 'User measured';
+
+  @override
+  String get dataQualityVerified => 'Verified data';
+
+  @override
+  String get calibrationNotCalibrated => 'Not calibrated';
+
+  @override
+  String get calibrationEstimated => 'Estimated';
+
+  @override
+  String get calibrationCalibrated => 'Calibrated';
+
+  @override
+  String get onboardingWelcomeTitle => 'Welcome to G-TECH';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'A mobile prototype of a system that detects objects in the blind spots of different vehicle types, calculates risk and warns the driver.';
+
+  @override
+  String get onboardingSimTitle => 'Simulation first';
+
+  @override
+  String get onboardingSimBody =>
+      'Radar, LiDAR, ultrasonic, IMU and GPS sensors are simulated in software. No external hardware or internet is needed.';
+
+  @override
+  String get onboardingProfilesTitle => 'One app for every vehicle';
+
+  @override
+  String get onboardingProfilesBody =>
+      'Vehicle geometry, sensor positions and risk zones come from the vehicle profile. Change the profile and the radar and risk zones change with it.';
+
+  @override
+  String get onboardingSafetyTitle => 'Safety notice';
+
+  @override
+  String get onboardingAccept => 'I have read and understood';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String get dashActiveProfile => 'Active vehicle profile';
+
+  @override
+  String get dashMode => 'Operating mode';
+
+  @override
+  String get dashTargets => 'Detected targets';
+
+  @override
+  String get dashSensors => 'Active sensors';
+
+  @override
+  String dashSensorsValue(String active, String total) {
+    return '$active / $total';
+  }
+
+  @override
+  String get dashRisk => 'Risk level';
+
+  @override
+  String get dashHealth => 'System health';
+
+  @override
+  String get dashHealthOk => 'All good';
+
+  @override
+  String dashHealthIssues(String count) {
+    return '$count sensor issue(s)';
+  }
+
+  @override
+  String get dashPerformance => 'Processing performance';
+
+  @override
+  String dashPerformanceValue(String hz, String ms) {
+    return '$ms ms · $hz Hz';
+  }
+
+  @override
+  String get dashSessionIdle => 'Session not running';
+
+  @override
+  String get dashSessionRunning => 'Session running';
+
+  @override
+  String get dashSessionPaused => 'Paused';
+
+  @override
+  String get dashSessionFinished => 'Scenario finished';
+
+  @override
+  String get dashOpenRadar => 'Open radar';
+
+  @override
+  String get dashQuickActions => 'Quick actions';
+
+  @override
+  String get dashTopRisks => 'Top risks';
+
+  @override
+  String get dashNoRisks => 'No risks reported right now.';
+
+  @override
+  String get dashEgoSpeed => 'Vehicle speed';
+
+  @override
+  String get dashScenario => 'Scenario';
+
+  @override
+  String get dashChangeProfile => 'Change profile';
+
+  @override
+  String get radarLayers => 'Layers';
+
+  @override
+  String get radarLayerZones => 'Risk zones';
+
+  @override
+  String get radarLayerCoverage => 'Sensor coverage';
+
+  @override
+  String get radarLayerRaw => 'Raw detections';
+
+  @override
+  String get radarLayerPredictions => 'Predicted paths';
+
+  @override
+  String get radarLayerTruth => 'Ground truth (simulation only)';
+
+  @override
+  String get radarLayerLanes => 'Road and lanes';
+
+  @override
+  String get radarResetView => 'Reset view';
+
+  @override
+  String get radarZoomIn => 'Zoom in';
+
+  @override
+  String get radarZoomOut => 'Zoom out';
+
+  @override
+  String get radarNoSession => 'Start a session to see radar data.';
+
+  @override
+  String radarTrackTitle(String id) {
+    return 'Target #$id';
+  }
+
+  @override
+  String get radarDistance => 'Distance';
+
+  @override
+  String get radarSpeed => 'Speed';
+
+  @override
+  String get radarRelativeSpeed => 'Closing speed';
+
+  @override
+  String get radarHeading => 'Heading';
+
+  @override
+  String get radarTrackAge => 'Track age';
+
+  @override
+  String get radarLastSeen => 'Last measurement';
+
+  @override
+  String get radarConfidence => 'Track confidence';
+
+  @override
+  String get radarClassConfidence => 'Class confidence';
+
+  @override
+  String get radarSensors => 'Contributing sensors';
+
+  @override
+  String get radarTtc => 'Time to collision (TTC)';
+
+  @override
+  String get radarTtcNone => 'No collision geometry';
+
+  @override
+  String get radarMinDistance => 'Predicted minimum distance';
+
+  @override
+  String get radarPositionStd => 'Position uncertainty';
+
+  @override
+  String get radarCoasting => 'Position is predicted';
+
+  @override
+  String get radarBearingAmbiguous =>
+      'Bearing unknown (range-only measurement)';
+
+  @override
+  String radarScale(String meters) {
+    return '$meters m';
+  }
+
+  @override
+  String agoSeconds(String seconds) {
+    return '$seconds s ago';
+  }
+
+  @override
+  String get indicatorLeft => 'Left indicator';
+
+  @override
+  String get indicatorRight => 'Right indicator';
+
+  @override
+  String get gearReverse => 'Reverse gear';
+
+  @override
+  String get simScenario => 'Scenario';
+
+  @override
+  String get simChooseScenario => 'Choose scenario';
+
+  @override
+  String get simBuiltInScenarios => 'Built-in scenarios';
+
+  @override
+  String get simCustomScenarios => 'My scenarios';
+
+  @override
+  String get simSpeed => 'Simulation speed';
+
+  @override
+  String simSpeedValue(String factor) {
+    return '$factor×';
+  }
+
+  @override
+  String get simTime => 'Scenario time';
+
+  @override
+  String simTimeValue(String time, String total) {
+    return '$time / $total s';
+  }
+
+  @override
+  String simSeed(String seed) {
+    return 'Seed: $seed';
+  }
+
+  @override
+  String get simManualDrive => 'Manual drive';
+
+  @override
+  String get simManualDriveHint =>
+      'When on, the values below replace the scenario\'s driving commands.';
+
+  @override
+  String get simTargetSpeed => 'Target speed';
+
+  @override
+  String get simSteering => 'Steering';
+
+  @override
+  String get simEditMode => 'Edit scene';
+
+  @override
+  String get simEditHint => 'Drag objects to move them. Tap to select.';
+
+  @override
+  String get simAddObject => 'Add object';
+
+  @override
+  String get simRemoveObject => 'Remove object';
+
+  @override
+  String get simObjectSpeed => 'Object speed';
+
+  @override
+  String get simObjectHeading => 'Object heading';
+
+  @override
+  String get simSaveScenario => 'Save as scenario';
+
+  @override
+  String get simScenarioName => 'Scenario name';
+
+  @override
+  String get simScenarioSaved => 'Scenario saved';
+
+  @override
+  String get simEnvironment => 'Environment';
+
+  @override
+  String get simLight => 'Light';
+
+  @override
+  String get simRain => 'Rain';
+
+  @override
+  String get simFog => 'Fog';
+
+  @override
+  String get simEnvironmentNote =>
+      'Environment effects are illustrative; they do not represent real sensor performance.';
+
+  @override
+  String simUsesProfile(String name) {
+    return 'This scenario runs with profile: $name';
+  }
+
+  @override
+  String get simExpectHazard => 'Expectation: hazard alert';
+
+  @override
+  String get simExpectNoHazard => 'Expectation: no hazard alert';
+
+  @override
+  String get simExpectFault => 'Expectation: sensor fault report';
+
+  @override
+  String get simFinished => 'Scenario finished. Reset to run again.';
+
+  @override
+  String get simControls => 'Controls';
+
+  @override
+  String get vehBuiltIn => 'Built-in profile';
+
+  @override
+  String get vehCustom => 'User profile';
+
+  @override
+  String get vehSetActive => 'Set as active';
+
+  @override
+  String get vehIsActive => 'Active profile';
+
+  @override
+  String get vehNewProfile => 'New profile';
+
+  @override
+  String get vehName => 'Profile name';
+
+  @override
+  String get vehBrand => 'Brand';
+
+  @override
+  String get vehModel => 'Model';
+
+  @override
+  String get vehType => 'Vehicle type';
+
+  @override
+  String get vehLength => 'Length';
+
+  @override
+  String get vehWidth => 'Width';
+
+  @override
+  String get vehHeight => 'Height';
+
+  @override
+  String get vehWheelbase => 'Wheelbase';
+
+  @override
+  String get vehFrontOverhang => 'Front overhang';
+
+  @override
+  String get vehRearOverhang => 'Rear overhang';
+
+  @override
+  String get vehTurnRadius => 'Minimum turning radius';
+
+  @override
+  String get vehMaxSteer => 'Maximum steering angle';
+
+  @override
+  String get vehTrailer => 'Trailer';
+
+  @override
+  String get vehHasTrailer => 'Trailer attached';
+
+  @override
+  String get vehTrailerLength => 'Trailer length';
+
+  @override
+  String get vehTrailerWidth => 'Trailer width';
+
+  @override
+  String get vehKingpinToAxle => 'Kingpin-to-axle distance';
+
+  @override
+  String vehSensorCount(String count) {
+    return '$count sensors';
+  }
+
+  @override
+  String vehZoneCount(String count) {
+    return '$count risk zones';
+  }
+
+  @override
+  String vehDimensions(String length, String width) {
+    return '$length × $width m';
+  }
+
+  @override
+  String vehCopySuffix(String name) {
+    return '$name (copy)';
+  }
+
+  @override
+  String get vehBuiltInReadOnly =>
+      'Built-in profiles are read-only. Duplicate one to edit it.';
+
+  @override
+  String get vehAutoZones => 'Derive risk zones from dimensions automatically';
+
+  @override
+  String get vehAutoSensors =>
+      'Derive sensor layout from dimensions automatically';
+
+  @override
+  String get vehPreview => 'Preview';
+
+  @override
+  String get vehExportTitle => 'Profile JSON';
+
+  @override
+  String get vehImportTitle => 'Import profile';
+
+  @override
+  String get vehImportHint => 'Paste an exported profile JSON.';
+
+  @override
+  String vehImportInvalid(String message) {
+    return 'Not a valid profile: $message';
+  }
+
+  @override
+  String get vehCannotDeleteActive => 'The active profile cannot be deleted.';
+
+  @override
+  String get vehEditGeometry => 'Edit geometry';
+
+  @override
+  String get vehEditSensors => 'Edit sensors';
+
+  @override
+  String get errDimensionsMustBePositive =>
+      'Dimensions must be greater than zero.';
+
+  @override
+  String get errWheelbaseMustBePositive =>
+      'Wheelbase must be greater than zero.';
+
+  @override
+  String get errOverhangMustNotBeNegative => 'Overhangs cannot be negative.';
+
+  @override
+  String get errLengthMismatch =>
+      'Length must equal wheelbase plus front and rear overhang.';
+
+  @override
+  String get errTurnRadiusTooSmall =>
+      'Turning radius cannot be smaller than the wheelbase.';
+
+  @override
+  String get errTrailerDimensionsInvalid => 'Trailer dimensions are invalid.';
+
+  @override
+  String get errNameRequired => 'A name is required.';
+
+  @override
+  String get errInvalidNumber => 'Enter a valid number.';
+
+  @override
+  String get sensPosition => 'Position (x, y, z)';
+
+  @override
+  String get sensYaw => 'Mounting angle';
+
+  @override
+  String get sensFov => 'Field of view';
+
+  @override
+  String get sensRange => 'Range';
+
+  @override
+  String get sensMinRange => 'Minimum range';
+
+  @override
+  String get sensMaxRange => 'Maximum range';
+
+  @override
+  String get sensRate => 'Sample rate';
+
+  @override
+  String get sensLatency => 'Latency';
+
+  @override
+  String get sensNoise => 'Measurement noise';
+
+  @override
+  String get sensMissProbability => 'Miss probability';
+
+  @override
+  String get sensFalseAlarm => 'False target rate';
+
+  @override
+  String get sensBeams => 'Beam count';
+
+  @override
+  String get sensSource => 'Data source';
+
+  @override
+  String get sensLastData => 'Last data';
+
+  @override
+  String get sensLoss => 'Data loss';
+
+  @override
+  String get sensFrames => 'Frames received';
+
+  @override
+  String get sensNever => 'never';
+
+  @override
+  String get sensEnabled => 'Sensor enabled';
+
+  @override
+  String get sensNoneConfigured => 'No sensors configured.';
+
+  @override
+  String get sensNoDataVsNoTarget =>
+      '\"No data\" means no measurements are arriving. If the sensor works but sees no target, the state stays \"Active\".';
+
+  @override
+  String get sensAdd => 'Add sensor';
+
+  @override
+  String get sensName => 'Sensor name';
+
+  @override
+  String get sensId => 'ID';
+
+  @override
+  String get sensCalibration => 'Calibration';
+
+  @override
+  String get alertEmpty => 'No alerts recorded yet.';
+
+  @override
+  String get alertFilterAll => 'All';
+
+  @override
+  String get alertFilterSimulated => 'Simulated';
+
+  @override
+  String get alertFilterReal => 'Real';
+
+  @override
+  String get alertClearAll => 'Clear history';
+
+  @override
+  String get alertClearConfirm => 'The entire alert history will be deleted.';
+
+  @override
+  String get alertChannels => 'Channels';
+
+  @override
+  String get channelVisual => 'Visual';
+
+  @override
+  String get channelSound => 'Sound';
+
+  @override
+  String get channelVibration => 'Vibration';
+
+  @override
+  String get channelSpeech => 'Speech';
+
+  @override
+  String get channelLog => 'Log';
+
+  @override
+  String alertTtcValue(String seconds) {
+    return 'TTC $seconds s';
+  }
+
+  @override
+  String alertDistanceValue(String meters) {
+    return '$meters m';
+  }
+
+  @override
+  String get setAppearance => 'Appearance';
+
+  @override
+  String get setTheme => 'Theme';
+
+  @override
+  String get setThemeSystem => 'System';
+
+  @override
+  String get setThemeLight => 'Light';
+
+  @override
+  String get setThemeDark => 'Dark';
+
+  @override
+  String get setLanguage => 'Language';
+
+  @override
+  String get setLanguageTr => 'Türkçe';
+
+  @override
+  String get setLanguageEn => 'English';
+
+  @override
+  String get setSpeedUnit => 'Speed unit';
+
+  @override
+  String get setAlerts => 'Alerts';
+
+  @override
+  String get setSound => 'Sound alerts';
+
+  @override
+  String get setVibration => 'Vibration';
+
+  @override
+  String get setSpeech => 'Spoken alerts';
+
+  @override
+  String get setMinLevel => 'Minimum alert level';
+
+  @override
+  String get setMinLevelHint =>
+      'Risks below this level are only shown on screen.';
+
+  @override
+  String get setTestAlert => 'Test alert';
+
+  @override
+  String get setRisk => 'Risk thresholds';
+
+  @override
+  String get setRiskNote =>
+      'Thresholds are experimental; they are not validated with field data and claim no regulatory compliance.';
+
+  @override
+  String get setTtcCritical => 'Critical TTC threshold';
+
+  @override
+  String get setTtcHigh => 'High-risk TTC threshold';
+
+  @override
+  String get setTtcMedium => 'Medium-risk TTC threshold';
+
+  @override
+  String get setHighDistance => 'Close-pass distance';
+
+  @override
+  String get setProximity => 'Proximity distance';
+
+  @override
+  String get setRestoreDefaults => 'Restore defaults';
+
+  @override
+  String get setPerformance => 'Performance';
+
+  @override
+  String get setPerformanceMode => 'Performance mode';
+
+  @override
+  String get setPerformanceModeHint =>
+      'Lowers processing rate and drawing detail for low-end phones.';
+
+  @override
+  String get setData => 'Data and privacy';
+
+  @override
+  String get setRecordSessions => 'Record sessions';
+
+  @override
+  String get setRecordSessionsHint =>
+      'Sensor data is stored for replay. Camera images are never recorded.';
+
+  @override
+  String get setRetention => 'Record retention';
+
+  @override
+  String setRetentionDays(String days) {
+    return '$days days';
+  }
+
+  @override
+  String get setRetentionForever => 'Forever';
+
+  @override
+  String get setStorageUsed => 'Database size';
+
+  @override
+  String get setClearHistory => 'Delete all history';
+
+  @override
+  String get setClearHistoryConfirm =>
+      'Alerts, sessions, recordings and test results will be deleted. Profiles and settings are kept.';
+
+  @override
+  String get setPrivacyNote =>
+      'Camera images and location data never leave the device. The app uses no account, cloud or server.';
+
+  @override
+  String get setShowOnboarding => 'Show first setup again';
+
+  @override
+  String get aboutProject => 'Project';
+
+  @override
+  String get aboutProjectBody =>
+      'G-TECH is a smart blind spot detection and risk warning system adaptable to all vehicle types. Instead of one app per vehicle it uses a shared core and dynamic vehicle profiles.';
+
+  @override
+  String get aboutTeam => 'Team';
+
+  @override
+  String get aboutVersion => 'Version';
+
+  @override
+  String get aboutPrinciples => 'Development principles';
+
+  @override
+  String get aboutLicenses => 'Open-source licenses';
+
+  @override
+  String get aboutLimitations => 'Limitations';
+
+  @override
+  String get aboutLimitationsBody =>
+      'It does not act on brakes, throttle or steering. A single phone camera cannot see every blind spot. Range from a monocular image is only an estimate. Simulation results do not represent real-world performance. Compliance with regulations such as UNECE R151/R159 has not been verified.';
+
+  @override
+  String moreComingPhase(String phase) {
+    return 'This screen will be added in phase $phase.';
+  }
+}

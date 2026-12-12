@@ -1,0 +1,689 @@
+{
+  "@@locale": "tr",
+  "appTitle": "G-TECH",
+  "appSubtitle": "Akıllı Kör Nokta Algılama ve Risk Uyarı Sistemi",
+  "teamName": "G-TECH DENEYAP Teknoloji Takımı",
+  "researchBadge": "Araştırma prototipi",
+  "researchDisclaimer": "Bu uygulama eğitim ve araştırma prototipidir. Sertifikalı bir güvenlik sistemi değildir; gerçek trafikte güvenlik amacıyla kullanılmamalıdır.",
+  "ok": "Tamam",
+  "cancel": "Vazgeç",
+  "save": "Kaydet",
+  "delete": "Sil",
+  "edit": "Düzenle",
+  "duplicate": "Kopyala",
+  "close": "Kapat",
+  "start": "Başlat",
+  "stop": "Durdur",
+  "pause": "Duraklat",
+  "resume": "Devam et",
+  "reset": "Sıfırla",
+  "stepOnce": "Adım at",
+  "next": "İleri",
+  "back": "Geri",
+  "done": "Bitti",
+  "add": "Ekle",
+  "remove": "Kaldır",
+  "exportAction": "Dışa aktar",
+  "importAction": "İçe al",
+  "share": "Paylaş",
+  "select": "Seç",
+  "active": "Etkin",
+  "all": "Tümü",
+  "details": "Ayrıntılar",
+  "noData": "Veri yok",
+  "notMeasured": "ölçülmedi",
+  "unknown": "Bilinmiyor",
+  "syntheticTag": "SENTETİK",
+  "realTag": "GERÇEK",
+  "sampleTag": "ÖRNEK",
+  "experimentalTag": "DENEYSEL",
+  "estimateTag": "TAHMİN",
+  "simulationTag": "SİMÜLASYON",
+  "saved": "Kaydedildi",
+  "deleted": "Silindi",
+  "copiedToClipboard": "Panoya kopyalandı",
+  "errorWithMessage": "Hata: {message}",
+  "@errorWithMessage": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmDeleteTitle": "Silinsin mi?",
+  "confirmDeleteBody": "\"{name}\" kalıcı olarak silinecek.",
+  "@confirmDeleteBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "valueWithUnit": "{value} {unit}",
+  "@valueWithUnit": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "navDashboard": "Panel",
+  "navRadar": "Radar",
+  "navSimulation": "Simülasyon",
+  "navVehicles": "Araçlar",
+  "navMore": "Diğer",
+  "titleDashboard": "Ana kontrol paneli",
+  "titleVehicleProfiles": "Araç profilleri",
+  "titleGeometryEditor": "Araç tasarımı ve geometri",
+  "titleSensorLayout": "Sensör yerleşimi",
+  "titleRadar": "Canlı radar",
+  "titleSimulationLab": "Simülasyon laboratuvarı",
+  "titleScenarioEditor": "Senaryo oluşturma",
+  "titleCamera": "Kamera ve yapay zekâ",
+  "titleSensorCenter": "Sensör yönetim merkezi",
+  "titleFusion": "Sensör füzyonu analizi",
+  "titleTracking": "Nesne takibi",
+  "titleRisk": "Risk analizi",
+  "titleAlertHistory": "Uyarı geçmişi",
+  "titleCalibration": "Kalibrasyon merkezi",
+  "titleTestCenter": "Test ve doğrulama merkezi",
+  "titleStatistics": "İstatistikler",
+  "titleReports": "Rapor yönetimi",
+  "titleSystemHealth": "Sistem sağlığı ve hatalar",
+  "titleSettings": "Ayarlar",
+  "titleAbout": "Proje ve ekip",
+  "titleMountingGuide": "Teknik montaj rehberi",
+  "titleOnboarding": "İlk kurulum",
+  "sectionPerception": "Algılama",
+  "sectionVehicle": "Araç ve sensörler",
+  "sectionData": "Test ve veriler",
+  "sectionApp": "Uygulama",
+  "vehicleTypeCar": "Otomobil",
+  "vehicleTypeMotorcycle": "Motosiklet",
+  "vehicleTypeMinibus": "Minibüs",
+  "vehicleTypePanelVan": "Panelvan",
+  "vehicleTypePickup": "Kamyonet",
+  "vehicleTypeTruck": "Kamyon",
+  "vehicleTypeBus": "Otobüs",
+  "vehicleTypeTractor": "Çekici",
+  "vehicleTypeTractorTrailer": "Treylerli araç",
+  "vehicleTypeConstructionMachine": "İş makinesi",
+  "vehicleTypeCustom": "Özel araç",
+  "sensorTypeCamera": "Kamera",
+  "sensorTypeRadar": "Radar",
+  "sensorTypeLidar": "LiDAR",
+  "sensorTypeUltrasonic": "Ultrasonik",
+  "sensorTypeTof": "ToF",
+  "sensorTypeImu": "IMU",
+  "sensorTypeGps": "GPS/GNSS",
+  "sensorTypeMagnetometer": "Manyetometre",
+  "sensorTypeWheelSpeed": "Tekerlek hızı",
+  "sensorTypeSteeringAngle": "Direksiyon açısı",
+  "sensorTypeArticulationAngle": "Mafsal açısı",
+  "sensorTypeAmbientLight": "Ortam ışığı",
+  "sensorTypeRain": "Yağmur",
+  "sensorTypeTemperature": "Sıcaklık",
+  "sensorTypeHumidity": "Nem",
+  "sensorTypeVibration": "Titreşim",
+  "sensorTypePower": "Güç ve enerji",
+  "objectClassUnknown": "Bilinmeyen nesne",
+  "objectClassPedestrian": "Yaya",
+  "objectClassBicycle": "Bisiklet",
+  "objectClassMotorcycle": "Motosiklet",
+  "objectClassCar": "Otomobil",
+  "objectClassTruck": "Kamyon",
+  "objectClassBus": "Otobüs",
+  "objectClassAnimal": "Hayvan",
+  "objectClassStaticObstacle": "Sabit engel",
+  "objectClassBarrier": "Bariyer",
+  "objectClassWall": "Duvar",
+  "objectClassTrafficCone": "Trafik konisi",
+  "riskNone": "Risk yok",
+  "riskLow": "Düşük risk",
+  "riskMedium": "Orta risk",
+  "riskHigh": "Yüksek risk",
+  "riskCritical": "Kritik risk",
+  "riskInsufficientData": "Veri yetersiz",
+  "riskSensorFault": "Sensör arızası",
+  "sideLeft": "Sol",
+  "sideRight": "Sağ",
+  "sideFront": "Ön",
+  "sideRear": "Arka",
+  "modeFullSimulation": "Tam simülasyon",
+  "modePhoneSensors": "Telefon sensörleri",
+  "modeHybrid": "Hibrit",
+  "modeReplay": "Kayıt oynatma",
+  "modeFullSimulationDesc": "Bütün sensör verileri yazılımla üretilir. İzin ve donanım gerektirmez.",
+  "modePhoneSensorsDesc": "Telefonun fiziksel sensörlerinden gerçek veri okunur.",
+  "modeHybridDesc": "Gerçek telefon sensörleri ve sanal sensörler birlikte çalışır; veriler ayrı işaretlenir.",
+  "modeReplayDesc": "Önceden kaydedilmiş bir oturum yeniden oynatılır.",
+  "sourcePhone": "Telefon",
+  "sourceSimulated": "Simülasyon",
+  "sourceReplay": "Kayıt",
+  "sourceExternal": "Harici donanım",
+  "reasonInBlindSpot": "{side} kör noktada {object}",
+  "@reasonInBlindSpot": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonApproachingInBlindSpot": "{side} kör noktaya yaklaşan {object}",
+  "@reasonApproachingInBlindSpot": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonManeuverTowardObject": "Manevra yönünde ({side}) {object} var",
+  "@reasonManeuverTowardObject": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonTurnPathConflict": "Dönüş alanı ile {object} konumunun tahmini kesişimi ({side})",
+  "@reasonTurnPathConflict": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonReversePathConflict": "Geri manevra yolunda {object}",
+  "@reasonReversePathConflict": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonCollisionCourse": "{side} tarafta çarpışma geometrisi: {object}",
+  "@reasonCollisionCourse": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonCloseProximity": "{side} tarafta çok yakın {object}",
+  "@reasonCloseProximity": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonMoveOffProximity": "Kalkış alanında {object}",
+  "@reasonMoveOffProximity": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonInWarningZone": "{side} uyarı bölgesinde {object}",
+  "@reasonInWarningZone": {
+    "placeholders": {
+      "object": {
+        "type": "String"
+      },
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonLowConfidence": "Düşük güvenilirlikli ölçüm",
+  "reasonPredictedOnly": "Konum tahmine dayanıyor (ölçüm yok)",
+  "reasonEstimatedRange": "Mesafe ölçüm değil, kamera tahmini",
+  "reasonSensorFault": "{side} tarafı izleyen sensörde arıza",
+  "@reasonSensorFault": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "reasonInsufficientData": "Yetersiz sensör verisi nedeniyle risk değerlendirilemiyor ({side})",
+  "@reasonInsufficientData": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "speechCritical": "Dikkat! {side} tarafta kritik risk.",
+  "@speechCritical": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "speechSensorFault": "{side} sensöründe arıza.",
+  "@speechSensorFault": {
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "maneuverStationary": "Duruyor",
+  "maneuverStraight": "Düz ilerliyor",
+  "maneuverTurningLeft": "Sola dönüyor",
+  "maneuverTurningRight": "Sağa dönüyor",
+  "maneuverLaneChangeLeft": "Sola şerit değiştiriyor",
+  "maneuverLaneChangeRight": "Sağa şerit değiştiriyor",
+  "maneuverReversing": "Geri gidiyor",
+  "connDisabled": "Kapalı",
+  "connConnecting": "Bağlanıyor",
+  "connActive": "Etkin",
+  "connStale": "Veri gecikiyor",
+  "connFault": "Veri yok / arıza",
+  "connBlocked": "Görüş kapalı",
+  "connDegraded": "Gürültülü",
+  "zoneKindBlindSpot": "Kör nokta",
+  "zoneKindWarning": "Uyarı bölgesi",
+  "zoneKindManeuver": "Manevra alanı",
+  "dataQualitySample": "Örnek ölçüler (doğrulanmamış)",
+  "dataQualityUserMeasured": "Kullanıcı ölçümü",
+  "dataQualityVerified": "Doğrulanmış veri",
+  "calibrationNotCalibrated": "Kalibre edilmedi",
+  "calibrationEstimated": "Tahmini",
+  "calibrationCalibrated": "Kalibre edildi",
+  "onboardingWelcomeTitle": "G-TECH'e hoş geldiniz",
+  "onboardingWelcomeBody": "Farklı araç türlerinin kör noktalarındaki nesneleri algılayan, risk seviyesini hesaplayan ve sürücüyü uyaran bir sistemin mobil prototipi.",
+  "onboardingSimTitle": "Önce simülasyon",
+  "onboardingSimBody": "Radar, LiDAR, ultrasonik, IMU ve GPS sensörleri yazılımla simüle edilir. Harici donanım veya internet gerekmez.",
+  "onboardingProfilesTitle": "Her araç için tek uygulama",
+  "onboardingProfilesBody": "Araç geometrisi, sensör konumları ve risk bölgeleri araç profilinden gelir. Profili değiştirdiğinizde radar ve risk bölgeleri de değişir.",
+  "onboardingSafetyTitle": "Güvenlik uyarısı",
+  "onboardingAccept": "Okudum, anladım",
+  "onboardingStart": "Başla",
+  "dashActiveProfile": "Etkin araç profili",
+  "dashMode": "Çalışma modu",
+  "dashTargets": "Algılanan hedef",
+  "dashSensors": "Etkin sensör",
+  "dashSensorsValue": "{active} / {total}",
+  "@dashSensorsValue": {
+    "placeholders": {
+      "active": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "dashRisk": "Risk seviyesi",
+  "dashHealth": "Sistem sağlığı",
+  "dashHealthOk": "Sorun yok",
+  "dashHealthIssues": "{count} sensörde sorun",
+  "@dashHealthIssues": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "dashPerformance": "İşlem performansı",
+  "dashPerformanceValue": "{ms} ms · {hz} Hz",
+  "@dashPerformanceValue": {
+    "placeholders": {
+      "hz": {
+        "type": "String"
+      },
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "dashSessionIdle": "Oturum çalışmıyor",
+  "dashSessionRunning": "Oturum çalışıyor",
+  "dashSessionPaused": "Duraklatıldı",
+  "dashSessionFinished": "Senaryo tamamlandı",
+  "dashOpenRadar": "Radarı aç",
+  "dashQuickActions": "Hızlı işlemler",
+  "dashTopRisks": "Öne çıkan riskler",
+  "dashNoRisks": "Şu an bildirilen risk yok.",
+  "dashEgoSpeed": "Araç hızı",
+  "dashScenario": "Senaryo",
+  "dashChangeProfile": "Profili değiştir",
+  "radarLayers": "Katmanlar",
+  "radarLayerZones": "Risk bölgeleri",
+  "radarLayerCoverage": "Sensör kapsama alanları",
+  "radarLayerRaw": "Ham algılamalar",
+  "radarLayerPredictions": "Tahmini hareket yolları",
+  "radarLayerTruth": "Gerçek konumlar (yalnızca simülasyon)",
+  "radarLayerLanes": "Yol ve şeritler",
+  "radarResetView": "Görünümü sıfırla",
+  "radarZoomIn": "Yakınlaştır",
+  "radarZoomOut": "Uzaklaştır",
+  "radarNoSession": "Radar verisi için bir oturum başlatın.",
+  "radarTrackTitle": "Hedef #{id}",
+  "@radarTrackTitle": {
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "radarDistance": "Mesafe",
+  "radarSpeed": "Hız",
+  "radarRelativeSpeed": "Yaklaşma hızı",
+  "radarHeading": "Hareket yönü",
+  "radarTrackAge": "Takip süresi",
+  "radarLastSeen": "Son ölçüm",
+  "radarConfidence": "Takip güveni",
+  "radarClassConfidence": "Sınıf güveni",
+  "radarSensors": "Katkı veren sensörler",
+  "radarTtc": "Çarpışmaya kalan süre (TTC)",
+  "radarTtcNone": "Çarpışma geometrisi yok",
+  "radarMinDistance": "Tahmini en küçük mesafe",
+  "radarPositionStd": "Konum belirsizliği",
+  "radarCoasting": "Konum tahmine dayanıyor",
+  "radarBearingAmbiguous": "Yön bilinmiyor (yalnızca mesafe ölçümü)",
+  "radarScale": "{meters} m",
+  "@radarScale": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "agoSeconds": "{seconds} s önce",
+  "@agoSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "indicatorLeft": "Sol sinyal",
+  "indicatorRight": "Sağ sinyal",
+  "gearReverse": "Geri vites",
+  "simScenario": "Senaryo",
+  "simChooseScenario": "Senaryo seç",
+  "simBuiltInScenarios": "Hazır senaryolar",
+  "simCustomScenarios": "Kendi senaryolarım",
+  "simSpeed": "Simülasyon hızı",
+  "simSpeedValue": "{factor}×",
+  "@simSpeedValue": {
+    "placeholders": {
+      "factor": {
+        "type": "String"
+      }
+    }
+  },
+  "simTime": "Senaryo zamanı",
+  "simTimeValue": "{time} / {total} s",
+  "@simTimeValue": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "simSeed": "Tohum: {seed}",
+  "@simSeed": {
+    "placeholders": {
+      "seed": {
+        "type": "String"
+      }
+    }
+  },
+  "simManualDrive": "Elle sürüş",
+  "simManualDriveHint": "Açıkken senaryodaki sürüş komutları yerine aşağıdaki değerler kullanılır.",
+  "simTargetSpeed": "Hedef hız",
+  "simSteering": "Direksiyon",
+  "simEditMode": "Sahneyi düzenle",
+  "simEditHint": "Nesneleri sürükleyerek taşıyın. Seçmek için dokunun.",
+  "simAddObject": "Nesne ekle",
+  "simRemoveObject": "Nesneyi kaldır",
+  "simObjectSpeed": "Nesne hızı",
+  "simObjectHeading": "Nesne yönü",
+  "simSaveScenario": "Senaryo olarak kaydet",
+  "simScenarioName": "Senaryo adı",
+  "simScenarioSaved": "Senaryo kaydedildi",
+  "simEnvironment": "Ortam koşulları",
+  "simLight": "Işık",
+  "simRain": "Yağmur",
+  "simFog": "Sis",
+  "simEnvironmentNote": "Ortam etkileri temsilîdir; gerçek sensör performansını göstermez.",
+  "simUsesProfile": "Bu senaryo şu profille çalışır: {name}",
+  "@simUsesProfile": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "simExpectHazard": "Beklenti: tehlike uyarısı",
+  "simExpectNoHazard": "Beklenti: tehlike uyarısı yok",
+  "simExpectFault": "Beklenti: sensör arızası bildirimi",
+  "simFinished": "Senaryo tamamlandı. Yeniden başlatmak için sıfırlayın.",
+  "simControls": "Kontroller",
+  "vehBuiltIn": "Hazır profil",
+  "vehCustom": "Kullanıcı profili",
+  "vehSetActive": "Etkin profil yap",
+  "vehIsActive": "Etkin profil",
+  "vehNewProfile": "Yeni profil",
+  "vehName": "Profil adı",
+  "vehBrand": "Marka",
+  "vehModel": "Model",
+  "vehType": "Araç türü",
+  "vehLength": "Uzunluk",
+  "vehWidth": "Genişlik",
+  "vehHeight": "Yükseklik",
+  "vehWheelbase": "Dingil mesafesi",
+  "vehFrontOverhang": "Ön çıkıntı",
+  "vehRearOverhang": "Arka çıkıntı",
+  "vehTurnRadius": "Minimum dönüş yarıçapı",
+  "vehMaxSteer": "En büyük direksiyon açısı",
+  "vehTrailer": "Treyler",
+  "vehHasTrailer": "Treyler bağlı",
+  "vehTrailerLength": "Treyler uzunluğu",
+  "vehTrailerWidth": "Treyler genişliği",
+  "vehKingpinToAxle": "Mafsal–aks mesafesi",
+  "vehSensorCount": "{count} sensör",
+  "@vehSensorCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "vehZoneCount": "{count} risk bölgesi",
+  "@vehZoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "vehDimensions": "{length} × {width} m",
+  "@vehDimensions": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      },
+      "width": {
+        "type": "String"
+      }
+    }
+  },
+  "vehCopySuffix": "{name} (kopya)",
+  "@vehCopySuffix": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "vehBuiltInReadOnly": "Hazır profiller değiştirilemez. Düzenlemek için kopyalayın.",
+  "vehAutoZones": "Risk bölgelerini ölçülerden otomatik türet",
+  "vehAutoSensors": "Sensör yerleşimini ölçülerden otomatik türet",
+  "vehPreview": "Önizleme",
+  "vehExportTitle": "Profil JSON",
+  "vehImportTitle": "Profil içe al",
+  "vehImportHint": "Dışa aktarılmış profil JSON metnini yapıştırın.",
+  "vehImportInvalid": "Geçerli bir profil değil: {message}",
+  "@vehImportInvalid": {
+    "placeholders": {
+      "message": {
+        "type": "String"
+      }
+    }
+  },
+  "vehCannotDeleteActive": "Etkin profil silinemez.",
+  "vehEditGeometry": "Geometriyi düzenle",
+  "vehEditSensors": "Sensörleri düzenle",
+  "errDimensionsMustBePositive": "Ölçüler sıfırdan büyük olmalı.",
+  "errWheelbaseMustBePositive": "Dingil mesafesi sıfırdan büyük olmalı.",
+  "errOverhangMustNotBeNegative": "Çıkıntılar negatif olamaz.",
+  "errLengthMismatch": "Uzunluk; dingil mesafesi, ön ve arka çıkıntının toplamına eşit olmalı.",
+  "errTurnRadiusTooSmall": "Dönüş yarıçapı dingil mesafesinden küçük olamaz.",
+  "errTrailerDimensionsInvalid": "Treyler ölçüleri geçersiz.",
+  "errNameRequired": "Ad gerekli.",
+  "errInvalidNumber": "Geçerli bir sayı girin.",
+  "sensPosition": "Konum (x, y, z)",
+  "sensYaw": "Montaj açısı",
+  "sensFov": "Görüş açısı",
+  "sensRange": "Menzil",
+  "sensMinRange": "Minimum menzil",
+  "sensMaxRange": "Maksimum menzil",
+  "sensRate": "Ölçüm sıklığı",
+  "sensLatency": "Gecikme",
+  "sensNoise": "Ölçüm gürültüsü",
+  "sensMissProbability": "Kaçırma olasılığı",
+  "sensFalseAlarm": "Yanlış hedef oranı",
+  "sensBeams": "Işın sayısı",
+  "sensSource": "Veri kaynağı",
+  "sensLastData": "Son veri",
+  "sensLoss": "Veri kaybı",
+  "sensFrames": "Alınan çerçeve",
+  "sensNever": "hiç gelmedi",
+  "sensEnabled": "Sensör etkin",
+  "sensNoneConfigured": "Tanımlı sensör yok.",
+  "sensNoDataVsNoTarget": "\"Veri yok\", sensörden hiç ölçüm gelmediği anlamına gelir. Sensör çalışıp hedef görmüyorsa durum \"Etkin\" kalır.",
+  "sensAdd": "Sensör ekle",
+  "sensName": "Sensör adı",
+  "sensId": "Kimlik",
+  "sensCalibration": "Kalibrasyon",
+  "alertEmpty": "Henüz uyarı kaydı yok.",
+  "alertFilterAll": "Tümü",
+  "alertFilterSimulated": "Simülasyon",
+  "alertFilterReal": "Gerçek",
+  "alertClearAll": "Geçmişi temizle",
+  "alertClearConfirm": "Bütün uyarı geçmişi silinecek.",
+  "alertChannels": "Kanallar",
+  "channelVisual": "Görsel",
+  "channelSound": "Ses",
+  "channelVibration": "Titreşim",
+  "channelSpeech": "Konuşma",
+  "channelLog": "Kayıt",
+  "alertTtcValue": "TTC {seconds} s",
+  "@alertTtcValue": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "alertDistanceValue": "{meters} m",
+  "@alertDistanceValue": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "setAppearance": "Görünüm",
+  "setTheme": "Tema",
+  "setThemeSystem": "Sistem",
+  "setThemeLight": "Açık",
+  "setThemeDark": "Koyu",
+  "setLanguage": "Dil",
+  "setLanguageTr": "Türkçe",
+  "setLanguageEn": "English",
+  "setSpeedUnit": "Hız birimi",
+  "setAlerts": "Uyarılar",
+  "setSound": "Sesli uyarı",
+  "setVibration": "Titreşim",
+  "setSpeech": "Konuşmalı uyarı",
+  "setMinLevel": "En düşük uyarı seviyesi",
+  "setMinLevelHint": "Bu seviyenin altındaki riskler yalnızca ekranda gösterilir.",
+  "setTestAlert": "Uyarıyı dene",
+  "setRisk": "Risk eşikleri",
+  "setRiskNote": "Eşikler deneyseldir; saha verisiyle doğrulanmamıştır ve bir düzenlemeye uygunluk iddiası taşımaz.",
+  "setTtcCritical": "Kritik TTC eşiği",
+  "setTtcHigh": "Yüksek risk TTC eşiği",
+  "setTtcMedium": "Orta risk TTC eşiği",
+  "setHighDistance": "Yakın geçiş mesafesi",
+  "setProximity": "Yakınlık mesafesi",
+  "setRestoreDefaults": "Varsayılanlara dön",
+  "setPerformance": "Performans",
+  "setPerformanceMode": "Performans modu",
+  "setPerformanceModeHint": "Düşük donanımlı telefonlar için işlem sıklığını ve çizim ayrıntısını azaltır.",
+  "setData": "Veri ve gizlilik",
+  "setRecordSessions": "Oturumları kaydet",
+  "setRecordSessionsHint": "Sensör verileri yeniden oynatma için saklanır. Kamera görüntüleri kaydedilmez.",
+  "setRetention": "Kayıt saklama süresi",
+  "setRetentionDays": "{days} gün",
+  "@setRetentionDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "setRetentionForever": "Süresiz",
+  "setStorageUsed": "Veri tabanı boyutu",
+  "setClearHistory": "Bütün geçmiş kayıtları sil",
+  "setClearHistoryConfirm": "Uyarılar, oturumlar, kayıtlar ve test sonuçları silinecek. Profiller ve ayarlar korunur.",
+  "setPrivacyNote": "Kamera görüntüsü ve konum verisi cihazdan çıkmaz. Uygulama hesap, bulut veya sunucu kullanmaz.",
+  "setShowOnboarding": "İlk kurulum ekranını yeniden göster",
+  "aboutProject": "Proje",
+  "aboutProjectBody": "G-TECH, tüm araç türlerine uyarlanabilir akıllı kör nokta algılama ve risk uyarı sistemidir. Her araç için ayrı uygulama yerine ortak bir yazılım çekirdeği ve dinamik araç profilleri kullanır.",
+  "aboutTeam": "Ekip",
+  "aboutVersion": "Sürüm",
+  "aboutPrinciples": "Geliştirme ilkeleri",
+  "aboutLicenses": "Açık kaynak lisansları",
+  "aboutLimitations": "Sınırlamalar",
+  "aboutLimitationsBody": "Fren, gaz veya direksiyona müdahale etmez. Tek bir telefon kamerası bütün kör noktaları göremez. Monoküler görüntüden mesafe yalnızca tahmin edilir. Simülasyon sonuçları gerçek dünya performansını temsil etmez. UNECE R151/R159 gibi düzenlemelere uygunluk doğrulanmamıştır.",
+  "moreComingPhase": "Bu ekran {phase}. aşamada eklenecek.",
+  "@moreComingPhase": {
+    "placeholders": {
+      "phase": {
+        "type": "String"
+      }
+    }
+  }
+}

@@ -1,0 +1,1320 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Turkish (`tr`).
+class AppLocalizationsTr extends AppLocalizations {
+  AppLocalizationsTr([String locale = 'tr']) : super(locale);
+
+  @override
+  String get appTitle => 'G-TECH';
+
+  @override
+  String get appSubtitle => 'Akıllı Kör Nokta Algılama ve Risk Uyarı Sistemi';
+
+  @override
+  String get teamName => 'G-TECH DENEYAP Teknoloji Takımı';
+
+  @override
+  String get researchBadge => 'Araştırma prototipi';
+
+  @override
+  String get researchDisclaimer =>
+      'Bu uygulama eğitim ve araştırma prototipidir. Sertifikalı bir güvenlik sistemi değildir; gerçek trafikte güvenlik amacıyla kullanılmamalıdır.';
+
+  @override
+  String get ok => 'Tamam';
+
+  @override
+  String get cancel => 'Vazgeç';
+
+  @override
+  String get save => 'Kaydet';
+
+  @override
+  String get delete => 'Sil';
+
+  @override
+  String get edit => 'Düzenle';
+
+  @override
+  String get duplicate => 'Kopyala';
+
+  @override
+  String get close => 'Kapat';
+
+  @override
+  String get start => 'Başlat';
+
+  @override
+  String get stop => 'Durdur';
+
+  @override
+  String get pause => 'Duraklat';
+
+  @override
+  String get resume => 'Devam et';
+
+  @override
+  String get reset => 'Sıfırla';
+
+  @override
+  String get stepOnce => 'Adım at';
+
+  @override
+  String get next => 'İleri';
+
+  @override
+  String get back => 'Geri';
+
+  @override
+  String get done => 'Bitti';
+
+  @override
+  String get add => 'Ekle';
+
+  @override
+  String get remove => 'Kaldır';
+
+  @override
+  String get exportAction => 'Dışa aktar';
+
+  @override
+  String get importAction => 'İçe al';
+
+  @override
+  String get share => 'Paylaş';
+
+  @override
+  String get select => 'Seç';
+
+  @override
+  String get active => 'Etkin';
+
+  @override
+  String get all => 'Tümü';
+
+  @override
+  String get details => 'Ayrıntılar';
+
+  @override
+  String get noData => 'Veri yok';
+
+  @override
+  String get notMeasured => 'ölçülmedi';
+
+  @override
+  String get unknown => 'Bilinmiyor';
+
+  @override
+  String get syntheticTag => 'SENTETİK';
+
+  @override
+  String get realTag => 'GERÇEK';
+
+  @override
+  String get sampleTag => 'ÖRNEK';
+
+  @override
+  String get experimentalTag => 'DENEYSEL';
+
+  @override
+  String get estimateTag => 'TAHMİN';
+
+  @override
+  String get simulationTag => 'SİMÜLASYON';
+
+  @override
+  String get saved => 'Kaydedildi';
+
+  @override
+  String get deleted => 'Silindi';
+
+  @override
+  String get copiedToClipboard => 'Panoya kopyalandı';
+
+  @override
+  String errorWithMessage(String message) {
+    return 'Hata: $message';
+  }
+
+  @override
+  String get confirmDeleteTitle => 'Silinsin mi?';
+
+  @override
+  String confirmDeleteBody(String name) {
+    return '\"$name\" kalıcı olarak silinecek.';
+  }
+
+  @override
+  String valueWithUnit(String unit, String value) {
+    return '$value $unit';
+  }
+
+  @override
+  String get navDashboard => 'Panel';
+
+  @override
+  String get navRadar => 'Radar';
+
+  @override
+  String get navSimulation => 'Simülasyon';
+
+  @override
+  String get navVehicles => 'Araçlar';
+
+  @override
+  String get navMore => 'Diğer';
+
+  @override
+  String get titleDashboard => 'Ana kontrol paneli';
+
+  @override
+  String get titleVehicleProfiles => 'Araç profilleri';
+
+  @override
+  String get titleGeometryEditor => 'Araç tasarımı ve geometri';
+
+  @override
+  String get titleSensorLayout => 'Sensör yerleşimi';
+
+  @override
+  String get titleRadar => 'Canlı radar';
+
+  @override
+  String get titleSimulationLab => 'Simülasyon laboratuvarı';
+
+  @override
+  String get titleScenarioEditor => 'Senaryo oluşturma';
+
+  @override
+  String get titleCamera => 'Kamera ve yapay zekâ';
+
+  @override
+  String get titleSensorCenter => 'Sensör yönetim merkezi';
+
+  @override
+  String get titleFusion => 'Sensör füzyonu analizi';
+
+  @override
+  String get titleTracking => 'Nesne takibi';
+
+  @override
+  String get titleRisk => 'Risk analizi';
+
+  @override
+  String get titleAlertHistory => 'Uyarı geçmişi';
+
+  @override
+  String get titleCalibration => 'Kalibrasyon merkezi';
+
+  @override
+  String get titleTestCenter => 'Test ve doğrulama merkezi';
+
+  @override
+  String get titleStatistics => 'İstatistikler';
+
+  @override
+  String get titleReports => 'Rapor yönetimi';
+
+  @override
+  String get titleSystemHealth => 'Sistem sağlığı ve hatalar';
+
+  @override
+  String get titleSettings => 'Ayarlar';
+
+  @override
+  String get titleAbout => 'Proje ve ekip';
+
+  @override
+  String get titleMountingGuide => 'Teknik montaj rehberi';
+
+  @override
+  String get titleOnboarding => 'İlk kurulum';
+
+  @override
+  String get sectionPerception => 'Algılama';
+
+  @override
+  String get sectionVehicle => 'Araç ve sensörler';
+
+  @override
+  String get sectionData => 'Test ve veriler';
+
+  @override
+  String get sectionApp => 'Uygulama';
+
+  @override
+  String get vehicleTypeCar => 'Otomobil';
+
+  @override
+  String get vehicleTypeMotorcycle => 'Motosiklet';
+
+  @override
+  String get vehicleTypeMinibus => 'Minibüs';
+
+  @override
+  String get vehicleTypePanelVan => 'Panelvan';
+
+  @override
+  String get vehicleTypePickup => 'Kamyonet';
+
+  @override
+  String get vehicleTypeTruck => 'Kamyon';
+
+  @override
+  String get vehicleTypeBus => 'Otobüs';
+
+  @override
+  String get vehicleTypeTractor => 'Çekici';
+
+  @override
+  String get vehicleTypeTractorTrailer => 'Treylerli araç';
+
+  @override
+  String get vehicleTypeConstructionMachine => 'İş makinesi';
+
+  @override
+  String get vehicleTypeCustom => 'Özel araç';
+
+  @override
+  String get sensorTypeCamera => 'Kamera';
+
+  @override
+  String get sensorTypeRadar => 'Radar';
+
+  @override
+  String get sensorTypeLidar => 'LiDAR';
+
+  @override
+  String get sensorTypeUltrasonic => 'Ultrasonik';
+
+  @override
+  String get sensorTypeTof => 'ToF';
+
+  @override
+  String get sensorTypeImu => 'IMU';
+
+  @override
+  String get sensorTypeGps => 'GPS/GNSS';
+
+  @override
+  String get sensorTypeMagnetometer => 'Manyetometre';
+
+  @override
+  String get sensorTypeWheelSpeed => 'Tekerlek hızı';
+
+  @override
+  String get sensorTypeSteeringAngle => 'Direksiyon açısı';
+
+  @override
+  String get sensorTypeArticulationAngle => 'Mafsal açısı';
+
+  @override
+  String get sensorTypeAmbientLight => 'Ortam ışığı';
+
+  @override
+  String get sensorTypeRain => 'Yağmur';
+
+  @override
+  String get sensorTypeTemperature => 'Sıcaklık';
+
+  @override
+  String get sensorTypeHumidity => 'Nem';
+
+  @override
+  String get sensorTypeVibration => 'Titreşim';
+
+  @override
+  String get sensorTypePower => 'Güç ve enerji';
+
+  @override
+  String get objectClassUnknown => 'Bilinmeyen nesne';
+
+  @override
+  String get objectClassPedestrian => 'Yaya';
+
+  @override
+  String get objectClassBicycle => 'Bisiklet';
+
+  @override
+  String get objectClassMotorcycle => 'Motosiklet';
+
+  @override
+  String get objectClassCar => 'Otomobil';
+
+  @override
+  String get objectClassTruck => 'Kamyon';
+
+  @override
+  String get objectClassBus => 'Otobüs';
+
+  @override
+  String get objectClassAnimal => 'Hayvan';
+
+  @override
+  String get objectClassStaticObstacle => 'Sabit engel';
+
+  @override
+  String get objectClassBarrier => 'Bariyer';
+
+  @override
+  String get objectClassWall => 'Duvar';
+
+  @override
+  String get objectClassTrafficCone => 'Trafik konisi';
+
+  @override
+  String get riskNone => 'Risk yok';
+
+  @override
+  String get riskLow => 'Düşük risk';
+
+  @override
+  String get riskMedium => 'Orta risk';
+
+  @override
+  String get riskHigh => 'Yüksek risk';
+
+  @override
+  String get riskCritical => 'Kritik risk';
+
+  @override
+  String get riskInsufficientData => 'Veri yetersiz';
+
+  @override
+  String get riskSensorFault => 'Sensör arızası';
+
+  @override
+  String get sideLeft => 'Sol';
+
+  @override
+  String get sideRight => 'Sağ';
+
+  @override
+  String get sideFront => 'Ön';
+
+  @override
+  String get sideRear => 'Arka';
+
+  @override
+  String get modeFullSimulation => 'Tam simülasyon';
+
+  @override
+  String get modePhoneSensors => 'Telefon sensörleri';
+
+  @override
+  String get modeHybrid => 'Hibrit';
+
+  @override
+  String get modeReplay => 'Kayıt oynatma';
+
+  @override
+  String get modeFullSimulationDesc =>
+      'Bütün sensör verileri yazılımla üretilir. İzin ve donanım gerektirmez.';
+
+  @override
+  String get modePhoneSensorsDesc =>
+      'Telefonun fiziksel sensörlerinden gerçek veri okunur.';
+
+  @override
+  String get modeHybridDesc =>
+      'Gerçek telefon sensörleri ve sanal sensörler birlikte çalışır; veriler ayrı işaretlenir.';
+
+  @override
+  String get modeReplayDesc =>
+      'Önceden kaydedilmiş bir oturum yeniden oynatılır.';
+
+  @override
+  String get sourcePhone => 'Telefon';
+
+  @override
+  String get sourceSimulated => 'Simülasyon';
+
+  @override
+  String get sourceReplay => 'Kayıt';
+
+  @override
+  String get sourceExternal => 'Harici donanım';
+
+  @override
+  String reasonInBlindSpot(String object, String side) {
+    return '$side kör noktada $object';
+  }
+
+  @override
+  String reasonApproachingInBlindSpot(String object, String side) {
+    return '$side kör noktaya yaklaşan $object';
+  }
+
+  @override
+  String reasonManeuverTowardObject(String object, String side) {
+    return 'Manevra yönünde ($side) $object var';
+  }
+
+  @override
+  String reasonTurnPathConflict(String object, String side) {
+    return 'Dönüş alanı ile $object konumunun tahmini kesişimi ($side)';
+  }
+
+  @override
+  String reasonReversePathConflict(String object) {
+    return 'Geri manevra yolunda $object';
+  }
+
+  @override
+  String reasonCollisionCourse(String object, String side) {
+    return '$side tarafta çarpışma geometrisi: $object';
+  }
+
+  @override
+  String reasonCloseProximity(String object, String side) {
+    return '$side tarafta çok yakın $object';
+  }
+
+  @override
+  String reasonMoveOffProximity(String object) {
+    return 'Kalkış alanında $object';
+  }
+
+  @override
+  String reasonInWarningZone(String object, String side) {
+    return '$side uyarı bölgesinde $object';
+  }
+
+  @override
+  String get reasonLowConfidence => 'Düşük güvenilirlikli ölçüm';
+
+  @override
+  String get reasonPredictedOnly => 'Konum tahmine dayanıyor (ölçüm yok)';
+
+  @override
+  String get reasonEstimatedRange => 'Mesafe ölçüm değil, kamera tahmini';
+
+  @override
+  String reasonSensorFault(String side) {
+    return '$side tarafı izleyen sensörde arıza';
+  }
+
+  @override
+  String reasonInsufficientData(String side) {
+    return 'Yetersiz sensör verisi nedeniyle risk değerlendirilemiyor ($side)';
+  }
+
+  @override
+  String speechCritical(String side) {
+    return 'Dikkat! $side tarafta kritik risk.';
+  }
+
+  @override
+  String speechSensorFault(String side) {
+    return '$side sensöründe arıza.';
+  }
+
+  @override
+  String get maneuverStationary => 'Duruyor';
+
+  @override
+  String get maneuverStraight => 'Düz ilerliyor';
+
+  @override
+  String get maneuverTurningLeft => 'Sola dönüyor';
+
+  @override
+  String get maneuverTurningRight => 'Sağa dönüyor';
+
+  @override
+  String get maneuverLaneChangeLeft => 'Sola şerit değiştiriyor';
+
+  @override
+  String get maneuverLaneChangeRight => 'Sağa şerit değiştiriyor';
+
+  @override
+  String get maneuverReversing => 'Geri gidiyor';
+
+  @override
+  String get connDisabled => 'Kapalı';
+
+  @override
+  String get connConnecting => 'Bağlanıyor';
+
+  @override
+  String get connActive => 'Etkin';
+
+  @override
+  String get connStale => 'Veri gecikiyor';
+
+  @override
+  String get connFault => 'Veri yok / arıza';
+
+  @override
+  String get connBlocked => 'Görüş kapalı';
+
+  @override
+  String get connDegraded => 'Gürültülü';
+
+  @override
+  String get zoneKindBlindSpot => 'Kör nokta';
+
+  @override
+  String get zoneKindWarning => 'Uyarı bölgesi';
+
+  @override
+  String get zoneKindManeuver => 'Manevra alanı';
+
+  @override
+  String get dataQualitySample => 'Örnek ölçüler (doğrulanmamış)';
+
+  @override
+  String get dataQualityUserMeasured => 'Kullanıcı ölçümü';
+
+  @override
+  String get dataQualityVerified => 'Doğrulanmış veri';
+
+  @override
+  String get calibrationNotCalibrated => 'Kalibre edilmedi';
+
+  @override
+  String get calibrationEstimated => 'Tahmini';
+
+  @override
+  String get calibrationCalibrated => 'Kalibre edildi';
+
+  @override
+  String get onboardingWelcomeTitle => 'G-TECH\'e hoş geldiniz';
+
+  @override
+  String get onboardingWelcomeBody =>
+      'Farklı araç türlerinin kör noktalarındaki nesneleri algılayan, risk seviyesini hesaplayan ve sürücüyü uyaran bir sistemin mobil prototipi.';
+
+  @override
+  String get onboardingSimTitle => 'Önce simülasyon';
+
+  @override
+  String get onboardingSimBody =>
+      'Radar, LiDAR, ultrasonik, IMU ve GPS sensörleri yazılımla simüle edilir. Harici donanım veya internet gerekmez.';
+
+  @override
+  String get onboardingProfilesTitle => 'Her araç için tek uygulama';
+
+  @override
+  String get onboardingProfilesBody =>
+      'Araç geometrisi, sensör konumları ve risk bölgeleri araç profilinden gelir. Profili değiştirdiğinizde radar ve risk bölgeleri de değişir.';
+
+  @override
+  String get onboardingSafetyTitle => 'Güvenlik uyarısı';
+
+  @override
+  String get onboardingAccept => 'Okudum, anladım';
+
+  @override
+  String get onboardingStart => 'Başla';
+
+  @override
+  String get dashActiveProfile => 'Etkin araç profili';
+
+  @override
+  String get dashMode => 'Çalışma modu';
+
+  @override
+  String get dashTargets => 'Algılanan hedef';
+
+  @override
+  String get dashSensors => 'Etkin sensör';
+
+  @override
+  String dashSensorsValue(String active, String total) {
+    return '$active / $total';
+  }
+
+  @override
+  String get dashRisk => 'Risk seviyesi';
+
+  @override
+  String get dashHealth => 'Sistem sağlığı';
+
+  @override
+  String get dashHealthOk => 'Sorun yok';
+
+  @override
+  String dashHealthIssues(String count) {
+    return '$count sensörde sorun';
+  }
+
+  @override
+  String get dashPerformance => 'İşlem performansı';
+
+  @override
+  String dashPerformanceValue(String hz, String ms) {
+    return '$ms ms · $hz Hz';
+  }
+
+  @override
+  String get dashSessionIdle => 'Oturum çalışmıyor';
+
+  @override
+  String get dashSessionRunning => 'Oturum çalışıyor';
+
+  @override
+  String get dashSessionPaused => 'Duraklatıldı';
+
+  @override
+  String get dashSessionFinished => 'Senaryo tamamlandı';
+
+  @override
+  String get dashOpenRadar => 'Radarı aç';
+
+  @override
+  String get dashQuickActions => 'Hızlı işlemler';
+
+  @override
+  String get dashTopRisks => 'Öne çıkan riskler';
+
+  @override
+  String get dashNoRisks => 'Şu an bildirilen risk yok.';
+
+  @override
+  String get dashEgoSpeed => 'Araç hızı';
+
+  @override
+  String get dashScenario => 'Senaryo';
+
+  @override
+  String get dashChangeProfile => 'Profili değiştir';
+
+  @override
+  String get radarLayers => 'Katmanlar';
+
+  @override
+  String get radarLayerZones => 'Risk bölgeleri';
+
+  @override
+  String get radarLayerCoverage => 'Sensör kapsama alanları';
+
+  @override
+  String get radarLayerRaw => 'Ham algılamalar';
+
+  @override
+  String get radarLayerPredictions => 'Tahmini hareket yolları';
+
+  @override
+  String get radarLayerTruth => 'Gerçek konumlar (yalnızca simülasyon)';
+
+  @override
+  String get radarLayerLanes => 'Yol ve şeritler';
+
+  @override
+  String get radarResetView => 'Görünümü sıfırla';
+
+  @override
+  String get radarZoomIn => 'Yakınlaştır';
+
+  @override
+  String get radarZoomOut => 'Uzaklaştır';
+
+  @override
+  String get radarNoSession => 'Radar verisi için bir oturum başlatın.';
+
+  @override
+  String radarTrackTitle(String id) {
+    return 'Hedef #$id';
+  }
+
+  @override
+  String get radarDistance => 'Mesafe';
+
+  @override
+  String get radarSpeed => 'Hız';
+
+  @override
+  String get radarRelativeSpeed => 'Yaklaşma hızı';
+
+  @override
+  String get radarHeading => 'Hareket yönü';
+
+  @override
+  String get radarTrackAge => 'Takip süresi';
+
+  @override
+  String get radarLastSeen => 'Son ölçüm';
+
+  @override
+  String get radarConfidence => 'Takip güveni';
+
+  @override
+  String get radarClassConfidence => 'Sınıf güveni';
+
+  @override
+  String get radarSensors => 'Katkı veren sensörler';
+
+  @override
+  String get radarTtc => 'Çarpışmaya kalan süre (TTC)';
+
+  @override
+  String get radarTtcNone => 'Çarpışma geometrisi yok';
+
+  @override
+  String get radarMinDistance => 'Tahmini en küçük mesafe';
+
+  @override
+  String get radarPositionStd => 'Konum belirsizliği';
+
+  @override
+  String get radarCoasting => 'Konum tahmine dayanıyor';
+
+  @override
+  String get radarBearingAmbiguous => 'Yön bilinmiyor (yalnızca mesafe ölçümü)';
+
+  @override
+  String radarScale(String meters) {
+    return '$meters m';
+  }
+
+  @override
+  String agoSeconds(String seconds) {
+    return '$seconds s önce';
+  }
+
+  @override
+  String get indicatorLeft => 'Sol sinyal';
+
+  @override
+  String get indicatorRight => 'Sağ sinyal';
+
+  @override
+  String get gearReverse => 'Geri vites';
+
+  @override
+  String get simScenario => 'Senaryo';
+
+  @override
+  String get simChooseScenario => 'Senaryo seç';
+
+  @override
+  String get simBuiltInScenarios => 'Hazır senaryolar';
+
+  @override
+  String get simCustomScenarios => 'Kendi senaryolarım';
+
+  @override
+  String get simSpeed => 'Simülasyon hızı';
+
+  @override
+  String simSpeedValue(String factor) {
+    return '$factor×';
+  }
+
+  @override
+  String get simTime => 'Senaryo zamanı';
+
+  @override
+  String simTimeValue(String time, String total) {
+    return '$time / $total s';
+  }
+
+  @override
+  String simSeed(String seed) {
+    return 'Tohum: $seed';
+  }
+
+  @override
+  String get simManualDrive => 'Elle sürüş';
+
+  @override
+  String get simManualDriveHint =>
+      'Açıkken senaryodaki sürüş komutları yerine aşağıdaki değerler kullanılır.';
+
+  @override
+  String get simTargetSpeed => 'Hedef hız';
+
+  @override
+  String get simSteering => 'Direksiyon';
+
+  @override
+  String get simEditMode => 'Sahneyi düzenle';
+
+  @override
+  String get simEditHint =>
+      'Nesneleri sürükleyerek taşıyın. Seçmek için dokunun.';
+
+  @override
+  String get simAddObject => 'Nesne ekle';
+
+  @override
+  String get simRemoveObject => 'Nesneyi kaldır';
+
+  @override
+  String get simObjectSpeed => 'Nesne hızı';
+
+  @override
+  String get simObjectHeading => 'Nesne yönü';
+
+  @override
+  String get simSaveScenario => 'Senaryo olarak kaydet';
+
+  @override
+  String get simScenarioName => 'Senaryo adı';
+
+  @override
+  String get simScenarioSaved => 'Senaryo kaydedildi';
+
+  @override
+  String get simEnvironment => 'Ortam koşulları';
+
+  @override
+  String get simLight => 'Işık';
+
+  @override
+  String get simRain => 'Yağmur';
+
+  @override
+  String get simFog => 'Sis';
+
+  @override
+  String get simEnvironmentNote =>
+      'Ortam etkileri temsilîdir; gerçek sensör performansını göstermez.';
+
+  @override
+  String simUsesProfile(String name) {
+    return 'Bu senaryo şu profille çalışır: $name';
+  }
+
+  @override
+  String get simExpectHazard => 'Beklenti: tehlike uyarısı';
+
+  @override
+  String get simExpectNoHazard => 'Beklenti: tehlike uyarısı yok';
+
+  @override
+  String get simExpectFault => 'Beklenti: sensör arızası bildirimi';
+
+  @override
+  String get simFinished =>
+      'Senaryo tamamlandı. Yeniden başlatmak için sıfırlayın.';
+
+  @override
+  String get simControls => 'Kontroller';
+
+  @override
+  String get vehBuiltIn => 'Hazır profil';
+
+  @override
+  String get vehCustom => 'Kullanıcı profili';
+
+  @override
+  String get vehSetActive => 'Etkin profil yap';
+
+  @override
+  String get vehIsActive => 'Etkin profil';
+
+  @override
+  String get vehNewProfile => 'Yeni profil';
+
+  @override
+  String get vehName => 'Profil adı';
+
+  @override
+  String get vehBrand => 'Marka';
+
+  @override
+  String get vehModel => 'Model';
+
+  @override
+  String get vehType => 'Araç türü';
+
+  @override
+  String get vehLength => 'Uzunluk';
+
+  @override
+  String get vehWidth => 'Genişlik';
+
+  @override
+  String get vehHeight => 'Yükseklik';
+
+  @override
+  String get vehWheelbase => 'Dingil mesafesi';
+
+  @override
+  String get vehFrontOverhang => 'Ön çıkıntı';
+
+  @override
+  String get vehRearOverhang => 'Arka çıkıntı';
+
+  @override
+  String get vehTurnRadius => 'Minimum dönüş yarıçapı';
+
+  @override
+  String get vehMaxSteer => 'En büyük direksiyon açısı';
+
+  @override
+  String get vehTrailer => 'Treyler';
+
+  @override
+  String get vehHasTrailer => 'Treyler bağlı';
+
+  @override
+  String get vehTrailerLength => 'Treyler uzunluğu';
+
+  @override
+  String get vehTrailerWidth => 'Treyler genişliği';
+
+  @override
+  String get vehKingpinToAxle => 'Mafsal–aks mesafesi';
+
+  @override
+  String vehSensorCount(String count) {
+    return '$count sensör';
+  }
+
+  @override
+  String vehZoneCount(String count) {
+    return '$count risk bölgesi';
+  }
+
+  @override
+  String vehDimensions(String length, String width) {
+    return '$length × $width m';
+  }
+
+  @override
+  String vehCopySuffix(String name) {
+    return '$name (kopya)';
+  }
+
+  @override
+  String get vehBuiltInReadOnly =>
+      'Hazır profiller değiştirilemez. Düzenlemek için kopyalayın.';
+
+  @override
+  String get vehAutoZones => 'Risk bölgelerini ölçülerden otomatik türet';
+
+  @override
+  String get vehAutoSensors => 'Sensör yerleşimini ölçülerden otomatik türet';
+
+  @override
+  String get vehPreview => 'Önizleme';
+
+  @override
+  String get vehExportTitle => 'Profil JSON';
+
+  @override
+  String get vehImportTitle => 'Profil içe al';
+
+  @override
+  String get vehImportHint => 'Dışa aktarılmış profil JSON metnini yapıştırın.';
+
+  @override
+  String vehImportInvalid(String message) {
+    return 'Geçerli bir profil değil: $message';
+  }
+
+  @override
+  String get vehCannotDeleteActive => 'Etkin profil silinemez.';
+
+  @override
+  String get vehEditGeometry => 'Geometriyi düzenle';
+
+  @override
+  String get vehEditSensors => 'Sensörleri düzenle';
+
+  @override
+  String get errDimensionsMustBePositive => 'Ölçüler sıfırdan büyük olmalı.';
+
+  @override
+  String get errWheelbaseMustBePositive =>
+      'Dingil mesafesi sıfırdan büyük olmalı.';
+
+  @override
+  String get errOverhangMustNotBeNegative => 'Çıkıntılar negatif olamaz.';
+
+  @override
+  String get errLengthMismatch =>
+      'Uzunluk; dingil mesafesi, ön ve arka çıkıntının toplamına eşit olmalı.';
+
+  @override
+  String get errTurnRadiusTooSmall =>
+      'Dönüş yarıçapı dingil mesafesinden küçük olamaz.';
+
+  @override
+  String get errTrailerDimensionsInvalid => 'Treyler ölçüleri geçersiz.';
+
+  @override
+  String get errNameRequired => 'Ad gerekli.';
+
+  @override
+  String get errInvalidNumber => 'Geçerli bir sayı girin.';
+
+  @override
+  String get sensPosition => 'Konum (x, y, z)';
+
+  @override
+  String get sensYaw => 'Montaj açısı';
+
+  @override
+  String get sensFov => 'Görüş açısı';
+
+  @override
+  String get sensRange => 'Menzil';
+
+  @override
+  String get sensMinRange => 'Minimum menzil';
+
+  @override
+  String get sensMaxRange => 'Maksimum menzil';
+
+  @override
+  String get sensRate => 'Ölçüm sıklığı';
+
+  @override
+  String get sensLatency => 'Gecikme';
+
+  @override
+  String get sensNoise => 'Ölçüm gürültüsü';
+
+  @override
+  String get sensMissProbability => 'Kaçırma olasılığı';
+
+  @override
+  String get sensFalseAlarm => 'Yanlış hedef oranı';
+
+  @override
+  String get sensBeams => 'Işın sayısı';
+
+  @override
+  String get sensSource => 'Veri kaynağı';
+
+  @override
+  String get sensLastData => 'Son veri';
+
+  @override
+  String get sensLoss => 'Veri kaybı';
+
+  @override
+  String get sensFrames => 'Alınan çerçeve';
+
+  @override
+  String get sensNever => 'hiç gelmedi';
+
+  @override
+  String get sensEnabled => 'Sensör etkin';
+
+  @override
+  String get sensNoneConfigured => 'Tanımlı sensör yok.';
+
+  @override
+  String get sensNoDataVsNoTarget =>
+      '\"Veri yok\", sensörden hiç ölçüm gelmediği anlamına gelir. Sensör çalışıp hedef görmüyorsa durum \"Etkin\" kalır.';
+
+  @override
+  String get sensAdd => 'Sensör ekle';
+
+  @override
+  String get sensName => 'Sensör adı';
+
+  @override
+  String get sensId => 'Kimlik';
+
+  @override
+  String get sensCalibration => 'Kalibrasyon';
+
+  @override
+  String get alertEmpty => 'Henüz uyarı kaydı yok.';
+
+  @override
+  String get alertFilterAll => 'Tümü';
+
+  @override
+  String get alertFilterSimulated => 'Simülasyon';
+
+  @override
+  String get alertFilterReal => 'Gerçek';
+
+  @override
+  String get alertClearAll => 'Geçmişi temizle';
+
+  @override
+  String get alertClearConfirm => 'Bütün uyarı geçmişi silinecek.';
+
+  @override
+  String get alertChannels => 'Kanallar';
+
+  @override
+  String get channelVisual => 'Görsel';
+
+  @override
+  String get channelSound => 'Ses';
+
+  @override
+  String get channelVibration => 'Titreşim';
+
+  @override
+  String get channelSpeech => 'Konuşma';
+
+  @override
+  String get channelLog => 'Kayıt';
+
+  @override
+  String alertTtcValue(String seconds) {
+    return 'TTC $seconds s';
+  }
+
+  @override
+  String alertDistanceValue(String meters) {
+    return '$meters m';
+  }
+
+  @override
+  String get setAppearance => 'Görünüm';
+
+  @override
+  String get setTheme => 'Tema';
+
+  @override
+  String get setThemeSystem => 'Sistem';
+
+  @override
+  String get setThemeLight => 'Açık';
+
+  @override
+  String get setThemeDark => 'Koyu';
+
+  @override
+  String get setLanguage => 'Dil';
+
+  @override
+  String get setLanguageTr => 'Türkçe';
+
+  @override
+  String get setLanguageEn => 'English';
+
+  @override
+  String get setSpeedUnit => 'Hız birimi';
+
+  @override
+  String get setAlerts => 'Uyarılar';
+
+  @override
+  String get setSound => 'Sesli uyarı';
+
+  @override
+  String get setVibration => 'Titreşim';
+
+  @override
+  String get setSpeech => 'Konuşmalı uyarı';
+
+  @override
+  String get setMinLevel => 'En düşük uyarı seviyesi';
+
+  @override
+  String get setMinLevelHint =>
+      'Bu seviyenin altındaki riskler yalnızca ekranda gösterilir.';
+
+  @override
+  String get setTestAlert => 'Uyarıyı dene';
+
+  @override
+  String get setRisk => 'Risk eşikleri';
+
+  @override
+  String get setRiskNote =>
+      'Eşikler deneyseldir; saha verisiyle doğrulanmamıştır ve bir düzenlemeye uygunluk iddiası taşımaz.';
+
+  @override
+  String get setTtcCritical => 'Kritik TTC eşiği';
+
+  @override
+  String get setTtcHigh => 'Yüksek risk TTC eşiği';
+
+  @override
+  String get setTtcMedium => 'Orta risk TTC eşiği';
+
+  @override
+  String get setHighDistance => 'Yakın geçiş mesafesi';
+
+  @override
+  String get setProximity => 'Yakınlık mesafesi';
+
+  @override
+  String get setRestoreDefaults => 'Varsayılanlara dön';
+
+  @override
+  String get setPerformance => 'Performans';
+
+  @override
+  String get setPerformanceMode => 'Performans modu';
+
+  @override
+  String get setPerformanceModeHint =>
+      'Düşük donanımlı telefonlar için işlem sıklığını ve çizim ayrıntısını azaltır.';
+
+  @override
+  String get setData => 'Veri ve gizlilik';
+
+  @override
+  String get setRecordSessions => 'Oturumları kaydet';
+
+  @override
+  String get setRecordSessionsHint =>
+      'Sensör verileri yeniden oynatma için saklanır. Kamera görüntüleri kaydedilmez.';
+
+  @override
+  String get setRetention => 'Kayıt saklama süresi';
+
+  @override
+  String setRetentionDays(String days) {
+    return '$days gün';
+  }
+
+  @override
+  String get setRetentionForever => 'Süresiz';
+
+  @override
+  String get setStorageUsed => 'Veri tabanı boyutu';
+
+  @override
+  String get setClearHistory => 'Bütün geçmiş kayıtları sil';
+
+  @override
+  String get setClearHistoryConfirm =>
+      'Uyarılar, oturumlar, kayıtlar ve test sonuçları silinecek. Profiller ve ayarlar korunur.';
+
+  @override
+  String get setPrivacyNote =>
+      'Kamera görüntüsü ve konum verisi cihazdan çıkmaz. Uygulama hesap, bulut veya sunucu kullanmaz.';
+
+  @override
+  String get setShowOnboarding => 'İlk kurulum ekranını yeniden göster';
+
+  @override
+  String get aboutProject => 'Proje';
+
+  @override
+  String get aboutProjectBody =>
+      'G-TECH, tüm araç türlerine uyarlanabilir akıllı kör nokta algılama ve risk uyarı sistemidir. Her araç için ayrı uygulama yerine ortak bir yazılım çekirdeği ve dinamik araç profilleri kullanır.';
+
+  @override
+  String get aboutTeam => 'Ekip';
+
+  @override
+  String get aboutVersion => 'Sürüm';
+
+  @override
+  String get aboutPrinciples => 'Geliştirme ilkeleri';
+
+  @override
+  String get aboutLicenses => 'Açık kaynak lisansları';
+
+  @override
+  String get aboutLimitations => 'Sınırlamalar';
+
+  @override
+  String get aboutLimitationsBody =>
+      'Fren, gaz veya direksiyona müdahale etmez. Tek bir telefon kamerası bütün kör noktaları göremez. Monoküler görüntüden mesafe yalnızca tahmin edilir. Simülasyon sonuçları gerçek dünya performansını temsil etmez. UNECE R151/R159 gibi düzenlemelere uygunluk doğrulanmamıştır.';
+
+  @override
+  String moreComingPhase(String phase) {
+    return 'Bu ekran $phase. aşamada eklenecek.';
+  }
+}
