@@ -78,13 +78,20 @@ Kalan doğrulama: kalibrasyon yordamlarının gerçek araçta denenmesi.
 2. Telefon tutucu ve kamera yerleşimi için genel yönergeler; güvenlik uyarıları (sürücünün görüşünü kapatmama, hava yastığı bölgeleri, kablolama).
 3. Önerilen yerleşimin tek dokunuşla düzenleyiciye aktarılması ve kapsama oranının gösterilmesi.
 
-## Aşama 14 — Harici donanım protokolü ve sahte adaptör (sıradaki)
+## Aşama 14 — Harici donanım protokolü ve sahte adaptör (tamamlandı — yalnızca yazılım)
 
-1. DENEYAP / ESP32 için satır tabanlı veri protokolü (sürümlü, sağlama toplamlı): sensör çerçevesi, durum, el sıkışma. `docs/SENSOR_PROTOCOL.md` içinde belgelenir.
-2. Çözümleyici / kodlayıcı (saf Dart) ve bozuk, eksik, sırası bozuk satırlar için testler.
-3. `ExternalSensorProvider`: bir bayt / satır akışından `SensorFrame` üretir (`DataSource.external`); taşıma katmanı (seri, BLE, Wi-Fi) soyut kalır.
-4. Sahte adaptör: protokol satırları üreten yazılım kaynağı; arayüzde SAHTE DONANIM etiketiyle. Gerçek donanım bağlantısı iddia edilmez.
-5. Donanım bağlantı ekranı: bağlantı durumu, alınan / reddedilen satır sayıları, son hata.
+Protokol (GT1), çözücü, `ExternalSensorProvider`, sahte düğüm ve bağlantı ekranı yazıldı. Gerçek donanım için kalanlar (bu projede donanım olmadan yapılamaz):
+
+1. DENEYAP / ESP32 tarafında GT1 satırları üreten gönderici yazılımı.
+2. Bir `HardwareTransport` uygulaması (USB seri, BLE veya Wi-Fi) — paket seçimi pub.dev'de sürüm ve Flutter 3.32 uyumu doğrulanarak yapılmalı; gerekli izinler kullanım anında istenmeli.
+3. Gerçek sensörle uçtan uca deneme; saat kayması ve hata oranı ölçümü.
+
+## Aşama 15 — Sürüm (sıradaki)
+
+1. Kullanıcı kılavuzu (`docs/USER_GUIDE.md`): kurulum, modlar, ekranlar, sınırlar.
+2. Belgelerin son gözden geçirmesi (PROJECT_OVERVIEW, ARCHITECTURE, README).
+3. Sürüm APK'sı: imzalama yapılandırılmadı; hata ayıklama anahtarıyla imzalı sürüm derlemesi denenir ve sonucu olduğu gibi raporlanır.
+4. Sürüm 1.0.0 değil **0.10.0 / ön sürüm** olarak etiketlenir: gerçek cihaz, gerçek araç ve gerçek donanım doğrulaması yok.
 
 ## Küçük işler (herhangi bir zamanda)
 

@@ -2333,4 +2333,129 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mntSafety4 =>
       'External sensor hardware (DENEYAP / ESP32) exists in this version only as a software interface; it has not been tested with real hardware.';
+
+  @override
+  String get titleHardware => 'External hardware';
+
+  @override
+  String get hwDisclaimer =>
+      'This version has NO real hardware link. The line protocol and software interface for DENEYAP / ESP32 are ready; no BLE, Wi-Fi or USB transport is implemented and nothing was tried with a real board.';
+
+  @override
+  String get hwMockTag => 'MOCK HARDWARE';
+
+  @override
+  String get hwMockSwitch => 'Mock hardware node';
+
+  @override
+  String get hwMockSwitchHint =>
+      'Simulation frames are passed through the line protocol. Data stays synthetic.';
+
+  @override
+  String get hwFaultSwitch => 'Inject line errors';
+
+  @override
+  String get hwFaultSwitchHint =>
+      'About 5% of lines are deliberately corrupted, dropped or duplicated.';
+
+  @override
+  String get hwNeedsSim =>
+      'The mock node only runs in modes that use the simulation (full simulation, hybrid).';
+
+  @override
+  String get hwStatus => 'Link status';
+
+  @override
+  String get hwNotActive => 'No external hardware link in use.';
+
+  @override
+  String get hwConnected => 'Connected';
+
+  @override
+  String get hwDisconnected => 'Not connected';
+
+  @override
+  String get hwWaitingHello => 'Waiting for handshake';
+
+  @override
+  String get hwTransport => 'Transport';
+
+  @override
+  String get hwNode => 'Node';
+
+  @override
+  String get hwFirmware => 'Firmware';
+
+  @override
+  String get hwProtocol => 'Protocol';
+
+  @override
+  String get hwClockOffset => 'Clock offset';
+
+  @override
+  String get hwAnnounced => 'Announced sensors';
+
+  @override
+  String get hwLines => 'Lines received';
+
+  @override
+  String get hwAccepted => 'Frames accepted';
+
+  @override
+  String get hwRejected => 'Lines rejected';
+
+  @override
+  String get hwLost => 'Lost frames (sequence gaps)';
+
+  @override
+  String get hwLastError => 'Last error';
+
+  @override
+  String get hwNoError => 'None';
+
+  @override
+  String get hwRejectReasons => 'Reject reasons';
+
+  @override
+  String get hwErrMalformed => 'Malformed';
+
+  @override
+  String get hwErrTooLong => 'Line too long';
+
+  @override
+  String get hwErrChecksum => 'Checksum mismatch';
+
+  @override
+  String get hwErrVersion => 'Unsupported protocol version';
+
+  @override
+  String get hwErrType => 'Unknown line type';
+
+  @override
+  String get hwErrPayload => 'Bad or incomplete payload';
+
+  @override
+  String get hwErrNoHandshake => 'Frame before handshake';
+
+  @override
+  String get hwErrUnknownSensor => 'Sensor not in profile';
+
+  @override
+  String get hwErrTypeMismatch => 'Sensor type mismatch';
+
+  @override
+  String get hwErrOutOfOrder => 'Out of order or duplicate';
+
+  @override
+  String get hwErrTimestamp => 'Invalid timestamp';
+
+  @override
+  String get hwProtocolTitle => 'Protocol summary';
+
+  @override
+  String get hwProtocolBody =>
+      'Each line: \$GT1,<type>,<JSON>*HH. Type H is the handshake, F a sensor frame. HH is the XOR checksum of the bytes between \$ and *. Units are SI. Sensor poses do not come from the board; the vehicle profile layout is used. Details: docs/SENSOR_PROTOCOL.md.';
+
+  @override
+  String get hwStartHint => 'Counters advance once a session is started.';
 }

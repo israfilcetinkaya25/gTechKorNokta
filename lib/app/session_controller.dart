@@ -7,7 +7,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/geometry/pose2.dart';
 import '../core/math/vec2.dart';
 import '../domain/algorithms/alert_manager.dart';
+import '../domain/algorithms/hardware_protocol.dart';
 import '../domain/algorithms/perception_pipeline.dart';
+import '../domain/interfaces/sensor_provider.dart';
 import '../domain/models/app_models.dart';
 import '../domain/models/enums.dart';
 import '../domain/models/measurements.dart';
@@ -17,6 +19,8 @@ import '../domain/models/scenario.dart';
 import '../domain/models/sensor.dart';
 import '../domain/models/vehicle.dart';
 import '../infrastructure/sensors/camera_sensor_provider.dart';
+import '../infrastructure/sensors/external_sensor_provider.dart';
+import '../infrastructure/sensors/mock_hardware_transport.dart';
 import '../infrastructure/sensors/phone_sensor_provider.dart';
 import '../infrastructure/sensors/replay_sensor_provider.dart';
 import '../infrastructure/sensors/sensor_manager.dart';
@@ -59,6 +63,7 @@ class SessionState {
     this.phone,
     this.camera,
     this.replay,
+    this.hardware,
   });
 
   final SessionStatus status;
@@ -101,6 +106,9 @@ class SessionState {
   /// Kayıt oynatılıyorsa oynatılan oturum.
   final SimulationSession? replay;
 
+  /// Harici donanım bağlantısının durumu; bağlantı kullanılmıyorsa null.
+  final HardwareLinkStatus? hardware;
+
   bool get isRunning => status == SessionStatus.running;
 
   /// Oturumda simülasyon (sentetik veri) kullanılıyor mu.
@@ -134,6 +142,7 @@ class SessionController extends Notifier<SessionState> {
   final SensorManager _manager = SensorManager();
   final AlertManager _alerts = AlertManager();
   PhoneSensorProvider? _phone;
+  ExternalSensorProvider? _hardware;
   CameraSensorProvider? _camera;
   ReplayRecording? _replay;
   int _intentIndex = 0;
@@ -201,6 +210,8 @@ class SessionController extends Notifier<SessionState> {
           (effectiveMode(prev.operatingMode) !=
                   effectiveMode(next.operatingMode) ||
               prev.cameraEnabled != next.cameraEnabled ||
+              prev.mockHardwareEnabled != next.mockHardwareEnabled ||
+              prev.mockHardwareFaults != next.mockHardwareFaults ||
               prev.cameraResolution != next.cameraResolution ||
               prev.aiMaxFps != next.aiMaxFps)) {
         loadScenario(_engine.scenario);
@@ -258,7 +269,21 @@ class SessionController extends Notifier<SessionState> {
         : null;
     _pipeline = PerceptionPipeline(riskConfig: settings.riskConfig);
     _configurePipeline(profile, 0);
-    final sim = _usesSim ? SimulatedSensorProvider(_engine) : null;
+    final direct = _usesSim ? SimulatedSensorProvider(_engine) : null;
+    // Sahte donanım: aynı simülasyon çerçeveleri harici donanım satır
+    // protokolünden geçirilerek alınır (veri yine SENTETİK etiketlidir).
+    _hardware = direct != null && settings.mockHardwareEnabled
+        ? ExternalSensorProvider(
+            MockHardwareTransport(
+              direct,
+              faultRate: settings.mockHardwareFaults
+                  ? MockHardwareTransport.demoFaultRate
+                  : 0,
+            ),
+            sensors: direct.sensors,
+          )
+        : null;
+    final SensorProvider? sim = _hardware ?? direct;
     final recorded = replay == null
         ? null
         : ReplaySensorProvider(replay.frames, sensors: profile.sensors);
@@ -357,6 +382,7 @@ class SessionController extends Notifier<SessionState> {
     phone: _phone?.live,
     camera: _camera?.live,
     replay: _replay?.session,
+    hardware: _hardware?.status,
   );
 
   // ------------------------------------------------------------- Komutlar

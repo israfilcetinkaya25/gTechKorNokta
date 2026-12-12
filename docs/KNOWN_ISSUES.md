@@ -31,7 +31,7 @@
 | 10a | Kalibrasyon yordamları gerçek araçta denenmedi | Eğim ve jiroskop sapması emülatörün sanal sensörleriyle, ileri yön yapay ivmeyle denendi; yol eğimi, viraj veya titreşim altındaki doğruluk bilinmiyor | Fiziksel cihaz + araç denemesi |
 | 10m | Boyuna / yanal ivme hareket kestiriminde kullanılmıyor | Yalnızca canlı değer olarak gösterilir | Bilinçli karar (yordam doğrulanana kadar) |
 | 10n | İleri yön ölçümü eğimli yolda veya virajda yanlış yön verebilir | Ortalama yatay ivme yer çekimi bileşeni veya merkezkaç ivmesi içerir; yordam bunu ayırt edemez | Açık — kullanıcı yönergesiyle sınırlandı |
-| 10b | Telefon modunda vites ve sinyal bilgisi yok | Geri gidiş ve dönüş niyeti bilinmez; GPS hızı işaretsizdir | Harici donanım (Aşama 14) |
+| 10b | Telefon modunda vites ve sinyal bilgisi yok | Geri gidiş ve dönüş niyeti bilinmez; GPS hızı işaretsizdir | Gerçek harici donanım (taşıma katmanı ve kart yazılımı gerekir) |
 | 10c | Hibrit modda gerçek sensörler yalnızca izlenir | Gerçek hareket simülasyonu etkilemez (bilinçli karar) | Tasarım gereği |
 | 11 | Senaryo adları ve açıklamaları yalnızca Türkçe | İngilizce arayüzde senaryo metinleri Türkçe kalır | Açık |
 | 12 | Yerleşim düzenleyicisi yalnızca algılama sensörlerini düzenler | IMU, GPS, tekerlek hızı gibi sensörler ve risk bölgeleri arayüzden değiştirilemez; sensörün gürültü / kaçırma değerleri şablondan gelir | Açık |
@@ -47,6 +47,9 @@
 | 14b | Analiz ekranları anlık değerleri gösterir; geçmiş grafiği yok | Zaman içindeki değişim izlenemez (çerçeve CSV dışa aktarmasıyla dışarıda incelenebilir) | Açık |
 | 15 | Profil dışa aktarma panoya kopyalama ile yapılıyor | Profil için dosya paylaşımı yok (oturum ve uyarı dışa aktarması dosya ile yapılır) | Açık — küçük |
 | 16 | Elle sürüşte hedef hız üst sınırı 90 km/h | — | Tasarım gereği |
+| 16a | Harici donanım için gerçek taşıma katmanı yok | BLE / Wi-Fi / USB seri uygulanmadı; yalnızca sahte düğüm çalışır. Kart (DENEYAP / ESP32) tarafı gönderici yazılımı da yok | Gerçek kart ve sensörle birlikte yazılıp doğrulanmalı |
+| 16b | GT1 saat eşitlemesi tek noktalı, sağlama toplamı XOR | İletim gecikmesi ve saat sürüklenmesi düzeltilmez; çoklu bayt hataları kaçabilir | Gerçek hatta ölçülüp gerekirse CRC ve iki yönlü zaman eşitleme |
+| 16c | Protokol tek yönlü | Uygulamadan düğüme yapılandırma / komut gönderilemez | Gerçek donanım ihtiyacına göre |
 
 ## Doğrulama eksikleri
 
@@ -54,6 +57,7 @@
 |---|---|
 | 17 | Fiziksel Android cihazda denenmedi (telefon sensörleri ve kamera yalnızca emülatörde denendi; gerçek cihazdaki çıkarım hızı bilinmiyor) |
 | 18 | Ses, titreşim ve konuşma çıkışı gerçek donanımda doğrulanmadı |
+| 18a | Harici donanım protokolü gerçek kartla denenmedi; emülatörde de elle denenmedi (yalnızca otomatik testler) |
 | 19 | Türkçe konuşma motoru cihazda kurulu değilse konuşmalı uyarı sessiz kalır; hata yalnızca içeride tutulur, kullanıcıya gösterilmez |
 | 20 | CI iş akışı henüz GitHub'da çalıştırılmadı |
 | 21 | Sürüm (release) imzalaması yapılandırılmadı |

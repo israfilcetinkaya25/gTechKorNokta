@@ -4301,8 +4301,248 @@ abstract class AppLocalizations {
   /// No description provided for @mntSafety4.
   ///
   /// In tr, this message translates to:
-  /// **'Harici sensör donanımı (DENEYAP / ESP32) bağlantısı bu sürümde yalnızca yazılım arayüzü olarak vardır; gerçek donanımla denenmemiştir.'**
+  /// **'Harici sensör donanımı (DENEYAP / ESP32) bağlantısı bu sürümde yalnızca yazılım arayüzü ve sahte (yazılımsal) düğüm olarak vardır; gerçek donanımla denenmemiştir.'**
   String get mntSafety4;
+
+  /// No description provided for @titleHardware.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harici donanım'**
+  String get titleHardware;
+
+  /// No description provided for @hwDisclaimer.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu sürümde gerçek bir donanım bağlantısı YOKTUR. DENEYAP Kart / ESP32 için satır protokolü ve yazılım arayüzü hazırdır; BLE, Wi-Fi veya USB taşıma katmanı yazılmamış ve hiçbir gerçek kartla denenmemiştir.'**
+  String get hwDisclaimer;
+
+  /// No description provided for @hwMockTag.
+  ///
+  /// In tr, this message translates to:
+  /// **'SAHTE DONANIM'**
+  String get hwMockTag;
+
+  /// No description provided for @hwMockSwitch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sahte donanım düğümü'**
+  String get hwMockSwitch;
+
+  /// No description provided for @hwMockSwitchHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Simülasyon çerçeveleri satır protokolünden geçirilerek alınır. Veri sentetik kalır.'**
+  String get hwMockSwitchHint;
+
+  /// No description provided for @hwFaultSwitch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hat hatası üret'**
+  String get hwFaultSwitch;
+
+  /// No description provided for @hwFaultSwitchHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satırların yaklaşık %5\'i kasıtlı olarak bozulur, kaybolur veya yinelenir.'**
+  String get hwFaultSwitchHint;
+
+  /// No description provided for @hwNeedsSim.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sahte düğüm yalnızca simülasyon kullanan modlarda (tam simülasyon, hibrit) çalışır.'**
+  String get hwNeedsSim;
+
+  /// No description provided for @hwStatus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlantı durumu'**
+  String get hwStatus;
+
+  /// No description provided for @hwNotActive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harici donanım bağlantısı kullanılmıyor.'**
+  String get hwNotActive;
+
+  /// No description provided for @hwConnected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlı'**
+  String get hwConnected;
+
+  /// No description provided for @hwDisconnected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağlı değil'**
+  String get hwDisconnected;
+
+  /// No description provided for @hwWaitingHello.
+  ///
+  /// In tr, this message translates to:
+  /// **'El sıkışma bekleniyor'**
+  String get hwWaitingHello;
+
+  /// No description provided for @hwTransport.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taşıma'**
+  String get hwTransport;
+
+  /// No description provided for @hwNode.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düğüm'**
+  String get hwNode;
+
+  /// No description provided for @hwFirmware.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yazılım sürümü'**
+  String get hwFirmware;
+
+  /// No description provided for @hwProtocol.
+  ///
+  /// In tr, this message translates to:
+  /// **'Protokol'**
+  String get hwProtocol;
+
+  /// No description provided for @hwClockOffset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saat kayması'**
+  String get hwClockOffset;
+
+  /// No description provided for @hwAnnounced.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bildirilen sensör'**
+  String get hwAnnounced;
+
+  /// No description provided for @hwLines.
+  ///
+  /// In tr, this message translates to:
+  /// **'Alınan satır'**
+  String get hwLines;
+
+  /// No description provided for @hwAccepted.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kabul edilen çerçeve'**
+  String get hwAccepted;
+
+  /// No description provided for @hwRejected.
+  ///
+  /// In tr, this message translates to:
+  /// **'Reddedilen satır'**
+  String get hwRejected;
+
+  /// No description provided for @hwLost.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıp çerçeve (sıra boşluğu)'**
+  String get hwLost;
+
+  /// No description provided for @hwLastError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son hata'**
+  String get hwLastError;
+
+  /// No description provided for @hwNoError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yok'**
+  String get hwNoError;
+
+  /// No description provided for @hwRejectReasons.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ret nedenleri'**
+  String get hwRejectReasons;
+
+  /// No description provided for @hwErrMalformed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Biçim hatalı'**
+  String get hwErrMalformed;
+
+  /// No description provided for @hwErrTooLong.
+  ///
+  /// In tr, this message translates to:
+  /// **'Satır çok uzun'**
+  String get hwErrTooLong;
+
+  /// No description provided for @hwErrChecksum.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sağlama toplamı tutmuyor'**
+  String get hwErrChecksum;
+
+  /// No description provided for @hwErrVersion.
+  ///
+  /// In tr, this message translates to:
+  /// **'Protokol sürümü desteklenmiyor'**
+  String get hwErrVersion;
+
+  /// No description provided for @hwErrType.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bilinmeyen satır türü'**
+  String get hwErrType;
+
+  /// No description provided for @hwErrPayload.
+  ///
+  /// In tr, this message translates to:
+  /// **'İçerik bozuk veya eksik'**
+  String get hwErrPayload;
+
+  /// No description provided for @hwErrNoHandshake.
+  ///
+  /// In tr, this message translates to:
+  /// **'El sıkışmadan önce çerçeve'**
+  String get hwErrNoHandshake;
+
+  /// No description provided for @hwErrUnknownSensor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Profilde olmayan sensör'**
+  String get hwErrUnknownSensor;
+
+  /// No description provided for @hwErrTypeMismatch.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör türü uyuşmuyor'**
+  String get hwErrTypeMismatch;
+
+  /// No description provided for @hwErrOutOfOrder.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sıra dışı veya yinelenen'**
+  String get hwErrOutOfOrder;
+
+  /// No description provided for @hwErrTimestamp.
+  ///
+  /// In tr, this message translates to:
+  /// **'Zaman damgası geçersiz'**
+  String get hwErrTimestamp;
+
+  /// No description provided for @hwProtocolTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Protokol özeti'**
+  String get hwProtocolTitle;
+
+  /// No description provided for @hwProtocolBody.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her satır: \$GT1,<tür>,<JSON>*HH. Tür H el sıkışma, F sensör çerçevesidir. HH, \$ ile * arasındaki baytların XOR sağlama toplamıdır. Birimler SI\'dır. Sensör konumları karttan gelmez; araç profilindeki yerleşim kullanılır. Ayrıntı: docs/SENSOR_PROTOCOL.md.'**
+  String get hwProtocolBody;
+
+  /// No description provided for @hwStartHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayaçlar oturum başlatılınca ilerler.'**
+  String get hwStartHint;
 }
 
 class _AppLocalizationsDelegate

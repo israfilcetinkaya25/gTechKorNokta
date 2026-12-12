@@ -2328,5 +2328,130 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mntSafety4 =>
-      'Harici sensör donanımı (DENEYAP / ESP32) bağlantısı bu sürümde yalnızca yazılım arayüzü olarak vardır; gerçek donanımla denenmemiştir.';
+      'Harici sensör donanımı (DENEYAP / ESP32) bağlantısı bu sürümde yalnızca yazılım arayüzü ve sahte (yazılımsal) düğüm olarak vardır; gerçek donanımla denenmemiştir.';
+
+  @override
+  String get titleHardware => 'Harici donanım';
+
+  @override
+  String get hwDisclaimer =>
+      'Bu sürümde gerçek bir donanım bağlantısı YOKTUR. DENEYAP Kart / ESP32 için satır protokolü ve yazılım arayüzü hazırdır; BLE, Wi-Fi veya USB taşıma katmanı yazılmamış ve hiçbir gerçek kartla denenmemiştir.';
+
+  @override
+  String get hwMockTag => 'SAHTE DONANIM';
+
+  @override
+  String get hwMockSwitch => 'Sahte donanım düğümü';
+
+  @override
+  String get hwMockSwitchHint =>
+      'Simülasyon çerçeveleri satır protokolünden geçirilerek alınır. Veri sentetik kalır.';
+
+  @override
+  String get hwFaultSwitch => 'Hat hatası üret';
+
+  @override
+  String get hwFaultSwitchHint =>
+      'Satırların yaklaşık %5\'i kasıtlı olarak bozulur, kaybolur veya yinelenir.';
+
+  @override
+  String get hwNeedsSim =>
+      'Sahte düğüm yalnızca simülasyon kullanan modlarda (tam simülasyon, hibrit) çalışır.';
+
+  @override
+  String get hwStatus => 'Bağlantı durumu';
+
+  @override
+  String get hwNotActive => 'Harici donanım bağlantısı kullanılmıyor.';
+
+  @override
+  String get hwConnected => 'Bağlı';
+
+  @override
+  String get hwDisconnected => 'Bağlı değil';
+
+  @override
+  String get hwWaitingHello => 'El sıkışma bekleniyor';
+
+  @override
+  String get hwTransport => 'Taşıma';
+
+  @override
+  String get hwNode => 'Düğüm';
+
+  @override
+  String get hwFirmware => 'Yazılım sürümü';
+
+  @override
+  String get hwProtocol => 'Protokol';
+
+  @override
+  String get hwClockOffset => 'Saat kayması';
+
+  @override
+  String get hwAnnounced => 'Bildirilen sensör';
+
+  @override
+  String get hwLines => 'Alınan satır';
+
+  @override
+  String get hwAccepted => 'Kabul edilen çerçeve';
+
+  @override
+  String get hwRejected => 'Reddedilen satır';
+
+  @override
+  String get hwLost => 'Kayıp çerçeve (sıra boşluğu)';
+
+  @override
+  String get hwLastError => 'Son hata';
+
+  @override
+  String get hwNoError => 'Yok';
+
+  @override
+  String get hwRejectReasons => 'Ret nedenleri';
+
+  @override
+  String get hwErrMalformed => 'Biçim hatalı';
+
+  @override
+  String get hwErrTooLong => 'Satır çok uzun';
+
+  @override
+  String get hwErrChecksum => 'Sağlama toplamı tutmuyor';
+
+  @override
+  String get hwErrVersion => 'Protokol sürümü desteklenmiyor';
+
+  @override
+  String get hwErrType => 'Bilinmeyen satır türü';
+
+  @override
+  String get hwErrPayload => 'İçerik bozuk veya eksik';
+
+  @override
+  String get hwErrNoHandshake => 'El sıkışmadan önce çerçeve';
+
+  @override
+  String get hwErrUnknownSensor => 'Profilde olmayan sensör';
+
+  @override
+  String get hwErrTypeMismatch => 'Sensör türü uyuşmuyor';
+
+  @override
+  String get hwErrOutOfOrder => 'Sıra dışı veya yinelenen';
+
+  @override
+  String get hwErrTimestamp => 'Zaman damgası geçersiz';
+
+  @override
+  String get hwProtocolTitle => 'Protokol özeti';
+
+  @override
+  String get hwProtocolBody =>
+      'Her satır: \$GT1,<tür>,<JSON>*HH. Tür H el sıkışma, F sensör çerçevesidir. HH, \$ ile * arasındaki baytların XOR sağlama toplamıdır. Birimler SI\'dır. Sensör konumları karttan gelmez; araç profilindeki yerleşim kullanılır. Ayrıntı: docs/SENSOR_PROTOCOL.md.';
+
+  @override
+  String get hwStartHint => 'Sayaçlar oturum başlatılınca ilerler.';
 }

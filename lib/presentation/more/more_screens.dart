@@ -50,6 +50,7 @@ class MoreScreen extends StatelessWidget {
           ),
           item(Icons.straighten, l.titleCalibration, '/more/calibration'),
           item(Icons.handyman_outlined, l.titleMountingGuide, '/more/mounting'),
+          item(Icons.memory, l.titleHardware, '/more/hardware'),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: SectionTitle(l.sectionData),

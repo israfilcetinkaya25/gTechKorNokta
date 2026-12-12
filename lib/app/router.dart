@@ -8,6 +8,7 @@ import '../presentation/health/system_health_screen.dart';
 import '../presentation/layout/sensor_layout_screen.dart';
 import '../presentation/more/more_screens.dart';
 import '../presentation/more/settings_screen.dart';
+import '../presentation/hardware/hardware_screen.dart';
 import '../presentation/mounting/mounting_guide_screen.dart';
 import '../presentation/onboarding/onboarding_screen.dart';
 import '../presentation/radar/radar_screen.dart';
@@ -98,6 +99,10 @@ GoRouter createRouter({String initialLocation = '/'}) => GoRouter(
                 GoRoute(
                   path: 'calibration',
                   builder: (_, _) => const CalibrationScreen(),
+                ),
+                GoRoute(
+                  path: 'hardware',
+                  builder: (_, _) => const HardwareScreen(),
                 ),
                 GoRoute(
                   path: 'mounting',

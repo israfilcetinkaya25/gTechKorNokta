@@ -47,6 +47,10 @@ SensorProvider'lar (Simüle / Telefon / Kayıt / Harici)
 
 Bu zincirin tamamı `PerceptionPipeline.process(now, frames)` içinde toplanır ve saf Dart'tır. `SessionController` zinciri 50 ms'de bir (performans modunda 100 ms) çalıştırır.
 
+## Harici donanım hattı
+
+`HardwareTransport` (metin satırı taşır) → `HardwareLinkDecoder` (GT1 çözme, sağlama toplamı, saat kayması, sıra denetimi; `lib/domain/algorithms/hardware_protocol.dart`) → `ExternalSensorProvider` → `SensorManager`. Şu an tek taşıma `MockHardwareTransport`'tır: simülasyon sağlayıcısını sarar, verisi `simulated` etiketlidir. Gerçek taşıma katmanı yoktur. Ayrıntı: [SENSOR_PROTOCOL.md](SENSOR_PROTOCOL.md).
+
 ## Kamera hattı
 
 `camera` kare akışı → `yuv420ToRgb` (dik, 320×320) → `ObjectDetectorModel` (ayrı yalıtkan) → `parseDetectionOutputs` → `CameraSensorProvider` → `CameraGeometry.toMeasurements` (etiket eşleme, yön, mesafe tahmini) → `SensorFrame`. Saf hesaplar (`CameraGeometry`) `lib/domain` içindedir; eklentiye bağlı kod `lib/infrastructure/camera` içindedir ve `CameraDetectionSource` arayüzüyle soyutlanır.

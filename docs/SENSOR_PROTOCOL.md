@@ -24,7 +24,7 @@ abstract interface class SensorProvider {
 | Telefon | `PhoneSensorProvider` (IMU, GPS) | Çalışıyor |
 | Telefon kamerası | `CameraSensorProvider` | Çalışıyor (emülatörde doğrulandı) |
 | Kayıt oynatma | `ReplaySensorProvider` | Çalışıyor: kayıtlı çerçeveleri zaman damgası + sensör gecikmesi anında, `DataSource.replay` ve `originalSource` ile verir; kayıt bitince `finished` olur |
-| Harici donanım | `ExternalSensorProvider` + sahte adaptör | Aşama 14 |
+| Harici donanım | `ExternalSensorProvider` + `HardwareTransport` | Satır protokolü ve çözücü çalışıyor; **yalnızca sahte düğümle** (`MockHardwareTransport`) denendi. Gerçek taşıma katmanı (BLE / Wi-Fi / USB) yok |
 
 `SensorManager` kaynakları başlatır, durdurur, çerçevelerini birleştirir ve tek tek sensörlerin kapatılmasına izin verir.
 
@@ -88,6 +88,86 @@ Telefon modunda araçta mesafe ölçen sensör olmadığı için risk motoru bö
 
 `VirtualSensorModels` gerçek durumdan gürültülü, gecikmeli ve eksik olabilen ölçümler üretir: menzil ve görüş açısı sınırı, örtülme (aracın kendi gövdesi ve diğer nesneler), ölçüm gürültüsü, kaçırma olasılığı, yanlış hedef, gecikme. Yağmur, sis ve ışık etkileri **temsilîdir**; gerçek bir sensörün fiziksel performansı modellenmemiştir.
 
-## Harici donanım (plan — uygulanmadı)
+## Harici donanım satır protokolü (GT1)
 
-DENEYAP Kart / ESP32 tabanlı bir sensör düğümü için hedeflenen çerçeve içeriği `SensorFrame` JSON'unun aynısıdır (satır başına bir JSON, UTF-8). Taşıma katmanı (BLE, Wi-Fi veya USB seri), bağlantı el sıkışması ve zaman eşitlemesi Aşama 14'te belirlenecek ve gerçek donanımla doğrulanana kadar "tamamlandı" sayılmayacaktır.
+> **Durum:** protokol, çözücü ve sağlayıcı yazıldı ve yalnızca yazılımsal sahte düğümle denendi. DENEYAP Kart / ESP32 üzerinde çalışan bir gönderici yazılımı, BLE / Wi-Fi / USB seri taşıma katmanı ve gerçek kartla deneme **yoktur**. Aşağıdaki tanım, kart tarafı yazılırken uyulacak sözleşmedir.
+
+### Satır biçimi
+
+```
+$GT1,<tür>,<JSON>*HH\n
+```
+
+| Parça | Anlam |
+|---|---|
+| `$` | Satır başı |
+| `GT1` | Protokol adı (`GT`) ve sürümü (`1`). Başka sürüm `badVersion` ile reddedilir |
+| `<tür>` | `H` el sıkışma, `F` sensör çerçevesi |
+| `<JSON>` | Tek satırlık UTF-8 JSON nesnesi (satır sonu içermez) |
+| `*HH` | Sağlama toplamı: `$` ile **son** `*` arasındaki bütün UTF-8 baytlarının XOR'u, iki haneli onaltılık (büyük/küçük harf kabul edilir) |
+
+Satır en çok 32 768 karakterdir. Satır sonu `\n` veya `\r\n` olabilir. Birimler SI'dır (m, s, m/s, radyan).
+
+### H — el sıkışma
+
+```
+$GT1,H,{"node":"deneyap-1","fw":"1.0.0","t":12.500,"sensors":["radar_rear_left","radar_rear_right"]}*HH
+```
+
+| Alan | Zorunlu | Anlam |
+|---|---|---|
+| `node` | evet | Düğüm adı |
+| `fw` | hayır | Düğüm yazılım sürümü |
+| `t` | evet | Satır gönderilirken düğüm saati (s, düğüm açılışından beri) |
+| `sensors` | hayır | Düğümün veri yollayacağı sensör kimlikleri (bilgi amaçlı) |
+
+El sıkışma bağlantı kurulunca ve düğüm her yeniden başladığında yollanır. Alıcı `saat kayması = alım anındaki oturum saati − t` değerini saklar ve sıra numarası takibini sıfırlar. El sıkışmadan önce gelen çerçeveler `noHandshake` ile reddedilir.
+
+### F — sensör çerçevesi
+
+```
+$GT1,F,{"id":"radar_rear_left","ty":"radar","t":12.650,"n":42,"st":"ok","m":[{"kind":"radar","range":8.2,"azimuth":-0.12,"radialVelocity":-1.4}]}*HH
+```
+
+| Alan | Zorunlu | Anlam |
+|---|---|---|
+| `id` | evet | Sensör kimliği; uygulamadaki araç profilinde bulunmalıdır |
+| `ty` | evet | Sensör türü (`SensorType` adı); profildeki türle aynı olmalıdır |
+| `t` | evet | ÖLÇÜM anı, düğüm saatinde (s) |
+| `n` | evet | Sensör başına artan sıra numarası (tam sayı, ≥ 0) |
+| `st` | hayır | `ok` (varsayılan), `degraded`, `blocked` |
+| `m` | evet | Ölçüm listesi; biçim `docs/DATA_CONTRACTS.md` içindeki ölçüm JSON'larının aynısıdır |
+
+- Sensör çalışıyor ama hedef görmüyorsa `"m":[]` ile çerçeve **yollanır**. Hiç satır gelmemesi veri yokluğudur ve sağlık izleyicisi tarafından arıza sayılır.
+- Bilinmeyen değer alanı yazılmaz ya da `null` yazılır; uydurma sayı yollanmaz.
+- Sensörün araç üzerindeki konumu ve bakış yönü karttan **gelmez**; uygulamadaki araç profilinin sensör yerleşimi kullanılır.
+- Veri kaynağını düğüm bildirmez: alıcı gerçek taşımada `external`, sahte düğümde `simulated` yazar.
+
+### Alıcının doğrulaması
+
+| Ret nedeni | Koşul |
+|---|---|
+| `malformed` | `$` yok, `*HH` yok / yanlış yerde, alan eksik, ad `GT` değil |
+| `tooLong` | Satır 32 768 karakterden uzun |
+| `badChecksum` | Sağlama toplamı tutmuyor |
+| `badVersion` | `GT1` dışında sürüm |
+| `unknownType` | Tür `H` / `F` değil |
+| `badPayload` | JSON bozuk, zorunlu alan eksik / yanlış türde, bilinmeyen sensör türü veya durum |
+| `noHandshake` | El sıkışmadan önce çerçeve |
+| `unknownSensor` | Kimlik profilde yok |
+| `typeMismatch` | Tür profildekinden farklı |
+| `outOfOrder` | Sıra numarası bir öncekinden büyük değil (yinelenen / geç gelen satır) |
+| `badTimestamp` | Zaman sonlu değil, alım anından 0,5 s'den fazla ileride veya 5 s'den eski |
+
+Reddedilen satır hiçbir zaman çerçeveye dönüşmez; ret sayısı neden bazında tutulur. Sıra numarasındaki boşluklar "kayıp çerçeve" olarak sayılır.
+
+### Bilinen sınırlar
+
+- Saat eşitleme tek noktalıdır: iletim gecikmesi el sıkışmadaki kaymaya karışır, saat sürüklenmesi düzeltilmez. Gerçek donanımda ölçülmemiştir.
+- XOR sağlama toplamı tek bayt hatalarını yakalar; birbirini götüren çoklu hataları yakalamaz. Gürültülü hatta CRC gerekebilir.
+- Uygulamadan düğüme komut (yapılandırma, zaman sorgusu) yoktur; protokol tek yönlüdür.
+- LiDAR gibi büyük çerçeveler için JSON hantaldır; ikili biçim tanımlanmadı.
+
+### Sahte düğüm (`MockHardwareTransport`)
+
+Simülasyonun ürettiği sensör çerçevelerini GT1 satırlarına çevirip aynı çözücüden geçirir. Düğüm saati oturum saatinden 100 s ileridedir (saat kayması yolu denenir). İsteğe bağlı olarak satırların yaklaşık %5'i bozulur, kaybolur, yarıda kesilir veya yinelenir. Veri SENTETİK olarak etiketlenir ve arayüzde SAHTE DONANIM yazar; gerçek donanım bağlantısı gibi sunulmaz. "Diğer → Harici donanım" ekranından açılır.

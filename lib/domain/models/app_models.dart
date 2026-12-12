@@ -26,6 +26,8 @@ class AppSettings {
     this.aiMaxFps = 8,
     this.retentionDays = 30,
     this.recordSessions = false,
+    this.mockHardwareEnabled = false,
+    this.mockHardwareFaults = false,
     this.speedUnitKmh = true,
   });
 
@@ -63,6 +65,10 @@ class AppSettings {
       aiMaxFps: (j['aiMaxFps'] as num?)?.toInt() ?? d.aiMaxFps,
       retentionDays: (j['retentionDays'] as num?)?.toInt() ?? d.retentionDays,
       recordSessions: j['recordSessions'] as bool? ?? d.recordSessions,
+      mockHardwareEnabled:
+          j['mockHardwareEnabled'] as bool? ?? d.mockHardwareEnabled,
+      mockHardwareFaults:
+          j['mockHardwareFaults'] as bool? ?? d.mockHardwareFaults,
       speedUnitKmh: j['speedUnitKmh'] as bool? ?? d.speedUnitKmh,
     );
   }
@@ -103,6 +109,13 @@ class AppSettings {
 
   /// Oturumların sensör verisi yeniden oynatma için kaydedilsin mi.
   final bool recordSessions;
+
+  /// Simülasyon verisini sahte donanım düğümü (satır protokolü) üzerinden
+  /// geçir. Gerçek donanım bağlantısı değildir.
+  final bool mockHardwareEnabled;
+
+  /// Sahte düğümde kasıtlı hat hatası üret (protokol denemesi için).
+  final bool mockHardwareFaults;
   final bool speedUnitKmh;
 
   AppSettings copyWith({
@@ -125,6 +138,8 @@ class AppSettings {
     int? aiMaxFps,
     int? retentionDays,
     bool? recordSessions,
+    bool? mockHardwareEnabled,
+    bool? mockHardwareFaults,
     bool? speedUnitKmh,
   }) => AppSettings(
     themeMode: themeMode ?? this.themeMode,
@@ -147,6 +162,8 @@ class AppSettings {
     aiMaxFps: aiMaxFps ?? this.aiMaxFps,
     retentionDays: retentionDays ?? this.retentionDays,
     recordSessions: recordSessions ?? this.recordSessions,
+    mockHardwareEnabled: mockHardwareEnabled ?? this.mockHardwareEnabled,
+    mockHardwareFaults: mockHardwareFaults ?? this.mockHardwareFaults,
     speedUnitKmh: speedUnitKmh ?? this.speedUnitKmh,
   );
 
@@ -170,6 +187,8 @@ class AppSettings {
     'aiMaxFps': aiMaxFps,
     'retentionDays': retentionDays,
     'recordSessions': recordSessions,
+    'mockHardwareEnabled': mockHardwareEnabled,
+    'mockHardwareFaults': mockHardwareFaults,
     'speedUnitKmh': speedUnitKmh,
   };
 }

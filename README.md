@@ -17,6 +17,7 @@ G-TECH DENEYAP Teknoloji Takımı'nın, farklı araç türlerinin kör noktalar�
 - **Test ve doğrulama merkezi:** senaryolar uygulama içinden koşulur; ölçütler yalnızca simülasyonun referans verisinden hesaplanır ve SENTETİK etiketiyle gösterilir. İstatistik ve sistem sağlığı ekranları.
 - **Sensör yerleşim düzenleyicisi ve kalibrasyon merkezi:** sensörler araç çizimi üzerinde düzenlenir; telefonun montajı ve kameranın konumu ölçülür / girilir. Ölçülmeyen değer "kalibre edilmedi" kalır.
 - **Montaj rehberi:** araç profiline göre örnek sensör yerleşimi ve genel montaj yönergeleri.
+- **Harici donanım (yalnızca yazılım):** DENEYAP / ESP32 için satır protokolü ve sahte düğüm. Gerçek donanım bağlantısı yoktur.
 - Görsel, sesli, titreşimli ve konuşmalı uyarılar; uyarı geçmişi yerel SQLite veri tabanında saklanır.
 - Türkçe / İngilizce arayüz, açık / koyu tema.
 

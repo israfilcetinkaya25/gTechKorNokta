@@ -1,5 +1,19 @@
 # Değişiklik Günlüğü
 
+## [0.9.0] — 12.12.2026 — Harici donanım protokolü ve sahte düğüm (Aşama 14)
+
+### Eklendi
+
+- GT1 satır protokolü (`$GT1,<tür>,<JSON>*HH`): el sıkışma ve sensör çerçevesi, XOR sağlama toplamı; kodlayıcı / çözücü (saf Dart).
+- Bağlantı çözücü: saat kayması, sıra numarası denetimi, kayıp çerçeve sayımı, neden bazında ret sayaçları.
+- `HardwareTransport` arayüzü, `ExternalSensorProvider` ve sahte düğüm (`MockHardwareTransport`, isteğe bağlı hat hatası).
+- "Harici donanım" ekranı: durum, sayaçlar, ret nedenleri, protokol özeti; SAHTE DONANIM etiketi.
+- 13 yeni test (toplam 238).
+
+### Not
+
+- Gerçek donanım bağlantısı **yoktur**: taşıma katmanı (BLE / Wi-Fi / USB) ve kart yazılımı yazılmadı, gerçek kartla deneme yapılmadı.
+
 ## [0.8.0] — 12.12.2026 — Montaj rehberi (Aşama 13)
 
 ### Eklendi
