@@ -11,6 +11,7 @@ import '../../domain/models/enums.dart';
 import '../../domain/models/objects.dart';
 import '../../domain/models/scenario.dart';
 import '../../infrastructure/simulation/simulation_engine.dart';
+import '../common/mode_widgets.dart';
 import '../common/widgets.dart';
 import '../radar/radar_screen.dart';
 import '../radar/radar_view.dart';
@@ -242,6 +243,33 @@ class _Controls extends ConsumerWidget {
     final g = session.profile.geometry;
     final mc = session.manualControl;
 
+    if (!session.usesSimulation) {
+      // Simülasyon kullanılmayan modda senaryo ve sahne kontrolleri yoktur.
+      return ListView(
+        padding: const EdgeInsets.all(12),
+        children: [
+          Text(l.modeNoSimulation),
+          const SizedBox(height: 12),
+          ModeNote(session.mode),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            children: [
+              FilledButton.icon(
+                onPressed: session.isRunning ? ctrl.pause : ctrl.start,
+                icon: Icon(session.isRunning ? Icons.pause : Icons.play_arrow),
+                label: Text(session.isRunning ? l.pause : l.start),
+              ),
+              OutlinedButton.icon(
+                onPressed: () => showModePicker(context),
+                icon: const Icon(Icons.tune),
+                label: Text(l.dashMode),
+              ),
+            ],
+          ),
+        ],
+      );
+    }
     return ListView(
       padding: const EdgeInsets.all(12),
       children: [

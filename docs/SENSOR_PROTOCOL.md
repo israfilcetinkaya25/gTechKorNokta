@@ -21,7 +21,7 @@ abstract interface class SensorProvider {
 | Kaynak | Sınıf | Durum |
 |---|---|---|
 | Simülasyon | `SimulatedSensorProvider` | Çalışıyor |
-| Telefon | `PhoneSensorProvider` | Aşama 07–08 |
+| Telefon | `PhoneSensorProvider` (IMU, GPS) | Çalışıyor; kamera Aşama 08 |
 | Kayıt oynatma | `ReplaySensorProvider` | Aşama 10 |
 | Harici donanım | `ExternalSensorProvider` + sahte adaptör | Aşama 14 |
 
@@ -34,6 +34,26 @@ abstract interface class SensorProvider {
 3. **Sıra numarası** sensör başına birer artar; `SensorHealthMonitor` atlamalardan veri kaybını hesaplar.
 4. **Bulunmayan sensör** `capabilities()` içinde `available: false` olarak bildirilir; yerine sahte veri üretilmez.
 5. **Kaynak etiketi** her çerçevede bulunur ve takibe, risk değerlendirmesine, uyarı kaydına kadar taşınır.
+
+## Telefon sensörleri
+
+`PhoneSensorProvider`, `PhoneSensorSource` soyutlaması üzerinden çalışır (gerçek: `DevicePhoneSensorSource` — `sensors_plus`, `geolocator`; testte sahte kaynak).
+
+- **IMU:** ivme ve dönüş hızı **cihaz eksenlerinde** bildirilir; telefonun araç içindeki montaj açısı kalibre edilmemiştir. Yalnızca düşey eksen etrafındaki dönüş hızı (`yawRate`) montajdan bağımsız hesaplanır: düşey yön, ivmeölçerin süzülmüş (yerçekimi) vektöründen alınır. İvmeölçer yoksa `yawRate` `null` kalır.
+- **GPS:** hız ve yön ölçülemediğinde `null` bildirilir (Android'in 0 değeri "bilinmiyor" sayılır).
+- **İzin:** konum izni oturum başlatılırken istenir. Reddedilirse GPS dinlenmez, IMU çalışmaya devam eder.
+- **Durdurma:** oturum duraklatılınca veya uygulama arka plana geçince bütün dinleyiciler kapatılır.
+- Yeni ölçüm yoksa çerçeve yollanmaz; sensör sağlığı bunu "veri yok" olarak gösterir.
+
+### Modlara göre kullanım
+
+| Mod | Simülasyon | Telefon sensörleri | Araç hareket kestirimi |
+|---|---|---|---|
+| Tam simülasyon | Evet | Hayır | Sanal sensörlerden |
+| Telefon sensörleri | Hayır | Evet | Telefonun GPS hızı ve sapma hızından |
+| Hibrit | Evet | Evet (yalnızca izlenir ve gösterilir) | Sanal sensörlerden — gerçek veri karıştırılmaz |
+
+Telefon modunda araçta algılama sensörü olmadığı için risk motoru her taraf için "veri yetersiz" bildirir.
 
 ## Sensör sağlığı
 

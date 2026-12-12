@@ -4,10 +4,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/app.dart';
 import 'app/providers.dart';
 import 'infrastructure/alerts/alert_output.dart';
+import 'infrastructure/sensors/device_phone_sensor_source.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final services = await AppServices.open(alertOutput: DeviceAlertOutput());
+  final services = await AppServices.open(
+    alertOutput: DeviceAlertOutput(),
+    phoneSensors: const DevicePhoneSensorSource(),
+  );
   runApp(
     ProviderScope(
       overrides: [appServicesProvider.overrideWithValue(services)],

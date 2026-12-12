@@ -21,7 +21,11 @@ Her karar: ne seçildi, neden, hangi seçenek bırakıldı.
 | 15 | `kotlin.incremental=false` | Proje D:, pub önbelleği C: sürücüsündeyken Kotlin artımlı önbellek kapanamıyor ve derleme düşüyor | Projeyi C:'ye taşımak |
 | 16 | Veri tabanı açılamazsa bellek içi depolarla devam | Uygulama çökmek yerine kayıt tutmadan çalışır; hata ayarlar ekranında görünür | Açılışta hata ekranı |
 
+| 17 | Telefon sensörleri: `sensors_plus` 7.1.1, `geolocator` 14.0.2 | Flutter 3.32 ile çözüldü ve derlendi; konum iznini `geolocator` kendisi istiyor | `permission_handler` (gereksiz bağımlılık, kaldırıldı) |
+| 18 | Sapma hızı = jiroskop · düşey birim vektör | Telefonun montaj açısından bağımsız; kalibrasyon gerektirmez | Cihazın z eksenini düşey varsaymak |
+| 19 | Hibrit modda gerçek sensörler sanal aracın hareket kestirimine karıştırılmaz | Masada duran telefon, hareket eden sanal araçla çelişir ve sahte takip hızı üretirdi; testle doğrulanır | Gerçek hareketi simülasyona sürmek |
+| 20 | Telefon modunda profilin sanal sensörleri kullanılmaz | Araçta olmayan sensörü varmış gibi göstermemek | Sanal sensörleri "gerçek" modda açık bırakmak |
+
 ## Sonraki aşamalar için adaylar (henüz doğrulanmadı)
 
-- Telefon sensörleri: `sensors_plus`, `geolocator`, `permission_handler`.
 - Nesne algılama: `tflite_flutter` + EfficientDet-Lite0 veya MediaPipe Tasks. Paket sürümü ve Flutter 3.32 uyumu Aşama 08'de doğrulanacak.

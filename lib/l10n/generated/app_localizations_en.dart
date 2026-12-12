@@ -1290,6 +1290,71 @@ class AppLocalizationsEn extends AppLocalizations {
   String get setShowOnboarding => 'Show first setup again';
 
   @override
+  String get modeChoose => 'Choose operating mode';
+
+  @override
+  String get modeReplayPending => 'Replay will be added in phase 10.';
+
+  @override
+  String get modePhoneNote =>
+      'In this mode there is no perception sensor on the vehicle; the phone only measures its own motion. Risk is therefore reported as \"Insufficient data\".';
+
+  @override
+  String get modeHybridNote =>
+      'The simulation runs unchanged. The phone\'s real sensors are read separately and labelled REAL; they are not mixed into the virtual vehicle\'s motion.';
+
+  @override
+  String get modeNoSimulation =>
+      'This mode does not use the simulation. Scenario and scene controls are disabled.';
+
+  @override
+  String get phoneLiveTitle => 'Phone sensors (live)';
+
+  @override
+  String get phoneAccel => 'Accelerometer (device axes)';
+
+  @override
+  String get phoneGyro => 'Gyroscope (device axes)';
+
+  @override
+  String get phoneYawRate => 'Yaw rate (vertical axis)';
+
+  @override
+  String get phoneGpsSpeed => 'GPS speed';
+
+  @override
+  String get phoneGpsAccuracy => 'Position accuracy';
+
+  @override
+  String get phoneLocation => 'Location access';
+
+  @override
+  String get phoneLocationGranted => 'Granted';
+
+  @override
+  String get phoneLocationDenied => 'No permission — GPS not used';
+
+  @override
+  String get phoneLocationServiceOff => 'Location service is off';
+
+  @override
+  String get phoneLocationNotAsked => 'Will be asked when the session starts';
+
+  @override
+  String get phoneMountNote =>
+      'The phone\'s mounting angle is not calibrated; acceleration and rotation values are in device axes.';
+
+  @override
+  String vec3Value(String x, String y, String z) {
+    return 'x $x · y $y · z $z';
+  }
+
+  @override
+  String radPerSec(String value) {
+    return '$value rad/s';
+  }
+
+  @override
   String get aboutProject => 'Project';
 
   @override

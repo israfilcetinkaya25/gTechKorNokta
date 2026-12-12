@@ -12,6 +12,8 @@
 | audioplayers | 6.6.0 | Uyarı sesi | https://pub.dev/packages/audioplayers |
 | vibration | 3.1.8 | Titreşim | https://pub.dev/packages/vibration |
 | flutter_tts | 4.2.5 | Konuşmalı uyarı | https://pub.dev/packages/flutter_tts |
+| sensors_plus | 7.1.1 | İvmeölçer, jiroskop | https://pub.dev/packages/sensors_plus |
+| geolocator | 14.0.2 | Konum, hız, konum izni | https://pub.dev/packages/geolocator |
 | intl | ^0.20.2 | Yerelleştirme | https://pub.dev/packages/intl |
 
 Kesin sürümler `pubspec.lock` dosyasındadır.

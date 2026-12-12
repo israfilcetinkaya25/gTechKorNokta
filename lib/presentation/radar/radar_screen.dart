@@ -7,6 +7,7 @@ import '../../app/session_controller.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/objects.dart';
 import '../../domain/models/risk.dart';
+import '../common/mode_widgets.dart';
 import '../common/widgets.dart';
 import 'radar_view.dart';
 
@@ -181,7 +182,7 @@ class _RadarScreenState extends ConsumerState<RadarScreen> {
                   child: Wrap(
                     spacing: 6,
                     children: [
-                      if (session.synthetic) TagChip(l.simulationTag),
+                      ...sourceTags(context, session),
                       if (layers.truth) TagChip(l.radarLayerTruth),
                     ],
                   ),

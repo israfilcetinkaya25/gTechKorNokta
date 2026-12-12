@@ -1288,6 +1288,71 @@ class AppLocalizationsTr extends AppLocalizations {
   String get setShowOnboarding => 'İlk kurulum ekranını yeniden göster';
 
   @override
+  String get modeChoose => 'Çalışma modunu seç';
+
+  @override
+  String get modeReplayPending => 'Kayıt oynatma 10. aşamada eklenecek.';
+
+  @override
+  String get modePhoneNote =>
+      'Bu modda araçta takılı algılama sensörü yoktur; telefon yalnızca kendi hareketini ölçer. Bu yüzden risk \"Veri yetersiz\" olarak bildirilir.';
+
+  @override
+  String get modeHybridNote =>
+      'Simülasyon değişmeden çalışır. Telefonun gerçek sensörleri ayrıca okunur ve GERÇEK etiketiyle gösterilir; sanal aracın hareketine karıştırılmaz.';
+
+  @override
+  String get modeNoSimulation =>
+      'Bu modda simülasyon kullanılmıyor. Senaryo ve sahne kontrolleri kapalı.';
+
+  @override
+  String get phoneLiveTitle => 'Telefon sensörleri (canlı)';
+
+  @override
+  String get phoneAccel => 'İvmeölçer (cihaz eksenleri)';
+
+  @override
+  String get phoneGyro => 'Jiroskop (cihaz eksenleri)';
+
+  @override
+  String get phoneYawRate => 'Sapma hızı (düşey eksen)';
+
+  @override
+  String get phoneGpsSpeed => 'GPS hızı';
+
+  @override
+  String get phoneGpsAccuracy => 'Konum doğruluğu';
+
+  @override
+  String get phoneLocation => 'Konum erişimi';
+
+  @override
+  String get phoneLocationGranted => 'İzin verildi';
+
+  @override
+  String get phoneLocationDenied => 'İzin yok — GPS kullanılmıyor';
+
+  @override
+  String get phoneLocationServiceOff => 'Konum servisi kapalı';
+
+  @override
+  String get phoneLocationNotAsked => 'Oturum başlatılınca sorulacak';
+
+  @override
+  String get phoneMountNote =>
+      'Telefonun araç içindeki montaj açısı kalibre edilmedi; ivme ve dönüş değerleri cihaz eksenlerindedir.';
+
+  @override
+  String vec3Value(String x, String y, String z) {
+    return 'x $x · y $y · z $z';
+  }
+
+  @override
+  String radPerSec(String value) {
+    return '$value rad/s';
+  }
+
+  @override
   String get aboutProject => 'Proje';
 
   @override

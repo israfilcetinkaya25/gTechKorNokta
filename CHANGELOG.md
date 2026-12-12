@@ -1,5 +1,24 @@
 # Değişiklik Günlüğü
 
+## [0.2.0] — 12.12.2026 — Telefon sensörleri (Aşama 07)
+
+### Eklendi
+
+- Çalışma modu seçimi: tam simülasyon, telefon sensörleri, hibrit.
+- `PhoneSensorProvider`: ivmeölçer, jiroskop ve GPS verisi ortak sensör sözleşmesiyle; montajdan bağımsız sapma hızı.
+- Konum izni kullanım anında istenir; reddedilirse uygulama GPS'siz çalışır.
+- Sensör merkezinde telefon sensörlerinin canlı ham değerleri; GERÇEK / SENTETİK kaynak etiketleri.
+- 10 yeni test (toplam 155).
+
+### Değişti
+
+- Oturum duraklatılınca telefon sensörleri (konum dahil) hemen durdurulur.
+- Senaryo koşucusu, beklentisi karşılanmayan senaryo varsa hata koduyla çıkar.
+
+### Doğrulanmadı
+
+- Telefon modu gerçek araç içinde, gerçek hareketle.
+
 ## [0.1.0] — 12.12.2026 — İlk çevrimdışı MVP
 
 ### Eklendi

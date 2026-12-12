@@ -3,9 +3,13 @@
 ## Hemen (kullanıcı kararı gerekir)
 
 1. **`develop` dalını GitHub'a göndermek** — onay bekliyor. Gönderildikten sonra CI iş akışının ilk koşusu izlenecek.
-2. **Fiziksel cihazda deneme** — APK: `build/app/outputs/flutter-apk/app-debug.apk`. Özellikle ses, titreşim ve Türkçe konuşma denenecek (Ayarlar → "Uyarıyı dene").
+2. **Fiziksel cihazda deneme** — APK: `build/app/outputs/flutter-apk/app-debug.apk`. Özellikle ses, titreşim ve Türkçe konuşma (Ayarlar → "Uyarıyı dene") ile telefon sensörleri modu (Panel → Çalışma modu) denenecek.
 
-## Aşama 07 — Telefon sensörleri
+## Aşama 07 — Telefon sensörleri (tamamlandı)
+
+Kalan doğrulama: gerçek cihazla araç içinde deneme (GPS hızı ve sapma hızı gerçek hareketle).
+
+Özgün plan:
 
 1. `sensors_plus`, `geolocator`, `permission_handler` sürümlerini pub.dev'de ve Flutter 3.32 ile doğrula; sabitle.
 2. `PhoneSensorProvider`: ivmeölçer, jiroskop, manyetometre, GPS → `SensorFrame`.

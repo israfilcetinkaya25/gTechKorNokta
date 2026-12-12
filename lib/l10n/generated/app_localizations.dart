@@ -2474,6 +2474,120 @@ abstract class AppLocalizations {
   /// **'İlk kurulum ekranını yeniden göster'**
   String get setShowOnboarding;
 
+  /// No description provided for @modeChoose.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışma modunu seç'**
+  String get modeChoose;
+
+  /// No description provided for @modeReplayPending.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt oynatma 10. aşamada eklenecek.'**
+  String get modeReplayPending;
+
+  /// No description provided for @modePhoneNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu modda araçta takılı algılama sensörü yoktur; telefon yalnızca kendi hareketini ölçer. Bu yüzden risk \"Veri yetersiz\" olarak bildirilir.'**
+  String get modePhoneNote;
+
+  /// No description provided for @modeHybridNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Simülasyon değişmeden çalışır. Telefonun gerçek sensörleri ayrıca okunur ve GERÇEK etiketiyle gösterilir; sanal aracın hareketine karıştırılmaz.'**
+  String get modeHybridNote;
+
+  /// No description provided for @modeNoSimulation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu modda simülasyon kullanılmıyor. Senaryo ve sahne kontrolleri kapalı.'**
+  String get modeNoSimulation;
+
+  /// No description provided for @phoneLiveTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon sensörleri (canlı)'**
+  String get phoneLiveTitle;
+
+  /// No description provided for @phoneAccel.
+  ///
+  /// In tr, this message translates to:
+  /// **'İvmeölçer (cihaz eksenleri)'**
+  String get phoneAccel;
+
+  /// No description provided for @phoneGyro.
+  ///
+  /// In tr, this message translates to:
+  /// **'Jiroskop (cihaz eksenleri)'**
+  String get phoneGyro;
+
+  /// No description provided for @phoneYawRate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sapma hızı (düşey eksen)'**
+  String get phoneYawRate;
+
+  /// No description provided for @phoneGpsSpeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'GPS hızı'**
+  String get phoneGpsSpeed;
+
+  /// No description provided for @phoneGpsAccuracy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum doğruluğu'**
+  String get phoneGpsAccuracy;
+
+  /// No description provided for @phoneLocation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum erişimi'**
+  String get phoneLocation;
+
+  /// No description provided for @phoneLocationGranted.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin verildi'**
+  String get phoneLocationGranted;
+
+  /// No description provided for @phoneLocationDenied.
+  ///
+  /// In tr, this message translates to:
+  /// **'İzin yok — GPS kullanılmıyor'**
+  String get phoneLocationDenied;
+
+  /// No description provided for @phoneLocationServiceOff.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum servisi kapalı'**
+  String get phoneLocationServiceOff;
+
+  /// No description provided for @phoneLocationNotAsked.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum başlatılınca sorulacak'**
+  String get phoneLocationNotAsked;
+
+  /// No description provided for @phoneMountNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonun araç içindeki montaj açısı kalibre edilmedi; ivme ve dönüş değerleri cihaz eksenlerindedir.'**
+  String get phoneMountNote;
+
+  /// No description provided for @vec3Value.
+  ///
+  /// In tr, this message translates to:
+  /// **'x {x} · y {y} · z {z}'**
+  String vec3Value(String x, String y, String z);
+
+  /// No description provided for @radPerSec.
+  ///
+  /// In tr, this message translates to:
+  /// **'{value} rad/s'**
+  String radPerSec(String value);
+
   /// No description provided for @aboutProject.
   ///
   /// In tr, this message translates to:

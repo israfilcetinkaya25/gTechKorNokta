@@ -6,6 +6,7 @@ import '../../app/l10n_ext.dart';
 import '../../app/providers.dart';
 import '../../app/session_controller.dart';
 import '../../domain/models/enums.dart';
+import '../common/mode_widgets.dart';
 import '../common/widgets.dart';
 import '../radar/radar_view.dart';
 
@@ -78,14 +79,16 @@ class DashboardScreen extends ConsumerWidget {
                           ),
                         ),
                       ),
-                      if (session.synthetic) TagChip(l.syntheticTag),
+                      Wrap(spacing: 6, children: sourceTags(context, session)),
                     ],
                   ),
                   const SizedBox(height: 8),
                   RiskBadge(risk, large: true),
                   const SizedBox(height: 10),
                   Text(
-                    '$statusText · ${session.scenario.name}',
+                    session.usesSimulation
+                        ? '$statusText · ${session.scenario.name}'
+                        : statusText,
                     style: theme.textTheme.bodyMedium,
                   ),
                   const SizedBox(height: 10),
@@ -161,7 +164,8 @@ class DashboardScreen extends ConsumerWidget {
                 StatTile(
                   icon: Icons.tune,
                   label: l.dashMode,
-                  value: l.mode(settings.operatingMode),
+                  value: l.mode(session.mode),
+                  onTap: () => showModePicker(context),
                 ),
                 StatTile(
                   icon: Icons.track_changes,
@@ -245,6 +249,10 @@ class DashboardScreen extends ConsumerWidget {
                 ),
               ),
           const SizedBox(height: 12),
+          if (session.mode != OperatingMode.fullSimulation) ...[
+            ModeNote(session.mode),
+            const SizedBox(height: 12),
+          ],
           const DisclaimerCard(),
         ],
       ),

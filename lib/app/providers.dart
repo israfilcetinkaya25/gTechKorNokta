@@ -11,6 +11,7 @@ import '../infrastructure/alerts/alert_output.dart';
 import '../infrastructure/database/app_database.dart';
 import '../infrastructure/database/sqlite_repositories.dart';
 import '../infrastructure/memory/memory_repositories.dart';
+import '../infrastructure/sensors/phone_sensor_provider.dart';
 import '../infrastructure/simulation/scenario_library.dart';
 
 /// Uygulamanın dış dünyaya bağlı servisleri ve açılışta yüklenen veriler.
@@ -26,6 +27,7 @@ class AppServices {
     required this.logs,
     required this.storage,
     required this.alertOutput,
+    required this.phoneSensors,
     required this.initialSettings,
     required this.initialProfiles,
     required this.initialScenarios,
@@ -36,6 +38,7 @@ class AppServices {
   factory AppServices.memory({
     AppSettings settings = const AppSettings(),
     AlertOutput? alertOutput,
+    PhoneSensorSource phoneSensors = const NoPhoneSensorSource(),
     String? databaseError,
   }) {
     final alerts = MemoryAlertRepository();
@@ -50,6 +53,7 @@ class AppServices {
       logs: logs,
       storage: MemoryStorageMaintenance(alerts, sessions, logs),
       alertOutput: alertOutput ?? SilentAlertOutput(),
+      phoneSensors: phoneSensors,
       initialSettings: settings,
       initialProfiles: const [],
       initialScenarios: const [],
@@ -62,6 +66,7 @@ class AppServices {
   /// [databaseError] alanında bildirilir.
   static Future<AppServices> open({
     required AlertOutput alertOutput,
+    PhoneSensorSource phoneSensors = const NoPhoneSensorSource(),
     DatabaseFactory? factory,
     String? path,
   }) async {
@@ -86,6 +91,7 @@ class AppServices {
         logs: SqliteLogRepository(db),
         storage: storage,
         alertOutput: alertOutput,
+        phoneSensors: phoneSensors,
         initialSettings: settings,
         initialProfiles: await profileRepo.getAll(),
         initialScenarios: await scenarioRepo.getAll(),
@@ -93,6 +99,7 @@ class AppServices {
     } catch (e) {
       return AppServices.memory(
         alertOutput: alertOutput,
+        phoneSensors: phoneSensors,
         databaseError: e.toString(),
       );
     }
@@ -106,6 +113,9 @@ class AppServices {
   final LogRepository logs;
   final StorageMaintenance storage;
   final AlertOutput alertOutput;
+
+  /// Telefonun fiziksel sensörlerine erişim.
+  final PhoneSensorSource phoneSensors;
 
   final AppSettings initialSettings;
   final List<VehicleProfile> initialProfiles;

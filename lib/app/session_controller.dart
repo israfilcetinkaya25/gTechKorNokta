@@ -14,7 +14,9 @@ import '../domain/models/measurements.dart';
 import '../domain/models/objects.dart';
 import '../domain/models/risk.dart';
 import '../domain/models/scenario.dart';
+import '../domain/models/sensor.dart';
 import '../domain/models/vehicle.dart';
+import '../infrastructure/sensors/phone_sensor_provider.dart';
 import '../infrastructure/sensors/sensor_manager.dart';
 import '../infrastructure/sensors/simulated_sensor_provider.dart';
 import '../infrastructure/simulation/scenario_library.dart';
@@ -29,8 +31,10 @@ enum SessionStatus { idle, running, paused, finished }
 class SessionState {
   const SessionState({
     required this.status,
+    required this.mode,
     required this.scenario,
     required this.profile,
+    this.time = 0,
     this.output,
     this.world,
     this.alerts = ActiveAlerts.none,
@@ -42,19 +46,29 @@ class SessionState {
     this.tickHz = 0,
     this.alertCount = 0,
     this.sessionId,
+    this.phone,
   });
 
   final SessionStatus status;
+
+  /// Oturumun çalışma modu.
+  final OperatingMode mode;
   final SimulationScenario scenario;
 
-  /// Oturumda kullanılan araç profili (senaryo kendi profilini isteyebilir).
+  /// Oturumda kullanılan araç profili. Telefon sensörleri modunda araçta
+  /// takılı algılama sensörü olmadığı için sensör listesi yalnızca telefonun
+  /// sensörlerini içerir.
   final VehicleProfile profile;
+
+  /// Oturum zamanı (s).
+  final double time;
 
   /// Algılama hattının son çıktısı; oturum hiç ilerlemediyse null.
   final PipelineOutput? output;
 
-  /// Simülasyonun GERÇEK durumu. Yalnızca çizimdeki "gerçek konum" katmanı
-  /// ve sahne düzenleme içindir; risk hesabına girmez.
+  /// Simülasyonun GERÇEK durumu (simülasyon kullanılmayan modda null).
+  /// Yalnızca çizimdeki "gerçek konum" katmanı ve sahne düzenleme içindir;
+  /// risk hesabına girmez.
   final SimWorldView? world;
   final ActiveAlerts alerts;
   final AlertEvent? lastAlert;
@@ -66,20 +80,37 @@ class SessionState {
   final int alertCount;
   final String? sessionId;
 
-  double get time => world?.time ?? 0;
+  /// Telefon sensörlerinin son ham değerleri (telefon/hibrit modunda).
+  final PhoneLiveData? phone;
+
   bool get isRunning => status == SessionStatus.running;
 
-  /// Oturumdaki veriler sentetik mi (tam simülasyonda her zaman evet).
-  bool get synthetic => true;
+  /// Oturumda simülasyon (sentetik veri) kullanılıyor mu.
+  bool get usesSimulation => mode != OperatingMode.phoneSensors;
+
+  /// Oturumda telefonun gerçek sensörleri kullanılıyor mu.
+  bool get usesPhone =>
+      mode == OperatingMode.phoneSensors || mode == OperatingMode.hybrid;
 }
 
-/// Simülasyon → sensör yönetimi → algılama hattı → uyarı zincirini sabit
-/// aralıklı bir döngüyle çalıştırır ve sonucu arayüze yayınlar.
+/// Sensör kaynakları → algılama hattı → uyarı zincirini sabit aralıklı bir
+/// döngüyle çalıştırır ve sonucu arayüze yayınlar.
+///
+/// Modlar:
+/// - Tam simülasyon: bütün veriler simülasyon motorundan gelir.
+/// - Telefon sensörleri: yalnızca telefonun IMU/GPS verisi kullanılır.
+///   Araçta algılama sensörü olmadığından risk "veri yetersiz" bildirilir.
+/// - Hibrit: simülasyon olduğu gibi çalışır; telefonun gerçek sensörleri
+///   de okunur, sağlıkları izlenir ve ayrı etiketle gösterilir. Gerçek
+///   sensörler sanal aracın hareket kestirimine KARIŞTIRILMAZ.
 class SessionController extends Notifier<SessionState> {
   late SimulationEngine _engine;
   late PerceptionPipeline _pipeline;
+  late VehicleProfile _shownProfile;
   final SensorManager _manager = SensorManager();
   final AlertManager _alerts = AlertManager();
+  PhoneSensorProvider? _phone;
+  OperatingMode _mode = OperatingMode.fullSimulation;
 
   Timer? _timer;
   final Stopwatch _wall = Stopwatch();
@@ -90,62 +121,105 @@ class SessionController extends Notifier<SessionState> {
   PipelineOutput? _output;
   AlertEvent? _lastAlert;
   int _alertCount = 0;
+  int _pipelineMicros = 0;
   RiskLevel _maxLevel = RiskLevel.none;
   SimulationSession? _session;
   final List<SensorFrame> _frameBuffer = [];
   int _frameCount = 0;
   int _objectCounter = 0;
+  double _speedFactor = 1;
+  ManualControl? _manual;
 
   SensorManager get sensorManager => _manager;
 
+  bool get _usesSim => _mode != OperatingMode.phoneSensors;
+
+  double get _now => _usesSim ? _engine.time : _sessionTime;
+
+  /// Kayıt oynatma henüz yok (Aşama 10); o zamana kadar tam simülasyon.
+  static OperatingMode effectiveMode(OperatingMode m) =>
+      m == OperatingMode.replay ? OperatingMode.fullSimulation : m;
+
   @override
   SessionState build() {
-    ref.onDispose(() => _timer?.cancel());
+    ref.onDispose(() {
+      _timer?.cancel();
+      _phone?.stop();
+    });
     ref.listen(activeProfileProvider, (_, _) => _onProfileChanged());
     ref.listen(settingsProvider, (prev, next) {
+      if (prev != null &&
+          effectiveMode(prev.operatingMode) !=
+              effectiveMode(next.operatingMode)) {
+        loadScenario(_engine.scenario);
+        return;
+      }
       _applySettings(next);
       if (prev?.performanceMode != next.performanceMode && _timer != null) {
         _startTimer();
       }
     });
     final scenario = ScenarioLibrary.byId(ScenarioLibrary.defaultScenarioId)!;
-    final profile = _profileFor(scenario);
-    _setup(scenario, profile);
-    return SessionState(
-      status: SessionStatus.idle,
-      scenario: scenario,
-      profile: profile,
-      world: _engine.world,
-    );
+    _setup(scenario);
+    return _snapshot(SessionStatus.idle);
   }
 
   VehicleProfile _profileFor(SimulationScenario scenario) {
     final active = ref.read(activeProfileProvider);
     final wanted = scenario.vehicleProfileId;
-    if (wanted == null) return active;
+    if (wanted == null || !_usesSim) return active;
     for (final p in ref.read(allProfilesProvider)) {
       if (p.id == wanted) return p;
     }
     return active;
   }
 
-  void _setup(SimulationScenario scenario, VehicleProfile profile) {
+  void _setup(SimulationScenario scenario) {
     final settings = ref.read(settingsProvider);
+    _mode = effectiveMode(settings.operatingMode);
+    final profile = _profileFor(scenario);
     _engine = SimulationEngine(scenario: scenario, profile: profile);
-    _pipeline = PerceptionPipeline(riskConfig: settings.riskConfig)
-      ..configure(profile);
-    _manager.setProviders([SimulatedSensorProvider(_engine)]);
-    _manager.start();
+    _phone?.stop();
+    _phone = _mode == OperatingMode.fullSimulation
+        ? null
+        : PhoneSensorProvider(ref.read(appServicesProvider).phoneSensors);
+    _pipeline = PerceptionPipeline(riskConfig: settings.riskConfig);
+    _configurePipeline(profile, 0);
+    final sim = _usesSim ? SimulatedSensorProvider(_engine) : null;
+    _manager.setProviders([?sim, ?_phone]);
+    // Simülasyon kaynağı hemen hazırdır; telefon sensörleri (ve konum izni
+    // isteği) oturum başlatılınca devreye girer.
+    sim?.start();
     _applySettings(settings);
     _alerts.reset();
     _sessionTime = 0;
     _output = null;
     _lastAlert = null;
     _alertCount = 0;
+    _pipelineMicros = 0;
     _maxLevel = RiskLevel.none;
     _frameBuffer.clear();
     _frameCount = 0;
     _session = null;
+    _manual = null;
+  }
+
+  void _configurePipeline(VehicleProfile profile, double now) {
+    if (_usesSim) {
+      final extra = _phone == null
+          ? const <SensorConfiguration>[]
+          : PhoneSensorProvider.configs;
+      _shownProfile = profile.copyWith(sensors: [...profile.sensors, ...extra]);
+      _pipeline.configure(profile, extraSensors: extra, now: now);
+    } else {
+      // Araçta fiziksel algılama sensörü yok: profilin sanal sensörleri
+      // kullanılmaz, yalnızca telefonun sensörleri bildirilir.
+      _shownProfile = profile.copyWith(
+        sensors: PhoneSensorProvider.configs,
+        autoSensors: false,
+      );
+      _pipeline.configure(_shownProfile, now: now);
+    }
   }
 
   void _applySettings(AppSettings s) {
@@ -159,70 +233,71 @@ class SessionController extends Notifier<SessionState> {
   }
 
   void _onProfileChanged() {
-    final scenario = state.scenario;
-    if (scenario.vehicleProfileId != null) return;
+    if (_usesSim && _engine.scenario.vehicleProfileId != null) return;
     final profile = ref.read(activeProfileProvider);
-    // Çalışma sırasında profil değişimi: senaryo zamanı korunur, sensör
+    // Çalışma sırasında profil değişimi: oturum zamanı korunur, sensör
     // yerleşimi ve risk bölgeleri yeni profile göre kurulur.
     _engine.updateProfile(profile);
-    _pipeline
-      ..configure(profile, now: _engine.time)
-      ..reset(now: _engine.time);
-    state = _snapshot(state.status, profile: profile);
+    final now = _now;
+    _configurePipeline(profile, now);
+    _pipeline.reset(now: now);
+    state = _snapshot(state.status);
   }
 
-  SessionState _snapshot(SessionStatus status, {VehicleProfile? profile}) =>
-      SessionState(
-        status: status,
-        scenario: _engine.scenario,
-        profile: profile ?? _engine.profile,
-        output: _output,
-        world: _engine.world,
-        alerts: _alerts.active,
-        lastAlert: _lastAlert,
-        speedFactor: state.speedFactor,
-        manual: state.manual,
-        manualControl: state.manualControl,
-        pipelineMicros: state.pipelineMicros,
-        tickHz: _tickHz,
-        alertCount: _alertCount,
-        sessionId: _session?.id,
-      );
+  SessionState _snapshot(SessionStatus status) => SessionState(
+    status: status,
+    mode: _mode,
+    scenario: _engine.scenario,
+    profile: _shownProfile,
+    time: _now,
+    output: _output,
+    world: _usesSim ? _engine.world : null,
+    alerts: _alerts.active,
+    lastAlert: _lastAlert,
+    speedFactor: _usesSim ? _speedFactor : 1,
+    manual: _manual != null,
+    manualControl: _manual ?? const ManualControl(),
+    pipelineMicros: _pipelineMicros,
+    tickHz: _tickHz,
+    alertCount: _alertCount,
+    sessionId: _session?.id,
+    phone: _phone?.live,
+  );
 
   // ------------------------------------------------------------- Komutlar
 
   /// Senaryoyu yükler ve başlangıç durumuna getirir (çalıştırmaz).
   Future<void> loadScenario(SimulationScenario scenario) async {
-    await _closeSession();
     _timer?.cancel();
     _timer = null;
-    final profile = _profileFor(scenario);
-    _setup(scenario, profile);
-    state = SessionState(
-      status: SessionStatus.idle,
-      scenario: scenario,
-      profile: profile,
-      world: _engine.world,
-      speedFactor: state.speedFactor,
-    );
+    await _closeSession();
+    _setup(scenario);
+    state = _snapshot(SessionStatus.idle);
   }
 
-  void start() {
-    if (state.status == SessionStatus.finished) return;
+  Future<void> start() async {
+    if (state.status == SessionStatus.finished || state.isRunning) return;
     if (_session == null) {
       final now = DateTime.now();
       _session = SimulationSession(
         id: 's${now.microsecondsSinceEpoch}',
         startedAt: now,
-        mode: OperatingMode.fullSimulation,
+        mode: _mode,
         profileId: _engine.profile.id,
-        scenarioId: _engine.scenario.id,
-        seed: _engine.scenario.seed,
+        scenarioId: _usesSim ? _engine.scenario.id : null,
+        seed: _usesSim ? _engine.scenario.seed : null,
         recorded: ref.read(settingsProvider).recordSessions,
+        synthetic: _mode == OperatingMode.fullSimulation,
       );
     }
     _startTimer();
     state = _snapshot(SessionStatus.running);
+    // Telefon sensörleri ve konum izni tam bu anda (kullanım anında) istenir.
+    final phone = _phone;
+    if (phone != null && !phone.isRunning) {
+      await phone.start();
+      if (ref.mounted) state = _snapshot(state.status);
+    }
   }
 
   void _startTimer() {
@@ -238,16 +313,19 @@ class SessionController extends Notifier<SessionState> {
     _timer = Timer.periodic(Duration(milliseconds: ms), (_) => _onTimer());
   }
 
+  /// Oturumu duraklatır. Telefon sensörleri (özellikle konum) de durdurulur.
   void pause() {
     _timer?.cancel();
     _timer = null;
+    _phone?.stop();
     if (state.status == SessionStatus.running) {
       state = _snapshot(SessionStatus.paused);
     }
   }
 
-  /// Duraklatılmışken tek döngü (50 ms senaryo zamanı) ilerletir.
+  /// Duraklatılmışken tek döngü (50 ms) ilerletir. Yalnızca simülasyonda.
   void stepOnce() {
+    if (!_usesSim) return;
     if (state.isRunning || state.status == SessionStatus.finished) return;
     advance(0.05);
     if (state.status != SessionStatus.finished) {
@@ -258,44 +336,17 @@ class SessionController extends Notifier<SessionState> {
   Future<void> reset() => loadScenario(_engine.scenario);
 
   void setSpeedFactor(double factor) {
-    state = SessionState(
-      status: state.status,
-      scenario: state.scenario,
-      profile: state.profile,
-      output: state.output,
-      world: state.world,
-      alerts: state.alerts,
-      lastAlert: state.lastAlert,
-      speedFactor: factor,
-      manual: state.manual,
-      manualControl: state.manualControl,
-      pipelineMicros: state.pipelineMicros,
-      tickHz: state.tickHz,
-      alertCount: state.alertCount,
-      sessionId: state.sessionId,
-    );
+    _speedFactor = factor;
+    state = _snapshot(state.status);
   }
 
   /// Elle sürüşü açar/kapatır veya komutu günceller. null: senaryo
   /// komutlarına dön.
   void setManualControl(ManualControl? control) {
+    if (!_usesSim) return;
+    _manual = control;
     _engine.setManualControl(control);
-    state = SessionState(
-      status: state.status,
-      scenario: state.scenario,
-      profile: state.profile,
-      output: state.output,
-      world: state.world,
-      alerts: state.alerts,
-      lastAlert: state.lastAlert,
-      speedFactor: state.speedFactor,
-      manual: control != null,
-      manualControl: control ?? const ManualControl(),
-      pipelineMicros: state.pipelineMicros,
-      tickHz: state.tickHz,
-      alertCount: state.alertCount,
-      sessionId: state.sessionId,
-    );
+    state = _snapshot(state.status);
   }
 
   void setSensorEnabled(String sensorId, bool enabled) {
@@ -310,7 +361,7 @@ class SessionController extends Notifier<SessionState> {
     state = _snapshot(state.status);
   }
 
-  /// Aracın yanına yeni bir nesne ekler ve kimliğini döndürür.
+  /// Aracın sağ yanına yeni bir nesne ekler ve kimliğini döndürür.
   String addObject(ObjectClass objectClass) {
     final ego = _engine.world.ego;
     final id = 'user_${_objectCounter++}';
@@ -325,8 +376,6 @@ class SessionController extends Notifier<SessionState> {
     state = _snapshot(state.status);
     return id;
   }
-
-  static Locale _locale(String code) => Locale(code == 'en' ? 'en' : 'tr');
 
   void updateObject(SimulationObject object) {
     _engine.replaceObject(object);
@@ -366,27 +415,44 @@ class SessionController extends Notifier<SessionState> {
         ..reset()
         ..start();
     }
-    // Arayüz takılırsa simülasyon zamanı sıçramasın.
-    advance(math.min(dt, 0.25) * state.speedFactor);
+    // Arayüz takılırsa oturum zamanı sıçramasın. Gerçek sensörlerle çalışan
+    // modda zaman hızlandırılamaz.
+    advance(math.min(dt, 0.25) * (_usesSim ? _speedFactor : 1));
   }
 
-  /// Oturumu [dt] saniye (senaryo zamanı) ilerletir. Zamanlayıcıdan
-  /// bağımsızdır; testler doğrudan çağırabilir.
+  /// Oturumu [dt] saniye ilerletir. Zamanlayıcıdan bağımsızdır; testler
+  /// doğrudan çağırabilir.
   void advance(double dt) {
-    if (_engine.finished) return;
+    if (_usesSim && _engine.finished) return;
     _sessionTime += dt;
     final sw = Stopwatch()..start();
     final frames = _manager.poll(_sessionTime);
-    _pipeline.setIntent(indicator: _engine.indicator, gear: _engine.gear);
-    final out = _pipeline.process(_engine.time, frames);
+    final now = _now;
+    var input = frames;
+    if (_usesSim) {
+      _pipeline.setIntent(indicator: _engine.indicator, gear: _engine.gear);
+      if (_phone != null) {
+        // Hibrit: gerçek telefon sensörleri izlenir ama sanal aracın hareket
+        // kestirimine karıştırılmaz.
+        input = [];
+        for (final f in frames) {
+          if (f.source == DataSource.phone) {
+            _pipeline.health.onFrame(f, now);
+          } else {
+            input.add(f);
+          }
+        }
+      }
+    }
+    final out = _pipeline.process(now, input);
     _output = out;
-    final sessionId = _session?.id;
     final dispatches = _alerts.update(
       out.risk,
       wallTime: DateTime.now(),
-      sessionId: sessionId,
+      sessionId: _session?.id,
     );
     sw.stop();
+    _pipelineMicros = sw.elapsedMicroseconds;
 
     if (out.risk.overall.priority > _maxLevel.priority) {
       _maxLevel = out.risk.overall;
@@ -400,29 +466,17 @@ class SessionController extends Notifier<SessionState> {
       if (_frameBuffer.length >= 400) _flushFrames();
     }
 
-    final finished = _engine.finished;
-    state = SessionState(
-      status: finished ? SessionStatus.finished : state.status,
-      scenario: _engine.scenario,
-      profile: _engine.profile,
-      output: out,
-      world: _engine.world,
-      alerts: _alerts.active,
-      lastAlert: _lastAlert,
-      speedFactor: state.speedFactor,
-      manual: state.manual,
-      manualControl: state.manualControl,
-      pipelineMicros: sw.elapsedMicroseconds,
-      tickHz: _tickHz,
-      alertCount: _alertCount,
-      sessionId: sessionId,
-    );
+    final finished = _usesSim && _engine.finished;
+    state = _snapshot(finished ? SessionStatus.finished : state.status);
     if (finished) {
       _timer?.cancel();
       _timer = null;
+      _phone?.stop();
       _closeSession();
     }
   }
+
+  static Locale _locale(String code) => Locale(code == 'en' ? 'en' : 'tr');
 
   void _dispatch(AlertDispatch d) {
     final e = d.event;
@@ -466,7 +520,7 @@ class SessionController extends Notifier<SessionState> {
     await sessions.saveSession(
       s.copyWith(
         endedAt: DateTime.now(),
-        duration: _engine.time,
+        duration: _now,
         frameCount: _frameCount,
         alertCount: _alertCount,
         maxLevel: _maxLevel,

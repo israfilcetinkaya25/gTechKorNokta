@@ -9,6 +9,7 @@ import '../../app/theme.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/risk.dart';
 import '../../domain/models/sensor.dart';
+import '../common/mode_widgets.dart';
 import '../common/widgets.dart';
 
 /// "Diğer" menüsü: bütün ekranlara giriş. Henüz geliştirilmemiş ekranlar,
@@ -109,6 +110,13 @@ class SensorCenterScreen extends ConsumerWidget {
         children: [
           Text(l.sensNoDataVsNoTarget, style: theme.textTheme.bodySmall),
           const SizedBox(height: 8),
+          if (session.phone != null) ...[
+            PhoneLiveCard(
+              data: session.phone!,
+              kmh: ref.watch(settingsProvider.select((s) => s.speedUnitKmh)),
+            ),
+            const SizedBox(height: 8),
+          ],
           if (sensors.isEmpty) Text(l.sensNoneConfigured),
           for (final s in sensors)
             _SensorCard(
