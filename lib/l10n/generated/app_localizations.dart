@@ -4028,11 +4028,281 @@ abstract class AppLocalizations {
   /// **'ileri yön kalibre edilmedi'**
   String get phoneNeedsForward;
 
-  /// No description provided for @moreComingPhase.
+  /// No description provided for @mntDisclaimer.
   ///
   /// In tr, this message translates to:
-  /// **'Bu ekran {phase}. aşamada eklenecek.'**
-  String moreComingPhase(String phase);
+  /// **'Bu öneriler araç profilindeki ölçülerden türetilen ÖRNEK yerleşimdir. Belirli bir araç veya ürün için doğrulanmış montaj talimatı değildir; gerçek sensörlerin başarımı ve yasal uygunluk sınanmamıştır. Montaj, aracın ve sensörün üretici talimatlarına göre yetkin bir kişi tarafından yapılmalıdır.'**
+  String get mntDisclaimer;
+
+  /// No description provided for @mntFor.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} · {type}'**
+  String mntFor(String name, String type);
+
+  /// No description provided for @mntLayoutTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önerilen yerleşim'**
+  String get mntLayoutTitle;
+
+  /// No description provided for @mntOpenEditor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerleşim düzenleyicisini aç'**
+  String get mntOpenEditor;
+
+  /// No description provided for @mntSensorsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör başına montaj'**
+  String get mntSensorsTitle;
+
+  /// No description provided for @mntPosition.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum'**
+  String get mntPosition;
+
+  /// No description provided for @mntFromRear.
+  ///
+  /// In tr, this message translates to:
+  /// **'arka uçtan {d} m ileride'**
+  String mntFromRear(String d);
+
+  /// No description provided for @mntBehindRear.
+  ///
+  /// In tr, this message translates to:
+  /// **'arka ucun {d} m gerisinde'**
+  String mntBehindRear(String d);
+
+  /// No description provided for @mntFromFront.
+  ///
+  /// In tr, this message translates to:
+  /// **'ön uçtan {d} m geride'**
+  String mntFromFront(String d);
+
+  /// No description provided for @mntAheadFront.
+  ///
+  /// In tr, this message translates to:
+  /// **'ön ucun {d} m ilerisinde'**
+  String mntAheadFront(String d);
+
+  /// No description provided for @mntAtRearEnd.
+  ///
+  /// In tr, this message translates to:
+  /// **'arka uçta'**
+  String get mntAtRearEnd;
+
+  /// No description provided for @mntAtFrontEnd.
+  ///
+  /// In tr, this message translates to:
+  /// **'ön uçta'**
+  String get mntAtFrontEnd;
+
+  /// No description provided for @mntLateral.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanal'**
+  String get mntLateral;
+
+  /// No description provided for @mntCenter.
+  ///
+  /// In tr, this message translates to:
+  /// **'orta eksende'**
+  String get mntCenter;
+
+  /// No description provided for @mntLeftOfCenter.
+  ///
+  /// In tr, this message translates to:
+  /// **'orta eksenin {d} m solunda'**
+  String mntLeftOfCenter(String d);
+
+  /// No description provided for @mntRightOfCenter.
+  ///
+  /// In tr, this message translates to:
+  /// **'orta eksenin {d} m sağında'**
+  String mntRightOfCenter(String d);
+
+  /// No description provided for @mntOutside.
+  ///
+  /// In tr, this message translates to:
+  /// **'gövde kenarının {d} m dışında (ayna veya braket)'**
+  String mntOutside(String d);
+
+  /// No description provided for @mntHeight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerden yükseklik'**
+  String get mntHeight;
+
+  /// No description provided for @mntFacing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bakış yönü'**
+  String get mntFacing;
+
+  /// No description provided for @mntFacingValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{dir} ({deg}°)'**
+  String mntFacingValue(String deg, String dir);
+
+  /// No description provided for @mntDirForward.
+  ///
+  /// In tr, this message translates to:
+  /// **'ileri'**
+  String get mntDirForward;
+
+  /// No description provided for @mntDirForwardLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'sol ileri'**
+  String get mntDirForwardLeft;
+
+  /// No description provided for @mntDirLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'sola'**
+  String get mntDirLeft;
+
+  /// No description provided for @mntDirRearLeft.
+  ///
+  /// In tr, this message translates to:
+  /// **'sol geri'**
+  String get mntDirRearLeft;
+
+  /// No description provided for @mntDirRear.
+  ///
+  /// In tr, this message translates to:
+  /// **'geri'**
+  String get mntDirRear;
+
+  /// No description provided for @mntDirRearRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'sağ geri'**
+  String get mntDirRearRight;
+
+  /// No description provided for @mntDirRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'sağa'**
+  String get mntDirRight;
+
+  /// No description provided for @mntDirForwardRight.
+  ///
+  /// In tr, this message translates to:
+  /// **'sağ ileri'**
+  String get mntDirForwardRight;
+
+  /// No description provided for @mntFovRange.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görüş açısı / menzil'**
+  String get mntFovRange;
+
+  /// No description provided for @mntFovRangeValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{fov}° / {range} m'**
+  String mntFovRangeValue(String fov, String range);
+
+  /// No description provided for @mntCovers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gördüğü bölgeler'**
+  String get mntCovers;
+
+  /// No description provided for @mntCoversNone.
+  ///
+  /// In tr, this message translates to:
+  /// **'tek başına hiçbir bölgeyi anlamlı ölçüde görmüyor'**
+  String get mntCoversNone;
+
+  /// No description provided for @mntZoneRatio.
+  ///
+  /// In tr, this message translates to:
+  /// **'{zone} {percent}'**
+  String mntZoneRatio(String percent, String zone);
+
+  /// No description provided for @mntCoverageTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Önerilen yerleşimin bölge kapsaması'**
+  String get mntCoverageTitle;
+
+  /// No description provided for @mntTypeTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör türüne göre genel yönergeler'**
+  String get mntTypeTitle;
+
+  /// No description provided for @mntRadarTips.
+  ///
+  /// In tr, this message translates to:
+  /// **'Radarın önünde metal parça, plaka veya metalik boya katmanı olmamalıdır; plastik tampon arkasına takılabilir. Sensör ekseni yere paralel olmalı, titreşmeyecek biçimde sabitlenmelidir. Aynı frekanstaki iki radar birbirine doğru bakmamalıdır.'**
+  String get mntRadarTips;
+
+  /// No description provided for @mntUltrasonicTips.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ultrasonik sensörün yüzeyi açıkta kalmalı; çamur, kar ve boya ölçümü bozar. Yere çok yakın montaj zemini engel gibi gösterebilir. Komşu sensörler birbirinin yankısını almayacak aralıkta olmalıdır.'**
+  String get mntUltrasonicTips;
+
+  /// No description provided for @mntLidarTips.
+  ///
+  /// In tr, this message translates to:
+  /// **'LiDAR\'ın görüş alanında gövde parçası olmamalı; pencere temiz tutulmalıdır. Yağmur, sis ve toz menzili düşürür. Göz güvenliği sınıfı ve montaj yüksekliği üretici belgesinden doğrulanmalıdır.'**
+  String get mntLidarTips;
+
+  /// No description provided for @mntCameraTips.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera merceği temiz olmalı, güneşe doğrudan bakmamalı ve titreşmemelidir. Kamera yön ve sınıf verir; mesafeyi ölçmez. Gece ve ters ışıkta başarım düşer. Görüntü kaydı veya paylaşımı ilgili gizlilik kurallarına tabidir.'**
+  String get mntCameraTips;
+
+  /// No description provided for @mntPhoneTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefonun yerleştirilmesi'**
+  String get mntPhoneTitle;
+
+  /// No description provided for @mntPhoneTips.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon sağlam bir tutucuya, sürücünün yol görüşünü ve hava yastığı açılma alanlarını kapatmayacak biçimde takılmalıdır. Tutucu takıldıktan sonra kalibrasyon merkezinde durağan ölçüm yapılmalı; telefon yerinden oynarsa yinelenmelidir. Tek bir telefon kamerası yalnızca baktığı yönü görür; bütün kör noktaları kapsayamaz. Sürücü sürüş sırasında telefonu kullanmamalıdır.'**
+  String get mntPhoneTips;
+
+  /// No description provided for @mntSafetyTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güvenlik ve sınırlar'**
+  String get mntSafetyTitle;
+
+  /// No description provided for @mntSafety1.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu uygulama fren, gaz veya direksiyona müdahale etmez; uyarıları sürücünün aynaları ve doğrudan bakışıyla yaptığı denetimin yerini tutmaz.'**
+  String get mntSafety1;
+
+  /// No description provided for @mntSafety2.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aracın elektrik sistemine yapılan bağlantılar sigortalı olmalı ve aracın kendi güvenlik sistemlerinin kablolarına dokunulmamalıdır.'**
+  String get mntSafety2;
+
+  /// No description provided for @mntSafety3.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gövdeye delik açmak veya parça eklemek aracın garantisini, muayene uygunluğunu ve sigortasını etkileyebilir; önce ilgili kurallar öğrenilmelidir.'**
+  String get mntSafety3;
+
+  /// No description provided for @mntSafety4.
+  ///
+  /// In tr, this message translates to:
+  /// **'Harici sensör donanımı (DENEYAP / ESP32) bağlantısı bu sürümde yalnızca yazılım arayüzü olarak vardır; gerçek donanımla denenmemiştir.'**
+  String get mntSafety4;
 }
 
 class _AppLocalizationsDelegate

@@ -1181,12 +1181,139 @@
   "phoneLongAccel": "Boyuna ivme (ileri +)",
   "phoneLatAccel": "Yanal ivme (sol +)",
   "phoneNeedsForward": "ileri yön kalibre edilmedi",
-  "moreComingPhase": "Bu ekran {phase}. aşamada eklenecek.",
-  "@moreComingPhase": {
+  "mntDisclaimer": "Bu öneriler araç profilindeki ölçülerden türetilen ÖRNEK yerleşimdir. Belirli bir araç veya ürün için doğrulanmış montaj talimatı değildir; gerçek sensörlerin başarımı ve yasal uygunluk sınanmamıştır. Montaj, aracın ve sensörün üretici talimatlarına göre yetkin bir kişi tarafından yapılmalıdır.",
+  "mntFor": "{name} · {type}",
+  "@mntFor": {
     "placeholders": {
-      "phase": {
+      "name": {
+        "type": "String"
+      },
+      "type": {
         "type": "String"
       }
     }
-  }
+  },
+  "mntLayoutTitle": "Önerilen yerleşim",
+  "mntOpenEditor": "Yerleşim düzenleyicisini aç",
+  "mntSensorsTitle": "Sensör başına montaj",
+  "mntPosition": "Konum",
+  "mntFromRear": "arka uçtan {d} m ileride",
+  "@mntFromRear": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "mntBehindRear": "arka ucun {d} m gerisinde",
+  "@mntBehindRear": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "mntFromFront": "ön uçtan {d} m geride",
+  "@mntFromFront": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "mntAheadFront": "ön ucun {d} m ilerisinde",
+  "@mntAheadFront": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "mntAtRearEnd": "arka uçta",
+  "mntAtFrontEnd": "ön uçta",
+  "mntLateral": "Yanal",
+  "mntCenter": "orta eksende",
+  "mntLeftOfCenter": "orta eksenin {d} m solunda",
+  "@mntLeftOfCenter": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "mntRightOfCenter": "orta eksenin {d} m sağında",
+  "@mntRightOfCenter": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "mntOutside": "gövde kenarının {d} m dışında (ayna veya braket)",
+  "@mntOutside": {
+    "placeholders": {
+      "d": {
+        "type": "String"
+      }
+    }
+  },
+  "mntHeight": "Yerden yükseklik",
+  "mntFacing": "Bakış yönü",
+  "mntFacingValue": "{dir} ({deg}°)",
+  "@mntFacingValue": {
+    "placeholders": {
+      "deg": {
+        "type": "String"
+      },
+      "dir": {
+        "type": "String"
+      }
+    }
+  },
+  "mntDirForward": "ileri",
+  "mntDirForwardLeft": "sol ileri",
+  "mntDirLeft": "sola",
+  "mntDirRearLeft": "sol geri",
+  "mntDirRear": "geri",
+  "mntDirRearRight": "sağ geri",
+  "mntDirRight": "sağa",
+  "mntDirForwardRight": "sağ ileri",
+  "mntFovRange": "Görüş açısı / menzil",
+  "mntFovRangeValue": "{fov}° / {range} m",
+  "@mntFovRangeValue": {
+    "placeholders": {
+      "fov": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  },
+  "mntCovers": "Gördüğü bölgeler",
+  "mntCoversNone": "tek başına hiçbir bölgeyi anlamlı ölçüde görmüyor",
+  "mntZoneRatio": "{zone} {percent}",
+  "@mntZoneRatio": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      },
+      "zone": {
+        "type": "String"
+      }
+    }
+  },
+  "mntCoverageTitle": "Önerilen yerleşimin bölge kapsaması",
+  "mntTypeTitle": "Sensör türüne göre genel yönergeler",
+  "mntRadarTips": "Radarın önünde metal parça, plaka veya metalik boya katmanı olmamalıdır; plastik tampon arkasına takılabilir. Sensör ekseni yere paralel olmalı, titreşmeyecek biçimde sabitlenmelidir. Aynı frekanstaki iki radar birbirine doğru bakmamalıdır.",
+  "mntUltrasonicTips": "Ultrasonik sensörün yüzeyi açıkta kalmalı; çamur, kar ve boya ölçümü bozar. Yere çok yakın montaj zemini engel gibi gösterebilir. Komşu sensörler birbirinin yankısını almayacak aralıkta olmalıdır.",
+  "mntLidarTips": "LiDAR'ın görüş alanında gövde parçası olmamalı; pencere temiz tutulmalıdır. Yağmur, sis ve toz menzili düşürür. Göz güvenliği sınıfı ve montaj yüksekliği üretici belgesinden doğrulanmalıdır.",
+  "mntCameraTips": "Kamera merceği temiz olmalı, güneşe doğrudan bakmamalı ve titreşmemelidir. Kamera yön ve sınıf verir; mesafeyi ölçmez. Gece ve ters ışıkta başarım düşer. Görüntü kaydı veya paylaşımı ilgili gizlilik kurallarına tabidir.",
+  "mntPhoneTitle": "Telefonun yerleştirilmesi",
+  "mntPhoneTips": "Telefon sağlam bir tutucuya, sürücünün yol görüşünü ve hava yastığı açılma alanlarını kapatmayacak biçimde takılmalıdır. Tutucu takıldıktan sonra kalibrasyon merkezinde durağan ölçüm yapılmalı; telefon yerinden oynarsa yinelenmelidir. Tek bir telefon kamerası yalnızca baktığı yönü görür; bütün kör noktaları kapsayamaz. Sürücü sürüş sırasında telefonu kullanmamalıdır.",
+  "mntSafetyTitle": "Güvenlik ve sınırlar",
+  "mntSafety1": "Bu uygulama fren, gaz veya direksiyona müdahale etmez; uyarıları sürücünün aynaları ve doğrudan bakışıyla yaptığı denetimin yerini tutmaz.",
+  "mntSafety2": "Aracın elektrik sistemine yapılan bağlantılar sigortalı olmalı ve aracın kendi güvenlik sistemlerinin kablolarına dokunulmamalıdır.",
+  "mntSafety3": "Gövdeye delik açmak veya parça eklemek aracın garantisini, muayene uygunluğunu ve sigortasını etkileyebilir; önce ilgili kurallar öğrenilmelidir.",
+  "mntSafety4": "Harici sensör donanımı (DENEYAP / ESP32) bağlantısı bu sürümde yalnızca yazılım arayüzü olarak vardır; gerçek donanımla denenmemiştir."
 }

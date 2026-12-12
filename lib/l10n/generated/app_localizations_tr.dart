@@ -2160,7 +2160,173 @@ class AppLocalizationsTr extends AppLocalizations {
   String get phoneNeedsForward => 'ileri yön kalibre edilmedi';
 
   @override
-  String moreComingPhase(String phase) {
-    return 'Bu ekran $phase. aşamada eklenecek.';
+  String get mntDisclaimer =>
+      'Bu öneriler araç profilindeki ölçülerden türetilen ÖRNEK yerleşimdir. Belirli bir araç veya ürün için doğrulanmış montaj talimatı değildir; gerçek sensörlerin başarımı ve yasal uygunluk sınanmamıştır. Montaj, aracın ve sensörün üretici talimatlarına göre yetkin bir kişi tarafından yapılmalıdır.';
+
+  @override
+  String mntFor(String name, String type) {
+    return '$name · $type';
   }
+
+  @override
+  String get mntLayoutTitle => 'Önerilen yerleşim';
+
+  @override
+  String get mntOpenEditor => 'Yerleşim düzenleyicisini aç';
+
+  @override
+  String get mntSensorsTitle => 'Sensör başına montaj';
+
+  @override
+  String get mntPosition => 'Konum';
+
+  @override
+  String mntFromRear(String d) {
+    return 'arka uçtan $d m ileride';
+  }
+
+  @override
+  String mntBehindRear(String d) {
+    return 'arka ucun $d m gerisinde';
+  }
+
+  @override
+  String mntFromFront(String d) {
+    return 'ön uçtan $d m geride';
+  }
+
+  @override
+  String mntAheadFront(String d) {
+    return 'ön ucun $d m ilerisinde';
+  }
+
+  @override
+  String get mntAtRearEnd => 'arka uçta';
+
+  @override
+  String get mntAtFrontEnd => 'ön uçta';
+
+  @override
+  String get mntLateral => 'Yanal';
+
+  @override
+  String get mntCenter => 'orta eksende';
+
+  @override
+  String mntLeftOfCenter(String d) {
+    return 'orta eksenin $d m solunda';
+  }
+
+  @override
+  String mntRightOfCenter(String d) {
+    return 'orta eksenin $d m sağında';
+  }
+
+  @override
+  String mntOutside(String d) {
+    return 'gövde kenarının $d m dışında (ayna veya braket)';
+  }
+
+  @override
+  String get mntHeight => 'Yerden yükseklik';
+
+  @override
+  String get mntFacing => 'Bakış yönü';
+
+  @override
+  String mntFacingValue(String deg, String dir) {
+    return '$dir ($deg°)';
+  }
+
+  @override
+  String get mntDirForward => 'ileri';
+
+  @override
+  String get mntDirForwardLeft => 'sol ileri';
+
+  @override
+  String get mntDirLeft => 'sola';
+
+  @override
+  String get mntDirRearLeft => 'sol geri';
+
+  @override
+  String get mntDirRear => 'geri';
+
+  @override
+  String get mntDirRearRight => 'sağ geri';
+
+  @override
+  String get mntDirRight => 'sağa';
+
+  @override
+  String get mntDirForwardRight => 'sağ ileri';
+
+  @override
+  String get mntFovRange => 'Görüş açısı / menzil';
+
+  @override
+  String mntFovRangeValue(String fov, String range) {
+    return '$fov° / $range m';
+  }
+
+  @override
+  String get mntCovers => 'Gördüğü bölgeler';
+
+  @override
+  String get mntCoversNone =>
+      'tek başına hiçbir bölgeyi anlamlı ölçüde görmüyor';
+
+  @override
+  String mntZoneRatio(String percent, String zone) {
+    return '$zone $percent';
+  }
+
+  @override
+  String get mntCoverageTitle => 'Önerilen yerleşimin bölge kapsaması';
+
+  @override
+  String get mntTypeTitle => 'Sensör türüne göre genel yönergeler';
+
+  @override
+  String get mntRadarTips =>
+      'Radarın önünde metal parça, plaka veya metalik boya katmanı olmamalıdır; plastik tampon arkasına takılabilir. Sensör ekseni yere paralel olmalı, titreşmeyecek biçimde sabitlenmelidir. Aynı frekanstaki iki radar birbirine doğru bakmamalıdır.';
+
+  @override
+  String get mntUltrasonicTips =>
+      'Ultrasonik sensörün yüzeyi açıkta kalmalı; çamur, kar ve boya ölçümü bozar. Yere çok yakın montaj zemini engel gibi gösterebilir. Komşu sensörler birbirinin yankısını almayacak aralıkta olmalıdır.';
+
+  @override
+  String get mntLidarTips =>
+      'LiDAR\'ın görüş alanında gövde parçası olmamalı; pencere temiz tutulmalıdır. Yağmur, sis ve toz menzili düşürür. Göz güvenliği sınıfı ve montaj yüksekliği üretici belgesinden doğrulanmalıdır.';
+
+  @override
+  String get mntCameraTips =>
+      'Kamera merceği temiz olmalı, güneşe doğrudan bakmamalı ve titreşmemelidir. Kamera yön ve sınıf verir; mesafeyi ölçmez. Gece ve ters ışıkta başarım düşer. Görüntü kaydı veya paylaşımı ilgili gizlilik kurallarına tabidir.';
+
+  @override
+  String get mntPhoneTitle => 'Telefonun yerleştirilmesi';
+
+  @override
+  String get mntPhoneTips =>
+      'Telefon sağlam bir tutucuya, sürücünün yol görüşünü ve hava yastığı açılma alanlarını kapatmayacak biçimde takılmalıdır. Tutucu takıldıktan sonra kalibrasyon merkezinde durağan ölçüm yapılmalı; telefon yerinden oynarsa yinelenmelidir. Tek bir telefon kamerası yalnızca baktığı yönü görür; bütün kör noktaları kapsayamaz. Sürücü sürüş sırasında telefonu kullanmamalıdır.';
+
+  @override
+  String get mntSafetyTitle => 'Güvenlik ve sınırlar';
+
+  @override
+  String get mntSafety1 =>
+      'Bu uygulama fren, gaz veya direksiyona müdahale etmez; uyarıları sürücünün aynaları ve doğrudan bakışıyla yaptığı denetimin yerini tutmaz.';
+
+  @override
+  String get mntSafety2 =>
+      'Aracın elektrik sistemine yapılan bağlantılar sigortalı olmalı ve aracın kendi güvenlik sistemlerinin kablolarına dokunulmamalıdır.';
+
+  @override
+  String get mntSafety3 =>
+      'Gövdeye delik açmak veya parça eklemek aracın garantisini, muayene uygunluğunu ve sigortasını etkileyebilir; önce ilgili kurallar öğrenilmelidir.';
+
+  @override
+  String get mntSafety4 =>
+      'Harici sensör donanımı (DENEYAP / ESP32) bağlantısı bu sürümde yalnızca yazılım arayüzü olarak vardır; gerçek donanımla denenmemiştir.';
 }

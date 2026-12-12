@@ -12,8 +12,7 @@ import '../../domain/models/sensor.dart';
 import '../common/mode_widgets.dart';
 import '../common/widgets.dart';
 
-/// "Diğer" menüsü: bütün ekranlara giriş. Henüz geliştirilmemiş ekranlar,
-/// ekleneceği aşama numarasıyla açıkça belirtilir.
+/// "Diğer" menüsü: bütün ekranlara giriş.
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
@@ -25,12 +24,6 @@ class MoreScreen extends StatelessWidget {
       title: Text(title),
       trailing: const Icon(Icons.chevron_right),
       onTap: () => context.push(route),
-    );
-    Widget soon(IconData icon, String title, int phase) => ListTile(
-      leading: Icon(icon),
-      title: Text(title),
-      subtitle: Text(l.moreComingPhase('$phase')),
-      enabled: false,
     );
     return Scaffold(
       appBar: AppBar(title: Text(l.navMore)),
@@ -56,7 +49,7 @@ class MoreScreen extends StatelessWidget {
             '/more/layout',
           ),
           item(Icons.straighten, l.titleCalibration, '/more/calibration'),
-          soon(Icons.handyman_outlined, l.titleMountingGuide, 13),
+          item(Icons.handyman_outlined, l.titleMountingGuide, '/more/mounting'),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: SectionTitle(l.sectionData),
@@ -360,17 +353,4 @@ class _AlertTile extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Henüz geliştirilmemiş ekranlar için dürüst yer tutucu.
-class ComingSoonScreen extends StatelessWidget {
-  const ComingSoonScreen({super.key, required this.phase});
-
-  final String phase;
-
-  @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(),
-    body: Center(child: Text(context.l10n.moreComingPhase(phase))),
-  );
 }

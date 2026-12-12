@@ -70,11 +70,21 @@ Kalan doğrulama: kalibrasyon yordamlarının gerçek araçta denenmesi.
 3. `CalibrationProfile` kaydedilir; kalibre edilmemiş değerler arayüzde "kalibre edilmedi" etiketiyle kalır, varsayım sayı uydurulmaz.
 4. Kamera geometrisi kalibrasyondan okunur (KNOWN_ISSUES #10d).
 
-## Aşama 13 — Montaj rehberi (sıradaki)
+## Aşama 13 — Montaj rehberi (tamamlandı)
+
+Özgün plan:
 
 1. Araç türüne göre sensör yerleşim önerileri (hangi bölge için hangi sensör, nereye, hangi yöne) — etkin profilin ölçülerinden türetilen ÖRNEK değerler; belirli bir ürün veya araç için doğrulanmış montaj talimatı değildir.
 2. Telefon tutucu ve kamera yerleşimi için genel yönergeler; güvenlik uyarıları (sürücünün görüşünü kapatmama, hava yastığı bölgeleri, kablolama).
 3. Önerilen yerleşimin tek dokunuşla düzenleyiciye aktarılması ve kapsama oranının gösterilmesi.
+
+## Aşama 14 — Harici donanım protokolü ve sahte adaptör (sıradaki)
+
+1. DENEYAP / ESP32 için satır tabanlı veri protokolü (sürümlü, sağlama toplamlı): sensör çerçevesi, durum, el sıkışma. `docs/SENSOR_PROTOCOL.md` içinde belgelenir.
+2. Çözümleyici / kodlayıcı (saf Dart) ve bozuk, eksik, sırası bozuk satırlar için testler.
+3. `ExternalSensorProvider`: bir bayt / satır akışından `SensorFrame` üretir (`DataSource.external`); taşıma katmanı (seri, BLE, Wi-Fi) soyut kalır.
+4. Sahte adaptör: protokol satırları üreten yazılım kaynağı; arayüzde SAHTE DONANIM etiketiyle. Gerçek donanım bağlantısı iddia edilmez.
+5. Donanım bağlantı ekranı: bağlantı durumu, alınan / reddedilen satır sayıları, son hata.
 
 ## Küçük işler (herhangi bir zamanda)
 

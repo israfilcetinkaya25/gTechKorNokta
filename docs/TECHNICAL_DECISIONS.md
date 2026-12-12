@@ -50,3 +50,5 @@ Her karar: ne seçildi, neden, hangi seçenek bırakıldı.
 | 42 | Yeniden durağan kalibrasyon eski ileri yönü siler | Telefon tutucuda oynamış olabilir; eski yön yeni eğimle tutarlı olmayabilir | İleri yönü korumak |
 | 43 | Kullanıcının girdiği kamera konumu "tahmini" sayılır; girilmediyse varsayım kullanılır ve VARSAYIM etiketiyle gösterilir | Bir ölçüm yordamıyla doğrulanmamıştır | "Kalibre" olarak işaretlemek |
 | 44 | Boyuna / yanal ivme yalnızca gösterilir; hareket kestirimine girmez | `EgoEstimator` sapma hızı ve GPS hızını kullanır; kalibrasyon yordamı araçta doğrulanmadan kestirime bağlanmaz | İvmeyi hız kestiriminde kullanmak |
+| 45 | Montaj rehberi önerileri otomatik yerleşimden (`VehicleDefaults.sensors`) türetilir | Tek doğruluk kaynağı: rehber, simülasyon ve senaryo testleri aynı yerleşimi kullanır; profil ölçüsü değişince öneri de değişir | Ayrı, elle yazılmış montaj tabloları |
+| 46 | Rehber ürün, marka veya araç modeli adı vermez; her ekranda ÖRNEK etiketi ve uyarı vardır | Doğrulanmamış montaj talimatı gibi sunmamak | Belirli ürünler için ölçü vermek |

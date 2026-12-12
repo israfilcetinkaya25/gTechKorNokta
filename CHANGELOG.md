@@ -1,5 +1,16 @@
 # Değişiklik Günlüğü
 
+## [0.8.0] — 12.12.2026 — Montaj rehberi (Aşama 13)
+
+### Eklendi
+
+- Teknik montaj rehberi ekranı: önerilen yerleşim çizimi, sensör başına montaj bilgisi, bölge kapsaması, sensör türüne göre yönergeler, telefon yerleşimi, güvenlik ve sınırlar.
+- 4 yeni test (toplam 225).
+
+### Kaldırıldı
+
+- "Diğer" menüsündeki "sonraki aşamada eklenecek" yer tutucuları (bütün ekranlar eklendi).
+
 ## [0.7.0] — 12.12.2026 — Kalibrasyon ve sensör yerleşimi (Aşama 12)
 
 ### Eklendi

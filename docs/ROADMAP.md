@@ -17,7 +17,7 @@ Aşamalar sırayla yürütülür. Her aşamanın sonunda: biçimlendirme, analiz
 | 10 | Kayıt ve oynatma | Oturum kaydedilir, yeniden oynatılır; CSV / JSON dışa aktarma | ✔ |
 | 11 | Test ve istatistik | Senaryo testleri uygulamadan koşulur; ölçütler yalnızca referans veriden | ✔ |
 | 12 | Kalibrasyon ve sensör yerleşimi | Sensör konumu düzenlenir; telefon montaj kalibrasyonu | ✔ |
-| 13 | Montaj rehberi | Araç türüne göre sensör yerleşim önerileri | |
+| 13 | Montaj rehberi | Araç türüne göre sensör yerleşim önerileri | ✔ |
 | 14 | Harici donanım | DENEYAP / ESP32 veri protokolü ve sahte adaptör | |
 | 15 | Sürüm | Son belgeler, sürüm APK'sı, kullanıcı kılavuzu | |
 

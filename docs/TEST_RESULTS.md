@@ -7,7 +7,7 @@
 | Denetim | Komut | Sonuç |
 |---|---|---|
 | Statik analiz | `flutter analyze` | Sorun yok |
-| Birim + widget testleri | `flutter test` | 221 / 221 geçti |
+| Birim + widget testleri | `flutter test` | 225 / 225 geçti |
 | Senaryo koşusu | `dart run tools/run_scenarios.dart` | Beklentisi olan 19 senaryonun 19'u geçti |
 | Hata ayıklama APK'sı | `flutter build apk --debug` | Derlendi |
 | Emülatör denemesi | Pixel 6a AVD, elle | Açılış, ilk kurulum, panel, radar, simülasyon, profil ekranları çalıştı |
@@ -17,6 +17,8 @@
 **Aşama 11 testleri** (`test/app/test_center_test.dart`): istatistik özeti (yinelenen koşu, null ölçüt, gerçek/sentetik ayrımı), test merkezi denetleyicisi (koşu, etkin profil, hata, durdurma), yalıtkan ile satır içi koşunun eşitliği, test sonucu CSV / JSON biçimi, olay günlüğü, üç ekranın uçtan uca akışı.
 
 **Aşama 12 testleri** (`test/app/sensor_layout_test.dart`, `test/app/calibration_test.dart`): sensör şablonları, konum sınırlama, yerleşim doğrulama kodları, bölge kapsaması (sensörsüz 0, her yönü gören sensörle 1, treyler bölgeleri), düzenleyici akışı (kopyala, ekle, sürükle, kaydet, sil, sıfırla; geçersiz yerleşim kaydedilmez); durağan / ileri yön hesabı ve başarısızlık nedenleri, araç ivmesi işaretleri, kalibrasyon modelinin gidiş-dönüşü, jiroskop sapmasının dönüş hızından çıkarılması, kamera yapılandırması, ölçüm denetleyicisi, kalibrasyon ekranı.
+
+**Aşama 13 testleri** (`test/app/mounting_guide_test.dart`): bakış yönü dilimleri, on hazır profilin her biri için önerilerin tutarlılığı (uzaklıklar, gövde dışı taşma, her kör nokta bölgesini gören en az bir sensör), önerinin elle düzenlenmiş yerleşimden bağımsızlığı, rehber ekranı.
 
 **Uygulama içi koşu (emülatör, 12.12.2026):** 20 senaryodan 19'u geçti, 1'i beklentisiz (özel senaryo şablonu); toplam doğru / yanlış / kaçan = 3694 / 178 / 355, kesinlik 0,95, duyarlılık 0,91. Bu değerler **sentetiktir**.
 

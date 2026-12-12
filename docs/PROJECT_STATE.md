@@ -2,7 +2,7 @@
 
 **Son güncelleme:** 12.12.2026
 **Dal:** `develop` (yerelde; uzak depoda yalnızca `main` üzerinde ilk commit var)
-**Sürüm:** 0.7.0 — çevrimdışı MVP + telefon sensörleri + kamera + analiz ekranları + kayıt oynatma ve dışa aktarma + test merkezi, istatistik ve sistem sağlığı + kalibrasyon ve sensör yerleşim düzenleyicisi
+**Sürüm:** 0.8.0 — çevrimdışı MVP + telefon sensörleri + kamera + analiz ekranları + kayıt oynatma ve dışa aktarma + test merkezi, istatistik ve sistem sağlığı + kalibrasyon ve sensör yerleşim düzenleyicisi + montaj rehberi
 
 ## Aşama durumu
 
@@ -21,7 +21,7 @@
 | 10 | Kayıt, yeniden oynatma, CSV/JSON dışa aktarma | Tamamlandı |
 | 11 | Test ve istatistik merkezi, sistem sağlığı ekranı | Tamamlandı (ölçütler yalnızca simülasyon referansından; gerçek veri için doğruluk ölçütü yok) |
 | 12 | Kalibrasyon, sensör yerleşim düzenleyicisi | Tamamlandı (kalibrasyon yordamları gerçek araçta denenmedi) |
-| 13 | Montaj rehberi | Başlanmadı |
+| 13 | Montaj rehberi | Tamamlandı (öneriler örnek değerlerdir; gerçek montajla doğrulanmadı) |
 | 14 | Harici donanım (DENEYAP/ESP32) protokolü ve sahte adaptör | Başlanmadı (arayüz hazır: `SensorProvider`) |
 | 15 | Son belgeler, sürüm APK'sı | Başlanmadı |
 
@@ -43,6 +43,7 @@
 - Sistem sağlığı: veri tabanı durumu ve boyutu, algılama döngüsü hızı ve işlem süresi, sensör durum sayıları, saklanan kayıt sayıları, olay günlüğü (oturum başlangıç/bitişi, sensör arızası geçişleri, test koşuları).
 - Sensör yerleşim düzenleyicisi: kullanıcı profilinin algılama sensörleri üstten görünüm üzerinde eklenir (radar, ultrasonik, LiDAR, kamera), sürüklenerek taşınır, döndürülür, görüş açısı ve menzili değiştirilir, kapatılır, silinir; "otomatik yerleşime dön". Hazır profil önce kopyalanır. Her risk bölgesinin geometrik kapsanma oranı gösterilir.
 - Kalibrasyon merkezi: dururken ölçüm (telefonun eğimi, yer çekimi, jiroskop sapması), düz hızlanmada ileri yönün ölçümü, kameranın araç üzerindeki konumu / bakış yönü / görüş açısı. Ölçülmeyen değer "kalibre edilmedi" kalır. Jiroskop sapması dönüş hızından çıkarılır; ileri yön ölçüldüyse boyuna / yanal ivme gösterilir.
+- Teknik montaj rehberi: etkin araç profili için önerilen yerleşimin çizimi, sensör başına konum (ön / arka uca ve orta eksene göre), yükseklik, bakış yönü, görüş açısı / menzil ve gördüğü bölgeler; bölge kapsaması; sensör türüne göre genel yönergeler; telefonun yerleştirilmesi; güvenlik ve sınırlar. ÖRNEK etiketlidir.
 - Sensör merkezi: sensör başına durum, son veri zamanı, veri kaybı, aç/kapat; telefon sensörlerinin canlı ham değerleri.
 - Uyarılar: görsel şerit, ses, titreşim, konuşma; geçmiş (gerçek / simülasyon süzgeci).
 - Ayarlar: tema, dil, hız birimi, uyarı kanalları, deneysel risk eşikleri, performans modu, kayıt saklama, geçmişi silme.
@@ -52,7 +53,7 @@
 | Denetim | Sonuç |
 |---|---|
 | `flutter analyze` | Sorun yok |
-| `flutter test` | 221 / 221 geçti |
+| `flutter test` | 225 / 225 geçti |
 | `dart run tools/run_scenarios.dart` | Beklentisi olan 19 senaryonun 19'u geçti |
 | `flutter build apk --debug` | Başarılı |
 | Emülatör (Pixel 6a AVD) | Kurulum, ilk kurulum akışı, panel, radar, simülasyon, profil ekranları elle denendi |
@@ -63,6 +64,7 @@
 | Test merkezi (emülatör) | 20 senaryo ayrı yalıtkanda 8 saniyeden kısa sürede koştu; 19 geçti, 1 beklentisiz; satırlardaki kesinlik/duyarlılık değerleri komut satırı koşucusuyla aynı. İstatistik ve sistem sağlığı ekranları sonuçları gösterdi |
 | Sensör yerleşimi (emülatör) | Hazır profilden kopya oluşturuldu, LiDAR eklendi, çizimde sürüklendi, kaydedildi |
 | Kalibrasyon (emülatörün sanal sensörleriyle) | Durağan ölçüm kaydedildi (eğim 85°, 9,81 m/s², sapma 0); sanal ivme verilerek ileri yön ölçüldü ve durum "Kalibre edildi" oldu. **Gerçek araçta denenmedi**; ölçülen yönün doğruluğu sınanmadı |
+| Montaj rehberi | Yalnızca widget testiyle doğrulandı; emülatörde ayrıca denenmedi |
 | Kamera (emülatörün yapay kamerasıyla) | Kamera izni kullanım anında soruldu; önizleme geldi; model yüklendi ve kare işledi (emülatörde ≈ 0,8 kare/s — gerçek cihaz hızı değildir) |
 | Model (emülatörde, gerçek bir sokak fotoğrafıyla, elle) | Otobüs ve üç yaya doğru kutularla algılandı; dört görüntü dönüş açısında aynı sonuç. Tek fotoğraf — doğruluk ölçümü değildir |
 | Kamera (gerçek cihaz, gerçek araç, canlı trafik görüntüsü) | **Denenmedi** |

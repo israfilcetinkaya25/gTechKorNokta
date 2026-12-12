@@ -38,7 +38,7 @@
 | 12a | Bölge kapsaması geometriktir | Gövdenin veya treylerin görüşü kapatması ve gerçek algılama başarımı dahil değildir; treyler düz kabul edilir | Tasarım gereği; arayüzde yazılı |
 | 12b | Düzenleyicide yakınlaştırma yok; üst üste duran sensörler çizimde zor seçilir | Seçim için sensör etiketleri kullanılır | Açık — küçük |
 | 13 | Dışa aktarılan dosyanın paylaşım hedefine ulaşması ve tablo programında açılması denenmedi | Emülatörde yalnızca dosyanın yazıldığı ve paylaşım sayfasının açıldığı görüldü | Fiziksel cihaz denemesi |
-| 14 | Montaj rehberi ekranı yok | "Diğer" menüsünde aşama numarasıyla devre dışı gösterilir | Aşama 13 |
+| 14 | Montaj rehberi önerileri doğrulanmamış örneklerdir | Otomatik yerleşimden türetilir; gerçek araçta, gerçek sensörle montaj denenmedi; ürün adı ve bağlantı şeması içermez | Kalıcı uyarı; arayüzde ÖRNEK etiketli |
 | 14c | Test merkezinin ölçütleri yalnızca simülasyona aittir | Sanal sensör modellerine karşı ölçülür; gerçek sensör başarımını göstermez. Gerçek veri için doğruluk ölçütü yoktur | Kalıcı uyarı; arayüzde SENTETİK etiketli |
 | 14d | Uygulama içi test, ayarlardaki risk eşikleriyle koşar | Eşikler değiştirilmişse sonuçlar `docs/TEST_RESULTS.md` tablosundan farklı olabilir; sonuçta hangi eşiklerin kullanıldığı saklanmaz | Açık — küçük |
 | 14e | Toplu koşu, çalışan senaryo bitmeden durdurulamaz | "Durdur" o anki senaryodan sonra etkili olur | Tasarım gereği |

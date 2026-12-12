@@ -2164,7 +2164,173 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneNeedsForward => 'forward direction not calibrated';
 
   @override
-  String moreComingPhase(String phase) {
-    return 'This screen will be added in phase $phase.';
+  String get mntDisclaimer =>
+      'These suggestions are a SAMPLE layout derived from the dimensions in the vehicle profile. They are not verified mounting instructions for any specific vehicle or product; real sensor performance and legal compliance have not been tested. Installation must be done by a competent person following the vehicle and sensor manufacturers\' instructions.';
+
+  @override
+  String mntFor(String name, String type) {
+    return '$name · $type';
   }
+
+  @override
+  String get mntLayoutTitle => 'Suggested layout';
+
+  @override
+  String get mntOpenEditor => 'Open layout editor';
+
+  @override
+  String get mntSensorsTitle => 'Mounting per sensor';
+
+  @override
+  String get mntPosition => 'Position';
+
+  @override
+  String mntFromRear(String d) {
+    return '$d m forward of the rear end';
+  }
+
+  @override
+  String mntBehindRear(String d) {
+    return '$d m behind the rear end';
+  }
+
+  @override
+  String mntFromFront(String d) {
+    return '$d m back from the front end';
+  }
+
+  @override
+  String mntAheadFront(String d) {
+    return '$d m ahead of the front end';
+  }
+
+  @override
+  String get mntAtRearEnd => 'at the rear end';
+
+  @override
+  String get mntAtFrontEnd => 'at the front end';
+
+  @override
+  String get mntLateral => 'Lateral';
+
+  @override
+  String get mntCenter => 'on the centreline';
+
+  @override
+  String mntLeftOfCenter(String d) {
+    return '$d m left of the centreline';
+  }
+
+  @override
+  String mntRightOfCenter(String d) {
+    return '$d m right of the centreline';
+  }
+
+  @override
+  String mntOutside(String d) {
+    return '$d m outside the body edge (mirror or bracket)';
+  }
+
+  @override
+  String get mntHeight => 'Height above ground';
+
+  @override
+  String get mntFacing => 'Facing';
+
+  @override
+  String mntFacingValue(String deg, String dir) {
+    return '$dir ($deg°)';
+  }
+
+  @override
+  String get mntDirForward => 'forward';
+
+  @override
+  String get mntDirForwardLeft => 'forward-left';
+
+  @override
+  String get mntDirLeft => 'left';
+
+  @override
+  String get mntDirRearLeft => 'rear-left';
+
+  @override
+  String get mntDirRear => 'rear';
+
+  @override
+  String get mntDirRearRight => 'rear-right';
+
+  @override
+  String get mntDirRight => 'right';
+
+  @override
+  String get mntDirForwardRight => 'forward-right';
+
+  @override
+  String get mntFovRange => 'Field of view / range';
+
+  @override
+  String mntFovRangeValue(String fov, String range) {
+    return '$fov° / $range m';
+  }
+
+  @override
+  String get mntCovers => 'Zones it sees';
+
+  @override
+  String get mntCoversNone =>
+      'does not see any zone to a meaningful extent on its own';
+
+  @override
+  String mntZoneRatio(String percent, String zone) {
+    return '$zone $percent';
+  }
+
+  @override
+  String get mntCoverageTitle => 'Zone coverage of the suggested layout';
+
+  @override
+  String get mntTypeTitle => 'General guidance by sensor type';
+
+  @override
+  String get mntRadarTips =>
+      'There must be no metal part, licence plate or metallic paint layer in front of a radar; it may sit behind a plastic bumper. The sensor axis should be parallel to the ground and fixed so it cannot vibrate. Two radars on the same frequency should not face each other.';
+
+  @override
+  String get mntUltrasonicTips =>
+      'The face of an ultrasonic sensor must stay exposed; mud, snow and paint disturb the measurement. Mounting too close to the ground can make the road look like an obstacle. Neighbouring sensors must be spaced so they do not pick up each other\'s echo.';
+
+  @override
+  String get mntLidarTips =>
+      'No body part should be inside the LiDAR\'s field of view; the window must be kept clean. Rain, fog and dust reduce range. Eye-safety class and mounting height must be confirmed from the manufacturer\'s documentation.';
+
+  @override
+  String get mntCameraTips =>
+      'The camera lens must be clean, must not look straight into the sun and must not vibrate. A camera gives direction and class; it does not measure distance. Performance drops at night and against the light. Recording or sharing images is subject to the applicable privacy rules.';
+
+  @override
+  String get mntPhoneTitle => 'Placing the phone';
+
+  @override
+  String get mntPhoneTips =>
+      'The phone must sit in a firm holder that does not block the driver\'s view of the road or the airbag deployment areas. After fitting the holder, run the stationary measurement in the calibration center and repeat it if the phone is moved. A single phone camera only sees the direction it faces; it cannot cover every blind spot. The driver must not operate the phone while driving.';
+
+  @override
+  String get mntSafetyTitle => 'Safety and limits';
+
+  @override
+  String get mntSafety1 =>
+      'This app does not act on brakes, throttle or steering; its alerts do not replace the driver\'s own check with mirrors and a direct look.';
+
+  @override
+  String get mntSafety2 =>
+      'Connections to the vehicle\'s electrical system must be fused, and the wiring of the vehicle\'s own safety systems must not be touched.';
+
+  @override
+  String get mntSafety3 =>
+      'Drilling the body or adding parts may affect the vehicle\'s warranty, inspection approval and insurance; check the applicable rules first.';
+
+  @override
+  String get mntSafety4 =>
+      'External sensor hardware (DENEYAP / ESP32) exists in this version only as a software interface; it has not been tested with real hardware.';
 }
