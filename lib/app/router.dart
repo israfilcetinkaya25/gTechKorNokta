@@ -7,6 +7,7 @@ import '../presentation/more/more_screens.dart';
 import '../presentation/more/settings_screen.dart';
 import '../presentation/onboarding/onboarding_screen.dart';
 import '../presentation/radar/radar_screen.dart';
+import '../presentation/reports/reports_screen.dart';
 import '../presentation/shell/app_shell.dart';
 import '../presentation/simulation/simulation_screen.dart';
 import '../presentation/vehicles/vehicles_screen.dart';
@@ -83,6 +84,10 @@ GoRouter createRouter({String initialLocation = '/'}) => GoRouter(
                 GoRoute(
                   path: 'risk',
                   builder: (_, _) => const RiskAnalysisScreen(),
+                ),
+                GoRoute(
+                  path: 'reports',
+                  builder: (_, _) => const ReportsScreen(),
                 ),
                 GoRoute(
                   path: 'alerts',

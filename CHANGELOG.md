@@ -1,5 +1,20 @@
 # Değişiklik Günlüğü
 
+## [0.5.0] — 12.12.2026 — Kayıt, oynatma ve dışa aktarma (Aşama 10)
+
+### Eklendi
+
+- Raporlar ekranı: oturum kaydı anahtarı, kayıtlı oturum listesi, oynatma, silme.
+- Kayıt oynatma modu (`ReplaySensorProvider`): kayıtlı sensör çerçeveleri algılama hattına özgün zamanlamayla yeniden verilir; KAYIT etiketi; duraklat / sıfırla / hız.
+- Oturum kaydına profil kopyası ve sinyal / vites değişiklikleri eklendi.
+- CSV dışa aktarma (uyarılar, oturum özeti, sensör çerçeveleri) ve tek oturum için JSON; sistem paylaşım sayfası (`share_plus` 12.0.2).
+- 8 yeni test (toplam 187).
+
+### Değişti
+
+- `SensorManager.setProviders` sağlayıcı listesini anında değiştirir (eski sağlayıcılar arka planda durdurulur).
+- Çalışma modu seçicisindeki "Kayıt oynatma" artık Raporlar ekranını açar.
+
 ## [0.4.0] — 12.12.2026 — Analiz ekranları (Aşama 09)
 
 ### Eklendi

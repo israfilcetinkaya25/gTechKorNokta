@@ -3,7 +3,7 @@
 ## Hemen (kullanıcı kararı gerekir)
 
 1. **`develop` dalını GitHub'a göndermek** — onay bekliyor. Gönderildikten sonra CI iş akışının ilk koşusu izlenecek.
-2. **Fiziksel cihazda deneme** — APK: `build/app/outputs/flutter-apk/app-debug.apk`. Özellikle ses, titreşim ve Türkçe konuşma (Ayarlar → "Uyarıyı dene") ile telefon sensörleri modu (Panel → Çalışma modu) ve kamera (Diğer → Kamera ve yapay zekâ) denenecek. Kamera ekranındaki çıkarım hızı not edilmeli.
+2. **Fiziksel cihazda deneme** — APK: `build/app/outputs/flutter-apk/app-debug.apk`. Özellikle ses, titreşim ve Türkçe konuşma (Ayarlar → "Uyarıyı dene") ile telefon sensörleri modu (Panel → Çalışma modu) ve kamera (Diğer → Kamera ve yapay zekâ) denenecek. Ayrıca Diğer → Raporlar'dan bir dışa aktarma dosyasının paylaşılıp açılması. Kamera ekranındaki çıkarım hızı not edilmeli.
 
 ## Aşama 07 — Telefon sensörleri (tamamlandı)
 
@@ -39,7 +39,9 @@ Kalan doğrulama: gerçek cihazda hız ve yatay tutuş; gerçek trafik görünt�
 3. Risk ekranı: taraf başına değerlendirme, nedenler, TTC / CPA ara değerleri, güven.
 4. "Diğer" menüsündeki üç devre dışı öğe etkinleştirilir.
 
-## Aşama 10 — Kayıt, yeniden oynatma, dışa aktarma (sıradaki)
+## Aşama 10 — Kayıt, yeniden oynatma, dışa aktarma (tamamlandı)
+
+Özgün plan:
 
 1. `ReplaySensorProvider`: kaydedilmiş oturumun çerçevelerini zaman damgasına göre yeniden verir; `DataSource.replay` etiketi korunur.
 2. Oturum listesi ekranı ("Raporlar"): kayıtlı oturumlar, süre, çerçeve ve uyarı sayısı; oynat / sil.
@@ -47,7 +49,18 @@ Kalan doğrulama: gerçek cihazda hız ve yatay tutuş; gerçek trafik görünt�
 4. CSV / JSON dışa aktarma (uyarılar, oturum özeti, çerçeveler). Dosya paylaşımı için paket seçimi önce doğrulanır.
 5. Aynı kayıt iki kez oynatıldığında aynı risk çıktısı (tekrarlanabilirlik testi).
 
+## Aşama 11 — Test ve istatistik merkezi, sistem sağlığı (sıradaki)
+
+1. Test merkezi ekranı: senaryolar uygulama içinden arayüzsüz koşulur (tek veya toplu); sonuç `test_results` tablosuna yazılır.
+2. Ölçütler (kesinlik, duyarlılık, konum/hız hatası, uyarı gecikmesi) yalnızca simülasyonun referans verisinden hesaplanır ve SENTETİK etiketiyle gösterilir; referansı olmayan oturum için ölçüt gösterilmez.
+3. İstatistik ekranı: koşu geçmişi, senaryo başına son sonuç, uyarı sayıları (gerçek / sentetik ayrı).
+4. Sistem sağlığı ekranı: sensör durumu, döngü süresi, kare hızı, veri tabanı boyutu, kayıt sayıları, günlükler.
+5. Test sonuçlarının CSV / JSON dışa aktarması.
+
 ## Küçük işler (herhangi bir zamanda)
+
+- Oynatmada ileri/geri sarma (KNOWN_ISSUES #10).
+- Profil dışa aktarmasının dosya paylaşımıyla yapılması (#15).
 
 - Sol yan kameranın sağ arkadaki hedefe katkı vermesinin nedeni (KNOWN_ISSUES #14a).
 

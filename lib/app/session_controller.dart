@@ -18,6 +18,7 @@ import '../domain/models/sensor.dart';
 import '../domain/models/vehicle.dart';
 import '../infrastructure/sensors/camera_sensor_provider.dart';
 import '../infrastructure/sensors/phone_sensor_provider.dart';
+import '../infrastructure/sensors/replay_sensor_provider.dart';
 import '../infrastructure/sensors/sensor_manager.dart';
 import '../infrastructure/sensors/simulated_sensor_provider.dart';
 import '../infrastructure/simulation/scenario_library.dart';
@@ -27,6 +28,14 @@ import 'l10n_ext.dart';
 import 'providers.dart';
 
 enum SessionStatus { idle, running, paused, finished }
+
+/// Yeniden oynatılacak kayıt: oturum özeti ve sensör çerçeveleri.
+class ReplayRecording {
+  const ReplayRecording(this.session, this.frames);
+
+  final SimulationSession session;
+  final List<SensorFrame> frames;
+}
 
 /// Çalışan oturumun arayüze sunulan anlık görüntüsü.
 class SessionState {
@@ -49,6 +58,7 @@ class SessionState {
     this.sessionId,
     this.phone,
     this.camera,
+    this.replay,
   });
 
   final SessionStatus status;
@@ -88,10 +98,16 @@ class SessionState {
   /// Telefon kamerasının son durumu (kamera oturumda kullanılıyorsa).
   final CameraLiveData? camera;
 
+  /// Kayıt oynatılıyorsa oynatılan oturum.
+  final SimulationSession? replay;
+
   bool get isRunning => status == SessionStatus.running;
 
   /// Oturumda simülasyon (sentetik veri) kullanılıyor mu.
-  bool get usesSimulation => mode != OperatingMode.phoneSensors;
+  bool get usesSimulation =>
+      mode == OperatingMode.fullSimulation || mode == OperatingMode.hybrid;
+
+  bool get isReplay => mode == OperatingMode.replay;
 
   /// Oturumda telefonun gerçek sensörleri kullanılıyor mu.
   bool get usesPhone =>
@@ -108,6 +124,9 @@ class SessionState {
 /// - Hibrit: simülasyon olduğu gibi çalışır; telefonun gerçek sensörleri
 ///   de okunur, sağlıkları izlenir ve ayrı etiketle gösterilir. Gerçek
 ///   sensörler sanal aracın hareket kestirimine KARIŞTIRILMAZ.
+/// - Kayıt oynatma: kaydedilmiş bir oturumun çerçeveleri özgün
+///   zamanlamasıyla hatta yeniden verilir. Ayarlardan seçilmez;
+///   [loadReplay] ile girilir, [exitReplay] ile çıkılır.
 class SessionController extends Notifier<SessionState> {
   late SimulationEngine _engine;
   late PerceptionPipeline _pipeline;
@@ -116,6 +135,9 @@ class SessionController extends Notifier<SessionState> {
   final AlertManager _alerts = AlertManager();
   PhoneSensorProvider? _phone;
   CameraSensorProvider? _camera;
+  ReplayRecording? _replay;
+  int _intentIndex = 0;
+  final List<IntentChange> _intents = [];
   OperatingMode _mode = OperatingMode.fullSimulation;
 
   Timer? _timer;
@@ -138,11 +160,18 @@ class SessionController extends Notifier<SessionState> {
 
   SensorManager get sensorManager => _manager;
 
-  bool get _usesSim => _mode != OperatingMode.phoneSensors;
+  bool get _usesSim =>
+      _mode == OperatingMode.fullSimulation || _mode == OperatingMode.hybrid;
+
+  bool get _isReplay => _mode == OperatingMode.replay;
+
+  /// Oturum zamanı hızlandırılabilir mi (gerçek sensörlerle olmaz).
+  bool get _scalable => _mode != OperatingMode.phoneSensors;
 
   double get _now => _usesSim ? _engine.time : _sessionTime;
 
-  /// Kayıt oynatma henüz yok (Aşama 10); o zamana kadar tam simülasyon.
+  /// Kayıt oynatma ayarlardan seçilen bir mod değildir (bir kayıt seçilerek
+  /// girilir); ayarlarda kalmışsa tam simülasyon sayılır.
   static OperatingMode effectiveMode(OperatingMode m) =>
       m == OperatingMode.replay ? OperatingMode.fullSimulation : m;
 
@@ -184,15 +213,20 @@ class SessionController extends Notifier<SessionState> {
     return active;
   }
 
-  void _setup(SimulationScenario scenario) {
+  void _setup(SimulationScenario scenario, {ReplayRecording? replay}) {
     final settings = ref.read(settingsProvider);
-    _mode = effectiveMode(settings.operatingMode);
-    final profile = _profileFor(scenario);
+    _replay = replay;
+    _mode = replay != null
+        ? OperatingMode.replay
+        : effectiveMode(settings.operatingMode);
+    final profile = replay?.session.profile ?? _profileFor(scenario);
     _engine = SimulationEngine(scenario: scenario, profile: profile);
     _phone?.stop();
-    _phone = _mode == OperatingMode.fullSimulation
-        ? null
-        : PhoneSensorProvider(ref.read(appServicesProvider).phoneSensors);
+    final usesPhone =
+        _mode == OperatingMode.phoneSensors || _mode == OperatingMode.hybrid;
+    _phone = usesPhone
+        ? PhoneSensorProvider(ref.read(appServicesProvider).phoneSensors)
+        : null;
     _camera?.stop();
     _camera = _phone != null && settings.cameraEnabled
         ? CameraSensorProvider(
@@ -206,10 +240,16 @@ class SessionController extends Notifier<SessionState> {
     _pipeline = PerceptionPipeline(riskConfig: settings.riskConfig);
     _configurePipeline(profile, 0);
     final sim = _usesSim ? SimulatedSensorProvider(_engine) : null;
-    _manager.setProviders([?sim, ?_phone, ?_camera]);
-    // Simülasyon kaynağı hemen hazırdır; telefon sensörleri (ve konum izni
-    // isteği) oturum başlatılınca devreye girer.
+    final recorded = replay == null
+        ? null
+        : ReplaySensorProvider(replay.frames, sensors: profile.sensors);
+    _manager.setProviders([?sim, ?_phone, ?_camera, ?recorded]);
+    // Simülasyon ve kayıt kaynakları hemen hazırdır; telefon sensörleri (ve
+    // izin istekleri) oturum başlatılınca devreye girer.
     sim?.start();
+    recorded?.start();
+    _intentIndex = 0;
+    _intents.clear();
     _applySettings(settings);
     _alerts.reset();
     _sessionTime = 0;
@@ -225,7 +265,11 @@ class SessionController extends Notifier<SessionState> {
   }
 
   void _configurePipeline(VehicleProfile profile, double now) {
-    if (_usesSim) {
+    if (_isReplay) {
+      // Kayıttaki profil, özgün oturumun bütün sensörlerini zaten içerir.
+      _shownProfile = profile;
+      _pipeline.configure(profile, now: now);
+    } else if (_usesSim) {
       final extra = <SensorConfiguration>[
         if (_phone != null) ...PhoneSensorProvider.configs,
         ?_camera?.config,
@@ -255,6 +299,8 @@ class SessionController extends Notifier<SessionState> {
   }
 
   void _onProfileChanged() {
+    // Kayıt, kaydedildiği profille oynatılır.
+    if (_isReplay) return;
     if (_usesSim && _engine.scenario.vehicleProfileId != null) return;
     if (_camera != null) {
       // Kameranın varsayılan konumu araç geometrisine bağlıdır.
@@ -281,7 +327,7 @@ class SessionController extends Notifier<SessionState> {
     world: _usesSim ? _engine.world : null,
     alerts: _alerts.active,
     lastAlert: _lastAlert,
-    speedFactor: _usesSim ? _speedFactor : 1,
+    speedFactor: _scalable ? _speedFactor : 1,
     manual: _manual != null,
     manualControl: _manual ?? const ManualControl(),
     pipelineMicros: _pipelineMicros,
@@ -290,6 +336,7 @@ class SessionController extends Notifier<SessionState> {
     sessionId: _session?.id,
     phone: _phone?.live,
     camera: _camera?.live,
+    replay: _replay?.session,
   );
 
   // ------------------------------------------------------------- Komutlar
@@ -303,9 +350,36 @@ class SessionController extends Notifier<SessionState> {
     state = _snapshot(SessionStatus.idle);
   }
 
+  /// Kaydedilmiş oturumu oynatmaya hazırlar (başlatmaz). Kayıtta çerçeve
+  /// yoksa false döner ve mevcut oturuma dokunulmaz.
+  Future<bool> loadReplay(String sessionId) async {
+    final repo = ref.read(appServicesProvider).sessions;
+    SimulationSession? session;
+    for (final s in await repo.getSessions(limit: 1000)) {
+      if (s.id == sessionId) session = s;
+    }
+    if (session == null) return false;
+    final frames = await repo.getFrames(sessionId);
+    if (frames.isEmpty) return false;
+    await _loadRecording(ReplayRecording(session, frames));
+    return true;
+  }
+
+  Future<void> _loadRecording(ReplayRecording recording) async {
+    _timer?.cancel();
+    _timer = null;
+    await _closeSession();
+    _setup(_engine.scenario, replay: recording);
+    state = _snapshot(SessionStatus.idle);
+  }
+
+  /// Oynatmadan çıkar ve ayarlardaki çalışma moduna döner.
+  Future<void> exitReplay() => loadScenario(_engine.scenario);
+
   Future<void> start() async {
     if (state.status == SessionStatus.finished || state.isRunning) return;
-    if (_session == null) {
+    // Oynatma yeni bir oturum kaydı oluşturmaz.
+    if (_session == null && !_isReplay) {
       final now = DateTime.now();
       _session = SimulationSession(
         id: 's${now.microsecondsSinceEpoch}',
@@ -355,9 +429,10 @@ class SessionController extends Notifier<SessionState> {
     }
   }
 
-  /// Duraklatılmışken tek döngü (50 ms) ilerletir. Yalnızca simülasyonda.
+  /// Duraklatılmışken tek döngü (50 ms) ilerletir. Gerçek sensörlerle
+  /// çalışan modda kullanılamaz.
   void stepOnce() {
-    if (!_usesSim) return;
+    if (!_scalable) return;
     if (state.isRunning || state.status == SessionStatus.finished) return;
     advance(0.05);
     if (state.status != SessionStatus.finished) {
@@ -365,7 +440,13 @@ class SessionController extends Notifier<SessionState> {
     }
   }
 
-  Future<void> reset() => loadScenario(_engine.scenario);
+  /// Başa döner: simülasyonda senaryo, oynatmada kayıt baştan yüklenir.
+  Future<void> reset() {
+    final recording = _replay;
+    return recording != null
+        ? _loadRecording(recording)
+        : loadScenario(_engine.scenario);
+  }
 
   void setSpeedFactor(double factor) {
     _speedFactor = factor;
@@ -449,30 +530,52 @@ class SessionController extends Notifier<SessionState> {
     }
     // Arayüz takılırsa oturum zamanı sıçramasın. Gerçek sensörlerle çalışan
     // modda zaman hızlandırılamaz.
-    advance(math.min(dt, 0.25) * (_usesSim ? _speedFactor : 1));
+    advance(math.min(dt, 0.25) * (_scalable ? _speedFactor : 1));
   }
 
   /// Oturumu [dt] saniye ilerletir. Zamanlayıcıdan bağımsızdır; testler
   /// doğrudan çağırabilir.
   void advance(double dt) {
     if (_usesSim && _engine.finished) return;
+    final recording = _replay;
+    if (recording != null && _sessionTime >= recording.session.duration) {
+      return;
+    }
     _sessionTime += dt;
     final sw = Stopwatch()..start();
     final frames = _manager.poll(_sessionTime);
     final now = _now;
     var input = frames;
     if (_usesSim) {
-      _pipeline.setIntent(indicator: _engine.indicator, gear: _engine.gear);
-      if (_phone != null) {
-        // Hibrit: gerçek telefon sensörleri izlenir ama sanal aracın hareket
-        // kestirimine karıştırılmaz.
-        input = [];
-        for (final f in frames) {
-          if (f.source == DataSource.phone) {
-            _pipeline.health.onFrame(f, now);
-          } else {
-            input.add(f);
-          }
+      final indicator = _engine.indicator;
+      final gear = _engine.gear;
+      _pipeline.setIntent(indicator: indicator, gear: gear);
+      // Niyet değişiklikleri, oynatmada aynı girdiyi verebilmek için saklanır.
+      if (_intents.isEmpty ||
+          _intents.last.indicator != indicator ||
+          _intents.last.gear != gear) {
+        _intents.add(IntentChange(time: now, indicator: indicator, gear: gear));
+      }
+    } else if (recording != null) {
+      final intents = recording.session.intents;
+      while (_intentIndex < intents.length &&
+          intents[_intentIndex].time <= now + 1e-9) {
+        final i = intents[_intentIndex++];
+        _pipeline.setIntent(indicator: i.indicator, gear: i.gear);
+      }
+    }
+    final mixed =
+        (_usesSim && _phone != null) ||
+        recording?.session.mode == OperatingMode.hybrid;
+    if (mixed) {
+      // Hibrit: gerçek telefon sensörleri izlenir ama sanal aracın hareket
+      // kestirimine ve takiplerine karıştırılmaz (oynatmada da).
+      input = [];
+      for (final f in frames) {
+        if ((f.originalSource ?? f.source) == DataSource.phone) {
+          _pipeline.health.onFrame(f, now);
+        } else {
+          input.add(f);
         }
       }
     }
@@ -498,7 +601,9 @@ class SessionController extends Notifier<SessionState> {
       if (_frameBuffer.length >= 400) _flushFrames();
     }
 
-    final finished = _usesSim && _engine.finished;
+    final finished =
+        (_usesSim && _engine.finished) ||
+        (recording != null && _sessionTime >= recording.session.duration);
     state = _snapshot(finished ? SessionStatus.finished : state.status);
     if (finished) {
       _timer?.cancel();
@@ -526,6 +631,8 @@ class SessionController extends Notifier<SessionState> {
     services.alertOutput.emit(e, speech: speech, localeCode: locale);
     if (!d.isRepeat) {
       _alertCount++;
+      // Oynatmadaki uyarılar geçmişe yeniden yazılmaz.
+      if (_isReplay) return;
       services.alerts.add(e).then((_) {
         if (ref.mounted) ref.read(alertLogRevisionProvider.notifier).bump();
       });
@@ -557,8 +664,11 @@ class SessionController extends Notifier<SessionState> {
         frameCount: _frameCount,
         alertCount: _alertCount,
         maxLevel: _maxLevel,
+        profile: _shownProfile,
+        intents: List.of(_intents),
       ),
     );
+    if (ref.mounted) ref.read(sessionListRevisionProvider.notifier).bump();
   }
 }
 

@@ -22,7 +22,7 @@ Bir sensörün tek ölçüm anı.
 | `seq` | int | Sensör başına artan sıra numarası; atlama = kayıp çerçeve |
 | `measurements` | List | Boş liste **"hedef yok"** demektir |
 | `status` | FrameStatus | `ok`, `degraded`, `blocked` |
-| `originalSource` | DataSource? | Yeniden oynatmada özgün kaynak |
+| `originalSource` | DataSource? | Yeniden oynatmada özgün kaynak (oynatılan çerçevede `source = replay`) |
 
 Hiç çerçeve gelmemesi **"veri yok"** (arıza) demektir.
 
@@ -78,3 +78,16 @@ Geometri doğrulaması: `uzunluk = dingil mesafesi + ön çıkıntı + arka çı
 ## SimulationScenario
 
 `id`, `name`, `description`, `seed`, `duration`, `egoCommands`, `objects`, `environment` (ışık, yağmur, sis, yol düzeni), `faults` (bağlantı kopması, engelleme, gürültü artışı), `egoStart`, `egoInitialSpeed`, `vehicleProfileId`, beklentiler (`expectHazard`, `expectedSide`, `expectSensorFault`).
+
+## Dışa aktarma biçimleri
+
+Tanım: `lib/domain/algorithms/session_export.dart`. CSV dosyaları UTF-8 (BOM'lu), virgül ayırıcılı, nokta ondalıklıdır; birimler SI'dır; bilinmeyen değer boş hücredir.
+
+| Dosya | İçerik |
+|---|---|
+| `gtech_alerts_*.csv` | Uyarı geçmişi: `alert_id, session_id, wall_time_utc, session_time_s, data, level, side, reason, object_class, track_id, ttc_s, distance_m, channels` |
+| `gtech_sessions_*.csv` | Oturum özeti: `session_id, started_utc, ended_utc, mode, data, profile_id, scenario_id, seed, duration_s, frame_count, alert_count` |
+| `gtech_frames_*.csv` | Bir oturumun sensör çerçeveleri, ölçüm başına bir satır (21 sütun): `timestamp_s, sensor_id, sensor_type, source, data, seq, status, kind, valid, range_m, azimuth_rad, radial_velocity_mps, object_class, confidence, range_is_estimate, speed_mps, yaw_rate_radps, latitude_deg, longitude_deg, value, unit`. Ölçümsüz çerçeve `kind = none` satırıyla yazılır ("hedef yok" bilgisi kaybolmaz) |
+| `gtech_session_*.json` | Tek oturum: oturum kaydı (profil kopyası ve niyet değişiklikleriyle), çerçeveler ve o oturumun uyarıları |
+
+`data` sütunu `real` veya `synthetic` değerini taşır; gerçek ve sentetik satırlar aynı dosyada bulunsa da her satırda ayrıca etiketlidir.

@@ -1293,7 +1293,102 @@ class AppLocalizationsEn extends AppLocalizations {
   String get modeChoose => 'Choose operating mode';
 
   @override
-  String get modeReplayPending => 'Replay will be added in phase 10.';
+  String get modeReplayHint => 'Pick a recording on the Reports screen.';
+
+  @override
+  String get modeReplayNote =>
+      'Sensor data from a recorded session is being re-processed. Results carry that recording\'s data type (real / synthetic); alerts during replay are not written to history again.';
+
+  @override
+  String get replayTag => 'REPLAY';
+
+  @override
+  String get repRecordHint =>
+      'When on, each session\'s sensor data is stored for replay. Camera images are never recorded.';
+
+  @override
+  String get repNoSessions => 'No sessions yet.';
+
+  @override
+  String get repSummaryOnly => 'Summary only (no frames recorded)';
+
+  @override
+  String get repRecorded => 'Recorded';
+
+  @override
+  String get repDuration => 'Duration';
+
+  @override
+  String get repFrames => 'Frames';
+
+  @override
+  String get repAlerts => 'Alerts';
+
+  @override
+  String get repMaxLevel => 'Highest level';
+
+  @override
+  String get repPlay => 'Play';
+
+  @override
+  String get repExportJson => 'Export JSON';
+
+  @override
+  String get repExportFramesCsv => 'Export frames as CSV';
+
+  @override
+  String get repExportAlertsCsv => 'Export alerts as CSV';
+
+  @override
+  String get repExportAllSessions => 'Export session summaries as CSV';
+
+  @override
+  String get repExportAllAlerts => 'Export all alerts as CSV';
+
+  @override
+  String repExported(String name, String size) {
+    return '$name prepared ($size)';
+  }
+
+  @override
+  String repExportFailed(String error) {
+    return 'Export failed: $error';
+  }
+
+  @override
+  String get repExportNote =>
+      'The file is shared only with the app you choose. The app never sends data anywhere on its own.';
+
+  @override
+  String get repDeleteConfirm =>
+      'Delete this session and its recorded sensor data?';
+
+  @override
+  String get repNoFrames => 'This session has no frames to replay.';
+
+  @override
+  String repReplaying(String name) {
+    return 'Replaying: $name';
+  }
+
+  @override
+  String repReplayProgress(String time, String total) {
+    return '$time / $total s';
+  }
+
+  @override
+  String get repExitReplay => 'Exit replay';
+
+  @override
+  String get repOpenRadar => 'Watch on radar';
+
+  @override
+  String get repReplayFinished => 'End of recording.';
+
+  @override
+  String repSessionOf(String date, String mode) {
+    return '$mode · $date';
+  }
 
   @override
   String get modePhoneNote =>

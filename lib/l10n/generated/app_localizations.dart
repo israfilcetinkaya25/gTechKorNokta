@@ -2480,11 +2480,173 @@ abstract class AppLocalizations {
   /// **'Çalışma modunu seç'**
   String get modeChoose;
 
-  /// No description provided for @modeReplayPending.
+  /// No description provided for @modeReplayHint.
   ///
   /// In tr, this message translates to:
-  /// **'Kayıt oynatma 10. aşamada eklenecek.'**
-  String get modeReplayPending;
+  /// **'Kayıt, Raporlar ekranından seçilir.'**
+  String get modeReplayHint;
+
+  /// No description provided for @modeReplayNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedilmiş bir oturumun sensör verileri yeniden işleniyor. Sonuçlar o kayıttaki verinin türünü (gerçek / sentetik) taşır; oynatmadaki uyarılar geçmişe yeniden yazılmaz.'**
+  String get modeReplayNote;
+
+  /// No description provided for @replayTag.
+  ///
+  /// In tr, this message translates to:
+  /// **'KAYIT'**
+  String get replayTag;
+
+  /// No description provided for @repRecordHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açıkken her oturumun sensör verileri yeniden oynatma için saklanır. Kamera görüntüleri kaydedilmez.'**
+  String get repRecordHint;
+
+  /// No description provided for @repNoSessions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz kayıtlı oturum yok.'**
+  String get repNoSessions;
+
+  /// No description provided for @repSummaryOnly.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca özet (çerçeve kaydı yok)'**
+  String get repSummaryOnly;
+
+  /// No description provided for @repRecorded.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıtlı'**
+  String get repRecorded;
+
+  /// No description provided for @repDuration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Süre'**
+  String get repDuration;
+
+  /// No description provided for @repFrames.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çerçeve'**
+  String get repFrames;
+
+  /// No description provided for @repAlerts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarı'**
+  String get repAlerts;
+
+  /// No description provided for @repMaxLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'En yüksek seviye'**
+  String get repMaxLevel;
+
+  /// No description provided for @repPlay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oynat'**
+  String get repPlay;
+
+  /// No description provided for @repExportJson.
+  ///
+  /// In tr, this message translates to:
+  /// **'JSON dışa aktar'**
+  String get repExportJson;
+
+  /// No description provided for @repExportFramesCsv.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çerçeveleri CSV dışa aktar'**
+  String get repExportFramesCsv;
+
+  /// No description provided for @repExportAlertsCsv.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarıları CSV dışa aktar'**
+  String get repExportAlertsCsv;
+
+  /// No description provided for @repExportAllSessions.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum özetlerini CSV dışa aktar'**
+  String get repExportAllSessions;
+
+  /// No description provided for @repExportAllAlerts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bütün uyarıları CSV dışa aktar'**
+  String get repExportAllAlerts;
+
+  /// No description provided for @repExported.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name} hazırlandı ({size})'**
+  String repExported(String name, String size);
+
+  /// No description provided for @repExportFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dışa aktarılamadı: {error}'**
+  String repExportFailed(String error);
+
+  /// No description provided for @repExportNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dosya, yalnızca sizin seçtiğiniz uygulamayla paylaşılır. Uygulama kendiliğinden hiçbir yere veri göndermez.'**
+  String get repExportNote;
+
+  /// No description provided for @repDeleteConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu oturum ve kayıtlı sensör verileri silinsin mi?'**
+  String get repDeleteConfirm;
+
+  /// No description provided for @repNoFrames.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bu oturumda oynatılacak çerçeve yok.'**
+  String get repNoFrames;
+
+  /// No description provided for @repReplaying.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oynatılıyor: {name}'**
+  String repReplaying(String name);
+
+  /// No description provided for @repReplayProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{time} / {total} s'**
+  String repReplayProgress(String time, String total);
+
+  /// No description provided for @repExitReplay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oynatmadan çık'**
+  String get repExitReplay;
+
+  /// No description provided for @repOpenRadar.
+  ///
+  /// In tr, this message translates to:
+  /// **'Radarda izle'**
+  String get repOpenRadar;
+
+  /// No description provided for @repReplayFinished.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kayıt sonuna gelindi.'**
+  String get repReplayFinished;
+
+  /// No description provided for @repSessionOf.
+  ///
+  /// In tr, this message translates to:
+  /// **'{mode} · {date}'**
+  String repSessionOf(String date, String mode);
 
   /// No description provided for @modePhoneNote.
   ///

@@ -15,6 +15,7 @@ import '../common/mode_widgets.dart';
 import '../common/widgets.dart';
 import '../radar/radar_screen.dart';
 import '../radar/radar_view.dart';
+import '../reports/reports_screen.dart';
 
 /// Simülasyon laboratuvarı: senaryo seçimi, oynatma kontrolleri, elle
 /// sürüş, sahne düzenleme ve senaryo kaydetme.
@@ -250,16 +251,22 @@ class _Controls extends ConsumerWidget {
         children: [
           Text(l.modeNoSimulation),
           const SizedBox(height: 12),
-          ModeNote(session.mode),
+          if (session.isReplay)
+            ReplayPanel(session: session)
+          else
+            ModeNote(session.mode),
           const SizedBox(height: 12),
           Wrap(
             spacing: 8,
             children: [
-              FilledButton.icon(
-                onPressed: session.isRunning ? ctrl.pause : ctrl.start,
-                icon: Icon(session.isRunning ? Icons.pause : Icons.play_arrow),
-                label: Text(session.isRunning ? l.pause : l.start),
-              ),
+              if (!session.isReplay)
+                FilledButton.icon(
+                  onPressed: session.isRunning ? ctrl.pause : ctrl.start,
+                  icon: Icon(
+                    session.isRunning ? Icons.pause : Icons.play_arrow,
+                  ),
+                  label: Text(session.isRunning ? l.pause : l.start),
+                ),
               OutlinedButton.icon(
                 onPressed: () => showModePicker(context),
                 icon: const Icon(Icons.tune),

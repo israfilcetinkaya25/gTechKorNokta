@@ -1291,7 +1291,102 @@ class AppLocalizationsTr extends AppLocalizations {
   String get modeChoose => 'Çalışma modunu seç';
 
   @override
-  String get modeReplayPending => 'Kayıt oynatma 10. aşamada eklenecek.';
+  String get modeReplayHint => 'Kayıt, Raporlar ekranından seçilir.';
+
+  @override
+  String get modeReplayNote =>
+      'Kaydedilmiş bir oturumun sensör verileri yeniden işleniyor. Sonuçlar o kayıttaki verinin türünü (gerçek / sentetik) taşır; oynatmadaki uyarılar geçmişe yeniden yazılmaz.';
+
+  @override
+  String get replayTag => 'KAYIT';
+
+  @override
+  String get repRecordHint =>
+      'Açıkken her oturumun sensör verileri yeniden oynatma için saklanır. Kamera görüntüleri kaydedilmez.';
+
+  @override
+  String get repNoSessions => 'Henüz kayıtlı oturum yok.';
+
+  @override
+  String get repSummaryOnly => 'Yalnızca özet (çerçeve kaydı yok)';
+
+  @override
+  String get repRecorded => 'Kayıtlı';
+
+  @override
+  String get repDuration => 'Süre';
+
+  @override
+  String get repFrames => 'Çerçeve';
+
+  @override
+  String get repAlerts => 'Uyarı';
+
+  @override
+  String get repMaxLevel => 'En yüksek seviye';
+
+  @override
+  String get repPlay => 'Oynat';
+
+  @override
+  String get repExportJson => 'JSON dışa aktar';
+
+  @override
+  String get repExportFramesCsv => 'Çerçeveleri CSV dışa aktar';
+
+  @override
+  String get repExportAlertsCsv => 'Uyarıları CSV dışa aktar';
+
+  @override
+  String get repExportAllSessions => 'Oturum özetlerini CSV dışa aktar';
+
+  @override
+  String get repExportAllAlerts => 'Bütün uyarıları CSV dışa aktar';
+
+  @override
+  String repExported(String name, String size) {
+    return '$name hazırlandı ($size)';
+  }
+
+  @override
+  String repExportFailed(String error) {
+    return 'Dışa aktarılamadı: $error';
+  }
+
+  @override
+  String get repExportNote =>
+      'Dosya, yalnızca sizin seçtiğiniz uygulamayla paylaşılır. Uygulama kendiliğinden hiçbir yere veri göndermez.';
+
+  @override
+  String get repDeleteConfirm =>
+      'Bu oturum ve kayıtlı sensör verileri silinsin mi?';
+
+  @override
+  String get repNoFrames => 'Bu oturumda oynatılacak çerçeve yok.';
+
+  @override
+  String repReplaying(String name) {
+    return 'Oynatılıyor: $name';
+  }
+
+  @override
+  String repReplayProgress(String time, String total) {
+    return '$time / $total s';
+  }
+
+  @override
+  String get repExitReplay => 'Oynatmadan çık';
+
+  @override
+  String get repOpenRadar => 'Radarda izle';
+
+  @override
+  String get repReplayFinished => 'Kayıt sonuna gelindi.';
+
+  @override
+  String repSessionOf(String date, String mode) {
+    return '$mode · $date';
+  }
 
   @override
   String get modePhoneNote =>

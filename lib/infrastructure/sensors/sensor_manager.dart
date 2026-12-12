@@ -21,14 +21,17 @@ class SensorManager {
     for (final p in _providers) ...p.sensors,
   ];
 
-  /// Kaynakları değiştirir. Çalışan eski kaynaklar durdurulur.
-  Future<void> setProviders(List<SensorProvider> providers) async {
-    for (final p in _providers) {
-      if (!providers.contains(p) && p.isRunning) await p.stop();
-    }
+  /// Kaynakları değiştirir. Yeni liste hemen (eşzamanlı olarak) geçerli
+  /// olur; listede kalmayan çalışan eski kaynaklar durdurulur.
+  Future<void> setProviders(List<SensorProvider> providers) {
+    final removed = [
+      for (final p in _providers)
+        if (!providers.contains(p) && p.isRunning) p,
+    ];
     _providers
       ..clear()
       ..addAll(providers);
+    return Future.wait([for (final p in removed) p.stop()]);
   }
 
   SensorProvider? providerOf(DataSource source) {

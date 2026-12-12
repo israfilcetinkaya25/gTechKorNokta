@@ -18,7 +18,10 @@
 
 | # | Konu | Etki | Durum |
 |---|---|---|---|
-| 10 | Oynatma modu yok | Oynatma seçilemez | Aşama 10 |
+| 10 | Oynatmada ileri/geri sarma yok | Kayıt yalnızca baştan oynatılır (hız 0,25×–4× ayarlanabilir) | Açık |
+| 10j | Oynatmada radar "gerçek konum" katmanı ve sanal dünya gösterilmez | Kayıtta yalnızca sensör çerçeveleri vardır; simülasyonun gerçek durumu kaydedilmez | Tasarım gereği |
+| 10k | Uzun oturumun çerçeve dışa aktarması belleğe tümüyle yüklenir | Çok uzun kayıtlarda yavaşlık veya bellek sorunu olabilir; 71 s'lik (3571 çerçeve) kayıtla denendi | Açık |
+| 10l | Kayıtta kamera algılamaları saklanır, görüntü saklanmaz | Oynatmada kamera önizlemesi yoktur | Tasarım gereği (gizlilik) |
 | 10d | Kameranın konumu ve görüş açısı varsayımdır | Kamera her zaman "arkada, ortada, geriye bakıyor" kabul edilir; yön ve mesafe tahminleri gerçek montajla uyuşmayabilir | Aşama 12 (kalibrasyon) |
 | 10e | Kamera mesafesi kaba tahmindir | Nesnenin gerçek boyu tipik değerden farklıysa hata büyür; kesilmiş nesnede tahmin yoktur | Kalıcı sınırlama; arayüzde "tahmin" etiketli |
 | 10f | Modelin doğruluğu bu uygulamada ölçülmedi | Yanlış veya kaçan algılama oranı bilinmiyor; gece, yağmur, ters ışık denenmedi | Referans veriyle ölçüm (Aşama 11) |
@@ -30,11 +33,11 @@
 | 10c | Hibrit modda gerçek sensörler yalnızca izlenir | Gerçek hareket simülasyonu etkilemez (bilinçli karar) | Tasarım gereği |
 | 11 | Senaryo adları ve açıklamaları yalnızca Türkçe | İngilizce arayüzde senaryo metinleri Türkçe kalır | Açık |
 | 12 | Sensör yerleşimi arayüzden düzenlenemiyor | Yerleşim geometriden otomatik türetilir | Aşama 12 |
-| 13 | Kaydedilen oturumlar oynatılamıyor ve dışa aktarılamıyor | "Oturumları kaydet" yalnızca veriyi saklar | Aşama 10 |
-| 14 | Test merkezi, istatistik, raporlar, kalibrasyon, sensör yerleşimi, sistem sağlığı, montaj rehberi ekranları yok | "Diğer" menüsünde aşama numarasıyla devre dışı gösterilir | Aşama 10–13 |
+| 13 | Dışa aktarılan dosyanın paylaşım hedefine ulaşması ve tablo programında açılması denenmedi | Emülatörde yalnızca dosyanın yazıldığı ve paylaşım sayfasının açıldığı görüldü | Fiziksel cihaz denemesi |
+| 14 | Test merkezi, istatistik, kalibrasyon, sensör yerleşimi, sistem sağlığı, montaj rehberi ekranları yok | "Diğer" menüsünde aşama numarasıyla devre dışı gösterilir | Aşama 11–13 |
 | 14a | Sağ arkadaki hedefin takibinde sol yan kamera da "katkı veren sensör" olarak göründü (varsayılan senaryo, 6. saniye) | Sanal kameranın aracın kendi gövdesinin arkasını görmesi veya yön eşleştirmesi kaynaklı olabilir; **nedeni incelenmedi** | Açık — incelenecek |
 | 14b | Analiz ekranları anlık değerleri gösterir; geçmiş grafiği yok | Zaman içindeki değişim izlenemez | Aşama 11 (istatistik) |
-| 15 | Profil dışa aktarma panoya kopyalama ile yapılıyor | Dosya paylaşımı yok | Aşama 10 |
+| 15 | Profil dışa aktarma panoya kopyalama ile yapılıyor | Profil için dosya paylaşımı yok (oturum ve uyarı dışa aktarması dosya ile yapılır) | Açık — küçük |
 | 16 | Elle sürüşte hedef hız üst sınırı 90 km/h | — | Tasarım gereği |
 
 ## Doğrulama eksikleri

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../app/l10n_ext.dart';
 import '../../app/providers.dart';
@@ -12,10 +13,20 @@ import 'widgets.dart';
 /// her zaman ayrı etiketlenir.
 List<Widget> sourceTags(BuildContext context, SessionState session) {
   final l = context.l10n;
+  final primary = Theme.of(context).colorScheme.primary;
+  final replay = session.replay;
+  if (replay != null) {
+    // Oynatmada etiketler özgün oturumun veri türünü gösterir.
+    final real = replay.mode != OperatingMode.fullSimulation;
+    return [
+      TagChip(l.replayTag),
+      if (replay.mode != OperatingMode.phoneSensors) TagChip(l.syntheticTag),
+      if (real) TagChip(l.realTag, color: primary),
+    ];
+  }
   return [
     if (session.usesSimulation) TagChip(l.syntheticTag),
-    if (session.usesPhone)
-      TagChip(l.realTag, color: Theme.of(context).colorScheme.primary),
+    if (session.usesPhone) TagChip(l.realTag, color: primary),
   ];
 }
 
@@ -34,9 +45,13 @@ Future<void> showModePicker(BuildContext context) => showModalBottomSheet<void>(
   builder: (ctx) => Consumer(
     builder: (ctx, ref, _) {
       final l = ctx.l10n;
-      final current = ref.watch(
+      final setting = ref.watch(
         settingsProvider.select((s) => s.operatingMode),
       );
+      // Oynatma sırasında etkin mod, ayardaki mod değil oynatmadır.
+      final current = ref.watch(sessionProvider.select((s) => s.isReplay))
+          ? OperatingMode.replay
+          : setting;
       return SafeArea(
         child: ListView(
           shrinkWrap: true,
@@ -51,21 +66,31 @@ Future<void> showModePicker(BuildContext context) => showModalBottomSheet<void>(
             for (final m in OperatingMode.values)
               ListTile(
                 key: ValueKey('mode_${m.name}'),
-                enabled: m != OperatingMode.replay,
                 selected: m == current,
                 leading: Icon(modeIcon(m)),
                 title: Text(l.mode(m)),
                 subtitle: Text(
                   m == OperatingMode.replay
-                      ? '${l.modeDescription(m)} ${l.modeReplayPending}'
+                      ? '${l.modeDescription(m)} ${l.modeReplayHint}'
                       : l.modeDescription(m),
                 ),
-                trailing: m == current ? const Icon(Icons.check) : null,
+                trailing: m == OperatingMode.replay
+                    ? const Icon(Icons.chevron_right)
+                    : (m == current ? const Icon(Icons.check) : null),
                 onTap: () {
+                  Navigator.pop(ctx);
+                  if (m == OperatingMode.replay) {
+                    // Oynatma bir kayıt seçilerek başlatılır.
+                    GoRouter.of(context).push('/more/reports');
+                    return;
+                  }
+                  if (current == OperatingMode.replay && m == setting) {
+                    ref.read(sessionProvider.notifier).exitReplay();
+                    return;
+                  }
                   ref
                       .read(settingsProvider.notifier)
                       .change((s) => s.copyWith(operatingMode: m));
-                  Navigator.pop(ctx);
                 },
               ),
           ],
@@ -88,7 +113,8 @@ class ModeNote extends StatelessWidget {
     final text = switch (mode) {
       OperatingMode.phoneSensors => l.modePhoneNote,
       OperatingMode.hybrid => l.modeHybridNote,
-      _ => null,
+      OperatingMode.replay => l.modeReplayNote,
+      OperatingMode.fullSimulation => null,
     };
     if (text == null) return const SizedBox.shrink();
     final scheme = Theme.of(context).colorScheme;

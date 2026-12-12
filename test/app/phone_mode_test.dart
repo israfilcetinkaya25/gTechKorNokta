@@ -300,11 +300,8 @@ void main() {
     await tester.tap(find.text('Tam simülasyon'));
     await tester.pumpAndSettle();
     expect(find.text('Çalışma modunu seç'), findsOneWidget);
-    // Oynatma henüz seçilemez.
-    final replay = tester.widget<ListTile>(
-      find.byKey(const ValueKey('mode_replay')),
-    );
-    expect(replay.enabled, isFalse);
+    // Oynatma, kayıt seçilen Raporlar ekranına yönlendirir.
+    expect(find.byKey(const ValueKey('mode_replay')), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('mode_phoneSensors')));
     await tester.pumpAndSettle();

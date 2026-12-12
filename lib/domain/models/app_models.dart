@@ -1,6 +1,7 @@
 import 'enums.dart';
 import 'risk.dart';
 import 'sensor.dart';
+import 'vehicle.dart';
 
 /// Uygulama ayarları. Yerel veri tabanında tek kayıt olarak saklanır.
 class AppSettings {
@@ -174,6 +175,37 @@ class AppSettings {
 
 /// Bir çalışma oturumunun özeti (simülasyon, telefon sensörleri, hibrit veya
 /// kayıt oynatma).
+/// Sürücü niyetindeki (sinyal, vites) değişiklik. Kayıt oynatmada risk
+/// hesabının özgün oturumla aynı girdiyi alması için saklanır.
+class IntentChange {
+  const IntentChange({
+    required this.time,
+    required this.indicator,
+    required this.gear,
+  });
+
+  factory IntentChange.fromJson(Map<String, dynamic> j) => IntentChange(
+    time: (j['t'] as num).toDouble(),
+    indicator: enumByName(
+      TurnIndicator.values,
+      j['indicator'],
+      TurnIndicator.none,
+    ),
+    gear: enumByName(Gear.values, j['gear'], Gear.forward),
+  );
+
+  /// Oturum zamanı (s).
+  final double time;
+  final TurnIndicator indicator;
+  final Gear gear;
+
+  Map<String, dynamic> toJson() => {
+    't': time,
+    'indicator': indicator.name,
+    'gear': gear.name,
+  };
+}
+
 class SimulationSession {
   const SimulationSession({
     required this.id,
@@ -189,6 +221,8 @@ class SimulationSession {
     this.recorded = false,
     this.synthetic = true,
     this.seed,
+    this.profile,
+    this.intents = const [],
   });
 
   factory SimulationSession.fromJson(Map<String, dynamic> j) =>
@@ -212,6 +246,13 @@ class SimulationSession {
         recorded: j['recorded'] as bool? ?? false,
         synthetic: j['synthetic'] as bool? ?? true,
         seed: (j['seed'] as num?)?.toInt(),
+        profile: j['profile'] == null
+            ? null
+            : VehicleProfile.fromJson(j['profile'] as Map<String, dynamic>),
+        intents: [
+          for (final e in j['intents'] as List<dynamic>? ?? const [])
+            IntentChange.fromJson(e as Map<String, dynamic>),
+        ],
       );
 
   final String id;
@@ -234,6 +275,14 @@ class SimulationSession {
   final bool synthetic;
   final int? seed;
 
+  /// Oturumda kullanılan araç profilinin (sensör yerleşimi dahil) kopyası.
+  /// Profil sonradan değişse veya silinse bile kayıt oynatılabilir. Eski
+  /// kayıtlarda null olabilir.
+  final VehicleProfile? profile;
+
+  /// Sürücü niyeti değişiklikleri (yalnızca bilindiği modlarda).
+  final List<IntentChange> intents;
+
   SimulationSession copyWith({
     DateTime? endedAt,
     double? duration,
@@ -241,6 +290,8 @@ class SimulationSession {
     int? alertCount,
     RiskLevel? maxLevel,
     bool? recorded,
+    VehicleProfile? profile,
+    List<IntentChange>? intents,
   }) => SimulationSession(
     id: id,
     startedAt: startedAt,
@@ -255,6 +306,8 @@ class SimulationSession {
     recorded: recorded ?? this.recorded,
     synthetic: synthetic,
     seed: seed,
+    profile: profile ?? this.profile,
+    intents: intents ?? this.intents,
   );
 
   Map<String, dynamic> toJson() => {
@@ -271,6 +324,8 @@ class SimulationSession {
     'recorded': recorded,
     'synthetic': synthetic,
     'seed': seed,
+    if (profile != null) 'profile': profile!.toJson(),
+    if (intents.isNotEmpty) 'intents': [for (final i in intents) i.toJson()],
   };
 }
 

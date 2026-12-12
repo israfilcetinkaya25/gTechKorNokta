@@ -7,10 +7,12 @@
 | Denetim | Komut | Sonuç |
 |---|---|---|
 | Statik analiz | `flutter analyze` | Sorun yok |
-| Birim + widget testleri | `flutter test` | 179 / 179 geçti |
+| Birim + widget testleri | `flutter test` | 187 / 187 geçti |
 | Senaryo koşusu | `dart run tools/run_scenarios.dart` | Beklentisi olan 19 senaryonun 19'u geçti |
 | Hata ayıklama APK'sı | `flutter build apk --debug` | Derlendi |
 | Emülatör denemesi | Pixel 6a AVD, elle | Açılış, ilk kurulum, panel, radar, simülasyon, profil ekranları çalıştı |
+
+**Aşama 10 testleri** (`test/app/replay_test.dart`): oynatma sağlayıcısının zamanlaması ve etiketleri, aynı kaydın iki kez oynatılmasında aynı risk çıktısı, oynatmada uyarıların geçmişe yazılmaması, CSV / JSON biçimi, Raporlar ekranı.
 
 **Yapılmayanlar:** fiziksel cihaz denemesi, ses / titreşim / konuşma çıkışının duyularak doğrulanması, sürüm APK'sı, CI koşusu.
 

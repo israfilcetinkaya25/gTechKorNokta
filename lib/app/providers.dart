@@ -10,6 +10,7 @@ import '../domain/repositories/repositories.dart';
 import '../infrastructure/alerts/alert_output.dart';
 import '../infrastructure/camera/camera_detection_source.dart';
 import '../infrastructure/database/app_database.dart';
+import '../infrastructure/export/export_service.dart';
 import '../infrastructure/database/sqlite_repositories.dart';
 import '../infrastructure/memory/memory_repositories.dart';
 import '../infrastructure/sensors/phone_sensor_provider.dart';
@@ -30,6 +31,7 @@ class AppServices {
     required this.alertOutput,
     required this.phoneSensors,
     required this.camera,
+    required this.exporter,
     required this.initialSettings,
     required this.initialProfiles,
     required this.initialScenarios,
@@ -42,6 +44,7 @@ class AppServices {
     AlertOutput? alertOutput,
     PhoneSensorSource phoneSensors = const NoPhoneSensorSource(),
     CameraDetectionSource camera = const NoCameraDetectionSource(),
+    ExportService? exporter,
     String? databaseError,
   }) {
     final alerts = MemoryAlertRepository();
@@ -58,6 +61,7 @@ class AppServices {
       alertOutput: alertOutput ?? SilentAlertOutput(),
       phoneSensors: phoneSensors,
       camera: camera,
+      exporter: exporter ?? MemoryExportService(),
       initialSettings: settings,
       initialProfiles: const [],
       initialScenarios: const [],
@@ -72,6 +76,7 @@ class AppServices {
     required AlertOutput alertOutput,
     PhoneSensorSource phoneSensors = const NoPhoneSensorSource(),
     CameraDetectionSource camera = const NoCameraDetectionSource(),
+    ExportService? exporter,
     DatabaseFactory? factory,
     String? path,
   }) async {
@@ -98,6 +103,7 @@ class AppServices {
         alertOutput: alertOutput,
         phoneSensors: phoneSensors,
         camera: camera,
+        exporter: exporter ?? MemoryExportService(),
         initialSettings: settings,
         initialProfiles: await profileRepo.getAll(),
         initialScenarios: await scenarioRepo.getAll(),
@@ -107,6 +113,7 @@ class AppServices {
         alertOutput: alertOutput,
         phoneSensors: phoneSensors,
         camera: camera,
+        exporter: exporter,
         databaseError: e.toString(),
       );
     }
@@ -126,6 +133,9 @@ class AppServices {
 
   /// Telefon kamerası ve cihaz üstü nesne algılama.
   final CameraDetectionSource camera;
+
+  /// CSV / JSON dışa aktarma (dosya + paylaşım).
+  final ExportService exporter;
 
   final AppSettings initialSettings;
   final List<VehicleProfile> initialProfiles;
@@ -266,4 +276,22 @@ final alertHistoryProvider = FutureProvider.family<List<AlertEvent>, bool?>((
 ) {
   ref.watch(alertLogRevisionProvider);
   return ref.read(appServicesProvider).alerts.query(synthetic: synthetic);
+});
+
+/// Kayıtlı oturumlar (en yeni başta). Oturum eklendiğinde veya silindiğinde
+/// [sessionListRevisionProvider] artırılır.
+class SessionListRevision extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void bump() => state++;
+}
+
+final sessionListRevisionProvider = NotifierProvider<SessionListRevision, int>(
+  SessionListRevision.new,
+);
+
+final sessionListProvider = FutureProvider<List<SimulationSession>>((ref) {
+  ref.watch(sessionListRevisionProvider);
+  return ref.read(appServicesProvider).sessions.getSessions(limit: 200);
 });

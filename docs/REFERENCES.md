@@ -16,6 +16,7 @@
 | geolocator | 14.0.2 | Konum, hız, konum izni | https://pub.dev/packages/geolocator |
 | camera | 0.11.0 | Kamera önizleme ve kare akışı | https://pub.dev/packages/camera |
 | tflite_flutter | 0.12.1 | Cihaz üstü model çıkarımı (LiteRT / TensorFlow Lite) | https://pub.dev/packages/tflite_flutter |
+| share_plus | 12.0.2 | Dışa aktarılan dosya için sistem paylaşım sayfası | https://pub.dev/packages/share_plus |
 | intl | ^0.20.2 | Yerelleştirme | https://pub.dev/packages/intl |
 
 Kesin sürümler `pubspec.lock` dosyasındadır.

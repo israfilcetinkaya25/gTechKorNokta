@@ -24,6 +24,8 @@ Göçler sürüm sırasına göre bir listede tutulur; yeni kurulum bütün adı
 
 Zamanlar epoch milisaniyesidir; `frames.t` oturum saniyesidir.
 
+`sessions.json` (`SimulationSession`): kimlik, başlangıç/bitiş, mod, senaryo ve profil kimliği, çerçeve ve uyarı sayısı, sentetik işareti; ayrıca oynatma için `profile` (kayıt anındaki profilin tam kopyası) ve `intents` (sinyal / vites değişiklikleri: `time`, `indicator`, `gear`). Bu iki alan JSON içinde olduğundan şema sürümü değişmedi; eski kayıtlarda bulunmazlar ve o kayıtlar güncel profil ile, niyet bilgisi olmadan oynatılır.
+
 ## Saklama
 
 - Açılışta, ayarlardaki saklama süresinden (varsayılan 30 gün, 0 = süresiz) eski uyarı, oturum, çerçeve ve günlük kayıtları silinir.

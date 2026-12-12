@@ -671,7 +671,78 @@
   "setPrivacyNote": "Kamera görüntüsü ve konum verisi cihazdan çıkmaz. Uygulama hesap, bulut veya sunucu kullanmaz.",
   "setShowOnboarding": "İlk kurulum ekranını yeniden göster",
   "modeChoose": "Çalışma modunu seç",
-  "modeReplayPending": "Kayıt oynatma 10. aşamada eklenecek.",
+  "modeReplayHint": "Kayıt, Raporlar ekranından seçilir.",
+  "modeReplayNote": "Kaydedilmiş bir oturumun sensör verileri yeniden işleniyor. Sonuçlar o kayıttaki verinin türünü (gerçek / sentetik) taşır; oynatmadaki uyarılar geçmişe yeniden yazılmaz.",
+  "replayTag": "KAYIT",
+  "repRecordHint": "Açıkken her oturumun sensör verileri yeniden oynatma için saklanır. Kamera görüntüleri kaydedilmez.",
+  "repNoSessions": "Henüz kayıtlı oturum yok.",
+  "repSummaryOnly": "Yalnızca özet (çerçeve kaydı yok)",
+  "repRecorded": "Kayıtlı",
+  "repDuration": "Süre",
+  "repFrames": "Çerçeve",
+  "repAlerts": "Uyarı",
+  "repMaxLevel": "En yüksek seviye",
+  "repPlay": "Oynat",
+  "repExportJson": "JSON dışa aktar",
+  "repExportFramesCsv": "Çerçeveleri CSV dışa aktar",
+  "repExportAlertsCsv": "Uyarıları CSV dışa aktar",
+  "repExportAllSessions": "Oturum özetlerini CSV dışa aktar",
+  "repExportAllAlerts": "Bütün uyarıları CSV dışa aktar",
+  "repExported": "{name} hazırlandı ({size})",
+  "@repExported": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "repExportFailed": "Dışa aktarılamadı: {error}",
+  "@repExportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "repExportNote": "Dosya, yalnızca sizin seçtiğiniz uygulamayla paylaşılır. Uygulama kendiliğinden hiçbir yere veri göndermez.",
+  "repDeleteConfirm": "Bu oturum ve kayıtlı sensör verileri silinsin mi?",
+  "repNoFrames": "Bu oturumda oynatılacak çerçeve yok.",
+  "repReplaying": "Oynatılıyor: {name}",
+  "@repReplaying": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "repReplayProgress": "{time} / {total} s",
+  "@repReplayProgress": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "repExitReplay": "Oynatmadan çık",
+  "repOpenRadar": "Radarda izle",
+  "repReplayFinished": "Kayıt sonuna gelindi.",
+  "repSessionOf": "{mode} · {date}",
+  "@repSessionOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
   "modePhoneNote": "Bu modda araçta mesafe ölçen bir sensör yoktur. Telefon kendi hareketini ölçer; kamera açıksa nesneleri de algılar ama mesafeyi yalnızca tahmin eder. Bu yüzden bölgeler \"Veri yetersiz\" olarak bildirilir.",
   "anNoSession": "Veri için bir oturum başlatın.",
   "anSinceStart": "Oturum başından beri",

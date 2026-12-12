@@ -23,7 +23,7 @@ abstract interface class SensorProvider {
 | Simülasyon | `SimulatedSensorProvider` | Çalışıyor |
 | Telefon | `PhoneSensorProvider` (IMU, GPS) | Çalışıyor |
 | Telefon kamerası | `CameraSensorProvider` | Çalışıyor (emülatörde doğrulandı) |
-| Kayıt oynatma | `ReplaySensorProvider` | Aşama 10 |
+| Kayıt oynatma | `ReplaySensorProvider` | Çalışıyor: kayıtlı çerçeveleri zaman damgası + sensör gecikmesi anında, `DataSource.replay` ve `originalSource` ile verir; kayıt bitince `finished` olur |
 | Harici donanım | `ExternalSensorProvider` + sahte adaptör | Aşama 14 |
 
 `SensorManager` kaynakları başlatır, durdurur, çerçevelerini birleştirir ve tek tek sensörlerin kapatılmasına izin verir.
