@@ -10,7 +10,7 @@
 | Birim + widget testleri | `flutter test` | 239 / 239 geçti |
 | Senaryo koşusu | `dart run tools/run_scenarios.dart` | Beklentisi olan 19 senaryonun 19'u geçti |
 | Hata ayıklama APK'sı | `flutter build apk --debug` | Derlendi |
-| Sürüm APK'sı | `flutter build apk --release` | Derlendi (88,2 MB, hata ayıklama anahtarıyla imzalı); kurulup çalıştırılmadı |
+| Sürüm APK'sı | `flutter build apk --release` | Derlendi (88,2 MB, hata ayıklama anahtarıyla imzalı); emülatörde (Pixel 6a AVD) kuruldu, açıldı ve tam simülasyon oturumu başlatıldı (14 / 14 sensör etkin); kamera / model yolu sürüm derlemesinde denenmedi |
 | Emülatör denemesi | Pixel 6a AVD, elle | Açılış, ilk kurulum, panel, radar, simülasyon, profil ekranları çalıştı |
 
 **Aşama 10 testleri** (`test/app/replay_test.dart`): oynatma sağlayıcısının zamanlaması ve etiketleri, aynı kaydın iki kez oynatılmasında aynı risk çıktısı, oynatmada uyarıların geçmişe yazılmaması, CSV / JSON biçimi, Raporlar ekranı.

@@ -5,7 +5,7 @@
 ### Eklendi
 
 - Kullanıcı kılavuzu (`docs/USER_GUIDE.md`).
-- Sürüm APK'sı derlemesi denendi: hata ayıklama anahtarıyla imzalı olarak derlendi; kurulup çalıştırılmadı.
+- Sürüm APK'sı derlemesi denendi: hata ayıklama anahtarıyla imzalı olarak derlendi; emülatörde açılıp simülasyon oturumu başlatıldı.
 
 ### Düzeltildi
 

@@ -1,7 +1,7 @@
 # Proje Durumu
 
 **Son güncelleme:** 12.12.2026
-**Dal:** `develop` (yerelde; uzak depoda yalnızca `main` üzerinde ilk commit var)
+**Dal:** `develop` (uzak depoya gönderildi: `origin/develop`)
 **Sürüm:** 0.10.0 (ön sürüm) — çevrimdışı MVP + telefon sensörleri + kamera + analiz ekranları + kayıt oynatma ve dışa aktarma + test merkezi, istatistik ve sistem sağlığı + kalibrasyon ve sensör yerleşim düzenleyicisi + montaj rehberi + harici donanım satır protokolü ve sahte düğüm + kullanıcı kılavuzu
 
 ## Aşama durumu
@@ -73,7 +73,7 @@
 | Telefon modu (gerçek araç içinde, gerçek hareketle) | **Denenmedi** |
 | Fiziksel cihaz | **Denenmedi** (bağlı cihaz yoktu) |
 | Ses / titreşim / konuşma çıkışı | **Doğrulanmadı** (emülatör sessiz başlatıldı; kod yolu yalnızca sahte çıkışla test edildi) |
-| Sürüm (release) APK'sı | Hata ayıklama anahtarıyla imzalı sürüm APK'sı derlendi (`flutter build apk --release`, 88,2 MB). **Kurulmadı ve çalıştırılmadı**; kod küçültmenin (R8) model / kamera yolunu bozup bozmadığı denenmedi. Dağıtım için gerçek imza anahtarı yapılandırılmadı |
+| Sürüm (release) APK'sı | Hata ayıklama anahtarıyla imzalı sürüm APK'sı derlendi (`flutter build apk --release`, 88,2 MB). Emülatörde (Pixel 6a AVD) kuruldu, açıldı ve tam simülasyon oturumu başlatıldı (14 / 14 sensör etkin). Kod küçültmenin (R8) model / kamera yolunu bozup bozmadığı **denenmedi**. Dağıtım için gerçek imza anahtarı yapılandırılmadı |
 | CI (GitHub Actions) | İş akışı yazıldı, **henüz çalıştırılmadı** (dal uzak depoya gönderilmedi) |
 
 ## Ortam

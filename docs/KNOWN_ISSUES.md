@@ -59,7 +59,7 @@
 | 18a | Harici donanım protokolü gerçek kartla denenmedi; emülatörde de elle denenmedi (yalnızca otomatik testler) |
 | 19 | Türkçe konuşma motoru cihazda kurulu değilse konuşmalı uyarı sessiz kalır; hata yalnızca içeride tutulur, kullanıcıya gösterilmez |
 | 20 | CI iş akışı henüz GitHub'da çalıştırılmadı |
-| 21 | Sürüm APK'sı yalnızca hata ayıklama anahtarıyla imzalı derlendi; kurulup çalıştırılmadı. Dağıtım imzası yapılandırılmadı (anahtar depoya girmemelidir) |
+| 21 | Sürüm APK'sı yalnızca hata ayıklama anahtarıyla imzalı derlendi; yalnızca emülatörde açılıp simülasyon oturumu denendi (kamera / model yolu denenmedi). Dağıtım imzası yapılandırılmadı (anahtar depoya girmemelidir) |
 | 22 | Uygulama simgesi Flutter varsayılanı |
 
 ## Geliştirme ortamı
