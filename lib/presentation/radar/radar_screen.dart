@@ -237,7 +237,7 @@ class _RadarScreenState extends ConsumerState<RadarScreen> {
                 ),
                 child: Row(
                   children: [
-                    RiskBadge(out?.risk.overall ?? RiskLevel.none),
+                    RiskBadge(_shownLevel(session)),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
@@ -277,6 +277,13 @@ class _RadarScreenState extends ConsumerState<RadarScreen> {
       ),
     );
   }
+}
+
+/// Anlık risk ile bekletilen (histerezis) uyarıdan yüksek olanı.
+RiskLevel _shownLevel(SessionState s) {
+  final now = s.output?.risk.overall ?? RiskLevel.none;
+  final held = s.alerts.highest;
+  return held.priority > now.priority ? held : now;
 }
 
 class _RoundButton extends StatelessWidget {

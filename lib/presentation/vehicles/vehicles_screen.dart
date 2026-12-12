@@ -233,7 +233,9 @@ class _ProfileCard extends ConsumerWidget {
                     profile: p,
                     classLabel: l.objectClass,
                     interactive: false,
-                    layers: const RadarLayers(lanes: false),
+                    viewRange:
+                        (g.length + (g.trailer?.length ?? 0)) * 0.62 + 1.5,
+                    layers: const RadarLayers(lanes: false, zones: false),
                   ),
                 ),
               ),

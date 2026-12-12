@@ -91,6 +91,7 @@ class RadarView extends StatefulWidget {
     this.layers = const RadarLayers(),
     this.controller,
     this.interactive = true,
+    this.viewRange,
     this.editMode = false,
     this.selectedObjectId,
     this.onTrackTap,
@@ -104,6 +105,9 @@ class RadarView extends StatefulWidget {
   final ActiveAlerts alerts;
   final RadarLayers layers;
   final RadarViewController? controller;
+
+  /// Görünümün yarı genişliği (m). null ise araç boyuna göre seçilir.
+  final double? viewRange;
 
   /// false ise dokunma hareketleri kapalıdır (küçük önizlemeler).
   final bool interactive;
@@ -161,8 +165,13 @@ class _RadarViewState extends State<RadarView> {
     super.dispose();
   }
 
-  _RadarTransform _transform(Size size) =>
-      _RadarTransform.fit(size, widget.profile.geometry, _ctrl.zoom, _ctrl.pan);
+  _RadarTransform _transform(Size size) => _RadarTransform.fit(
+    size,
+    widget.profile.geometry,
+    _ctrl.zoom,
+    _ctrl.pan,
+    widget.viewRange,
+  );
 
   SimulationObject? _hitObject(_RadarTransform t, Offset p) {
     final w = widget.world;
@@ -275,10 +284,11 @@ class _RadarTransform {
     VehicleGeometry g,
     double zoom,
     Offset pan,
+    double? viewRange,
   ) {
     final total = g.length + (g.trailer?.length ?? 0);
     // Varsayılan görünüm: aracın çevresinde en az ~22 m.
-    final range = math.max(22.0, total * 1.6);
+    final range = viewRange ?? math.max(22.0, total * 1.6);
     final base = math.min(size.width, size.height) / (2 * range);
     final scale = base * zoom;
     // Aracın gövde ortası ekranın ortasına yakın dursun.
