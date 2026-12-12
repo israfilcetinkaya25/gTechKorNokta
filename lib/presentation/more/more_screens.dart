@@ -57,10 +57,14 @@ class MoreScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: SectionTitle(l.sectionData),
           ),
-          soon(Icons.fact_check_outlined, l.titleTestCenter, 11),
-          soon(Icons.bar_chart, l.titleStatistics, 11),
+          item(Icons.fact_check_outlined, l.titleTestCenter, '/more/tests'),
+          item(Icons.bar_chart, l.titleStatistics, '/more/statistics'),
           item(Icons.description_outlined, l.titleReports, '/more/reports'),
-          soon(Icons.monitor_heart_outlined, l.titleSystemHealth, 11),
+          item(
+            Icons.monitor_heart_outlined,
+            l.titleSystemHealth,
+            '/more/health',
+          ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: SectionTitle(l.sectionApp),

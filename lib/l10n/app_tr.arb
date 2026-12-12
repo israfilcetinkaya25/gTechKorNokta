@@ -909,6 +909,131 @@
   "aboutLicenses": "Açık kaynak lisansları",
   "aboutLimitations": "Sınırlamalar",
   "aboutLimitationsBody": "Fren, gaz veya direksiyona müdahale etmez. Tek bir telefon kamerası bütün kör noktaları göremez. Monoküler görüntüden mesafe yalnızca tahmin edilir. Simülasyon sonuçları gerçek dünya performansını temsil etmez. UNECE R151/R159 gibi düzenlemelere uygunluk doğrulanmamıştır.",
+  "tstNote": "Senaryolar arayüzsüz koşulur; ölçütler simülasyonun referans (gerçek durum) verisine karşı hesaplanır. Sonuçlar sentetik veriye aittir ve gerçek dünya başarımını göstermez. Koşular ayarlardaki güncel (deneysel) risk eşikleriyle yapılır.",
+  "tstRunAll": "Tümünü koş",
+  "tstRunOne": "Senaryoyu koş",
+  "tstProgress": "{done} / {total} · {name}",
+  "@tstProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "tstProfileOwn": "Senaryonun aracı",
+  "tstProfileActive": "Etkin profil",
+  "tstPassed": "Geçti",
+  "tstFailed": "Kaldı",
+  "tstNoExpectation": "Beklenti yok",
+  "tstNotRun": "Henüz koşulmadı",
+  "tstRunError": "Koşulamadı: {error}",
+  "@tstRunError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tstBatchDone": "{count} senaryo koşuldu",
+  "@tstBatchDone": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tstLastRun": "Son koşu",
+  "tstProfile": "Araç profili",
+  "tstPrecision": "Kesinlik",
+  "tstRecall": "Duyarlılık",
+  "tstF1": "F1",
+  "tstCounts": "Doğru / yanlış / kaçan",
+  "tstPositionMae": "Konum hatası (ortalama)",
+  "tstVelocityMae": "Hız hatası (ortalama)",
+  "tstFirstHazard": "İlk tehlike uyarısı",
+  "tstReferenceHazard": "Referans tehlike anı",
+  "tstAlertDelay": "Uyarı gecikmesi",
+  "tstFalseAlarm": "Yanlış alarm oranı",
+  "tstIdSwitches": "Kimlik değişimi",
+  "tstMaxLevels": "En yüksek seviyeler",
+  "tstCompute": "İşlem süresi",
+  "tstSeed": "Tohum",
+  "tstFailExpectedHazard": "Beklenen tehlike uyarısı verilmedi",
+  "tstFailUnexpectedHazard": "Beklenmeyen tehlike uyarısı verildi",
+  "tstFailExpectedSide": "Beklenen tarafta uyarı verilmedi",
+  "tstFailExpectedFault": "Beklenen sensör arızası bildirilmedi",
+  "tstExportCsv": "Sonuçları CSV dışa aktar",
+  "tstExportJson": "Sonuçları JSON dışa aktar",
+  "tstClear": "Test sonuçlarını sil",
+  "tstClearConfirm": "Saklanan bütün test sonuçları silinecek.",
+  "statTestsTitle": "Senaryo testleri",
+  "statNoTests": "Henüz test koşulmadı. Ölçütler yalnızca test merkezinde koşulan senaryolardan hesaplanır.",
+  "statOpenTests": "Test merkezini aç",
+  "statLatestNote": "Sayılar, her senaryo ve araç çifti için en yeni koşudan hesaplanır ({cases} durum; saklanan toplam {runs} koşu).",
+  "@statLatestNote": {
+    "placeholders": {
+      "cases": {
+        "type": "String"
+      },
+      "runs": {
+        "type": "String"
+      }
+    }
+  },
+  "statMeanPositionMae": "Ortalama konum hatası",
+  "statMeanVelocityMae": "Ortalama hız hatası",
+  "statMeanDelay": "Ortalama uyarı gecikmesi",
+  "statMeanFalseAlarm": "Ortalama yanlış alarm oranı",
+  "statPerScenario": "Senaryo başına kesinlik ve duyarlılık",
+  "statAlertsTitle": "Uyarı geçmişi",
+  "statLevel": "Seviye",
+  "statTotal": "Toplam",
+  "statNoAlerts": "Uyarı kaydı yok.",
+  "statSessionsTitle": "Oturumlar",
+  "statSessionCount": "Oturum sayısı",
+  "statTotalDuration": "Toplam süre",
+  "statRealOrHybrid": "Gerçek / hibrit",
+  "statSimulation": "Simülasyon",
+  "statRealTitle": "Gerçek veri doğruluğu",
+  "statRealNote": "Gerçek sensör verisi için doğrulanmış referans bulunmadığından kesinlik, duyarlılık veya başarı oranı hesaplanmaz. Bu ekrandaki gerçek veri sayıları yalnızca kayıt sayımıdır.",
+  "hlthDatabase": "Veri tabanı",
+  "hlthDbOk": "Çalışıyor",
+  "hlthDbMemory": "Açılamadı — veriler yalnızca bellekte tutuluyor ve uygulama kapanınca kaybolur",
+  "hlthState": "Durum",
+  "hlthLoop": "Algılama döngüsü",
+  "hlthTickRate": "Döngü hızı",
+  "hlthPipelineTime": "Hat işlem süresi (son döngü)",
+  "hlthSessionTime": "Oturum zamanı",
+  "hlthSensors": "Sensörler",
+  "hlthSensorTotal": "Tanımlı sensör",
+  "hlthSensorActive": "Etkin",
+  "hlthSensorStale": "Verisi gecikmiş",
+  "hlthSensorFault": "Arızalı",
+  "hlthSensorOther": "Kapalı veya bağlanıyor",
+  "hlthNoSession": "Oturum henüz ilerlemedi; sensör durumu bilinmiyor.",
+  "hlthFaultList": "Arızalı: {list}",
+  "@hlthFaultList": {
+    "placeholders": {
+      "list": {
+        "type": "String"
+      }
+    }
+  },
+  "hlthRecords": "Saklanan kayıtlar",
+  "hlthAlertCount": "Uyarı",
+  "hlthSessionCount": "Oturum",
+  "hlthFrameCount": "Sensör çerçevesi",
+  "hlthTestCount": "Test sonucu",
+  "hlthLogs": "Olay günlüğü",
+  "hlthNoLogs": "Günlük kaydı yok.",
+  "hlthClearLogs": "Günlüğü temizle",
+  "hlthRefresh": "Yenile",
   "moreComingPhase": "Bu ekran {phase}. aşamada eklenecek.",
   "@moreComingPhase": {
     "placeholders": {

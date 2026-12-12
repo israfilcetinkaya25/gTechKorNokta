@@ -1678,6 +1678,264 @@ class AppLocalizationsEn extends AppLocalizations {
       'It does not act on brakes, throttle or steering. A single phone camera cannot see every blind spot. Range from a monocular image is only an estimate. Simulation results do not represent real-world performance. Compliance with regulations such as UNECE R151/R159 has not been verified.';
 
   @override
+  String get tstNote =>
+      'Scenarios run headless; metrics are computed against the simulation\'s reference (ground truth) data. Results belong to synthetic data and do not represent real-world performance. Runs use the current (experimental) risk thresholds from settings.';
+
+  @override
+  String get tstRunAll => 'Run all';
+
+  @override
+  String get tstRunOne => 'Run scenario';
+
+  @override
+  String tstProgress(String done, String name, String total) {
+    return '$done / $total · $name';
+  }
+
+  @override
+  String get tstProfileOwn => 'Scenario\'s vehicle';
+
+  @override
+  String get tstProfileActive => 'Active profile';
+
+  @override
+  String get tstPassed => 'Passed';
+
+  @override
+  String get tstFailed => 'Failed';
+
+  @override
+  String get tstNoExpectation => 'No expectation';
+
+  @override
+  String get tstNotRun => 'Not run yet';
+
+  @override
+  String tstRunError(String error) {
+    return 'Could not run: $error';
+  }
+
+  @override
+  String tstBatchDone(String count) {
+    return '$count scenario(s) run';
+  }
+
+  @override
+  String get tstLastRun => 'Last run';
+
+  @override
+  String get tstProfile => 'Vehicle profile';
+
+  @override
+  String get tstPrecision => 'Precision';
+
+  @override
+  String get tstRecall => 'Recall';
+
+  @override
+  String get tstF1 => 'F1';
+
+  @override
+  String get tstCounts => 'True / false / missed';
+
+  @override
+  String get tstPositionMae => 'Position error (mean)';
+
+  @override
+  String get tstVelocityMae => 'Velocity error (mean)';
+
+  @override
+  String get tstFirstHazard => 'First hazard alert';
+
+  @override
+  String get tstReferenceHazard => 'Reference hazard time';
+
+  @override
+  String get tstAlertDelay => 'Alert delay';
+
+  @override
+  String get tstFalseAlarm => 'False alarm rate';
+
+  @override
+  String get tstIdSwitches => 'ID switches';
+
+  @override
+  String get tstMaxLevels => 'Highest levels';
+
+  @override
+  String get tstCompute => 'Compute time';
+
+  @override
+  String get tstSeed => 'Seed';
+
+  @override
+  String get tstFailExpectedHazard => 'Expected hazard alert was not raised';
+
+  @override
+  String get tstFailUnexpectedHazard => 'An unexpected hazard alert was raised';
+
+  @override
+  String get tstFailExpectedSide => 'No alert on the expected side';
+
+  @override
+  String get tstFailExpectedFault => 'Expected sensor fault was not reported';
+
+  @override
+  String get tstExportCsv => 'Export results as CSV';
+
+  @override
+  String get tstExportJson => 'Export results as JSON';
+
+  @override
+  String get tstClear => 'Delete test results';
+
+  @override
+  String get tstClearConfirm => 'All stored test results will be deleted.';
+
+  @override
+  String get statTestsTitle => 'Scenario tests';
+
+  @override
+  String get statNoTests =>
+      'No tests have been run yet. Metrics are computed only from scenarios run in the test center.';
+
+  @override
+  String get statOpenTests => 'Open test center';
+
+  @override
+  String statLatestNote(String cases, String runs) {
+    return 'Figures use the newest run of each scenario and vehicle pair ($cases cases; $runs stored runs in total).';
+  }
+
+  @override
+  String get statMeanPositionMae => 'Mean position error';
+
+  @override
+  String get statMeanVelocityMae => 'Mean velocity error';
+
+  @override
+  String get statMeanDelay => 'Mean alert delay';
+
+  @override
+  String get statMeanFalseAlarm => 'Mean false alarm rate';
+
+  @override
+  String get statPerScenario => 'Precision and recall per scenario';
+
+  @override
+  String get statAlertsTitle => 'Alert history';
+
+  @override
+  String get statLevel => 'Level';
+
+  @override
+  String get statTotal => 'Total';
+
+  @override
+  String get statNoAlerts => 'No alerts recorded.';
+
+  @override
+  String get statSessionsTitle => 'Sessions';
+
+  @override
+  String get statSessionCount => 'Sessions';
+
+  @override
+  String get statTotalDuration => 'Total duration';
+
+  @override
+  String get statRealOrHybrid => 'Real / hybrid';
+
+  @override
+  String get statSimulation => 'Simulation';
+
+  @override
+  String get statRealTitle => 'Real-data accuracy';
+
+  @override
+  String get statRealNote =>
+      'No verified reference exists for real sensor data, so precision, recall or success rate is not computed. Real-data figures on this screen are record counts only.';
+
+  @override
+  String get hlthDatabase => 'Database';
+
+  @override
+  String get hlthDbOk => 'Working';
+
+  @override
+  String get hlthDbMemory =>
+      'Could not be opened — data is kept in memory only and is lost when the app closes';
+
+  @override
+  String get hlthState => 'State';
+
+  @override
+  String get hlthLoop => 'Perception loop';
+
+  @override
+  String get hlthTickRate => 'Loop rate';
+
+  @override
+  String get hlthPipelineTime => 'Pipeline time (last cycle)';
+
+  @override
+  String get hlthSessionTime => 'Session time';
+
+  @override
+  String get hlthSensors => 'Sensors';
+
+  @override
+  String get hlthSensorTotal => 'Configured sensors';
+
+  @override
+  String get hlthSensorActive => 'Active';
+
+  @override
+  String get hlthSensorStale => 'Stale data';
+
+  @override
+  String get hlthSensorFault => 'Faulty';
+
+  @override
+  String get hlthSensorOther => 'Disabled or connecting';
+
+  @override
+  String get hlthNoSession =>
+      'The session has not advanced yet; sensor state is unknown.';
+
+  @override
+  String hlthFaultList(String list) {
+    return 'Faulty: $list';
+  }
+
+  @override
+  String get hlthRecords => 'Stored records';
+
+  @override
+  String get hlthAlertCount => 'Alerts';
+
+  @override
+  String get hlthSessionCount => 'Sessions';
+
+  @override
+  String get hlthFrameCount => 'Sensor frames';
+
+  @override
+  String get hlthTestCount => 'Test results';
+
+  @override
+  String get hlthLogs => 'Event log';
+
+  @override
+  String get hlthNoLogs => 'No log entries.';
+
+  @override
+  String get hlthClearLogs => 'Clear log';
+
+  @override
+  String get hlthRefresh => 'Refresh';
+
+  @override
   String moreComingPhase(String phase) {
     return 'This screen will be added in phase $phase.';
   }

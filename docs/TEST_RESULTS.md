@@ -7,12 +7,16 @@
 | Denetim | Komut | Sonuç |
 |---|---|---|
 | Statik analiz | `flutter analyze` | Sorun yok |
-| Birim + widget testleri | `flutter test` | 187 / 187 geçti |
+| Birim + widget testleri | `flutter test` | 200 / 200 geçti |
 | Senaryo koşusu | `dart run tools/run_scenarios.dart` | Beklentisi olan 19 senaryonun 19'u geçti |
 | Hata ayıklama APK'sı | `flutter build apk --debug` | Derlendi |
 | Emülatör denemesi | Pixel 6a AVD, elle | Açılış, ilk kurulum, panel, radar, simülasyon, profil ekranları çalıştı |
 
 **Aşama 10 testleri** (`test/app/replay_test.dart`): oynatma sağlayıcısının zamanlaması ve etiketleri, aynı kaydın iki kez oynatılmasında aynı risk çıktısı, oynatmada uyarıların geçmişe yazılmaması, CSV / JSON biçimi, Raporlar ekranı.
+
+**Aşama 11 testleri** (`test/app/test_center_test.dart`): istatistik özeti (yinelenen koşu, null ölçüt, gerçek/sentetik ayrımı), test merkezi denetleyicisi (koşu, etkin profil, hata, durdurma), yalıtkan ile satır içi koşunun eşitliği, test sonucu CSV / JSON biçimi, olay günlüğü, üç ekranın uçtan uca akışı.
+
+**Uygulama içi koşu (emülatör, 12.12.2026):** 20 senaryodan 19'u geçti, 1'i beklentisiz (özel senaryo şablonu); toplam doğru / yanlış / kaçan = 3694 / 178 / 355, kesinlik 0,95, duyarlılık 0,91. Bu değerler **sentetiktir**.
 
 **Yapılmayanlar:** fiziksel cihaz denemesi, ses / titreşim / konuşma çıkışının duyularak doğrulanması, sürüm APK'sı, CI koşusu.
 

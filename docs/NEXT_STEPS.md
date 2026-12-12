@@ -49,7 +49,9 @@ Kalan doğrulama: gerçek cihazda hız ve yatay tutuş; gerçek trafik görünt�
 4. CSV / JSON dışa aktarma (uyarılar, oturum özeti, çerçeveler). Dosya paylaşımı için paket seçimi önce doğrulanır.
 5. Aynı kayıt iki kez oynatıldığında aynı risk çıktısı (tekrarlanabilirlik testi).
 
-## Aşama 11 — Test ve istatistik merkezi, sistem sağlığı (sıradaki)
+## Aşama 11 — Test ve istatistik merkezi, sistem sağlığı (tamamlandı)
+
+Özgün plan:
 
 1. Test merkezi ekranı: senaryolar uygulama içinden arayüzsüz koşulur (tek veya toplu); sonuç `test_results` tablosuna yazılır.
 2. Ölçütler (kesinlik, duyarlılık, konum/hız hatası, uyarı gecikmesi) yalnızca simülasyonun referans verisinden hesaplanır ve SENTETİK etiketiyle gösterilir; referansı olmayan oturum için ölçüt gösterilmez.
@@ -57,7 +59,17 @@ Kalan doğrulama: gerçek cihazda hız ve yatay tutuş; gerçek trafik görünt�
 4. Sistem sağlığı ekranı: sensör durumu, döngü süresi, kare hızı, veri tabanı boyutu, kayıt sayıları, günlükler.
 5. Test sonuçlarının CSV / JSON dışa aktarması.
 
+## Aşama 12 — Kalibrasyon ve sensör yerleşim düzenleyicisi (sıradaki)
+
+1. Sensör yerleşim düzenleyicisi: profilin sensörleri araç çizimi üzerinde eklenir, taşınır, döndürülür, silinir; görüş açısı ve menzil düzenlenir; değişiklik kullanıcı profiline kaydedilir (hazır profil önce kopyalanır).
+2. Kalibrasyon merkezi: telefonun montaj açısı (araç dururken yer çekimi vektöründen eğim; düz sürüşte ivme yönünden sapma — yapılamıyorsa "tahmini"), jiroskop sıfır kayması, kameranın konumu / bakış yönü / görüş açısı.
+3. `CalibrationProfile` kaydedilir; kalibre edilmemiş değerler arayüzde "kalibre edilmedi" etiketiyle kalır, varsayım sayı uydurulmaz.
+4. Kamera geometrisi kalibrasyondan okunur (KNOWN_ISSUES #10d).
+
 ## Küçük işler (herhangi bir zamanda)
+
+- Test sonucunda kullanılan risk eşiklerinin saklanması (KNOWN_ISSUES #14d).
+- Kamera ve telefon sensörü hatalarının olay günlüğüne yazılması (#14f).
 
 - Oynatmada ileri/geri sarma (KNOWN_ISSUES #10).
 - Profil dışa aktarmasının dosya paylaşımıyla yapılması (#15).

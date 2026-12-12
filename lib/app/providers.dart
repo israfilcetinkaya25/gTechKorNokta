@@ -145,6 +145,24 @@ class AppServices {
   final String? databaseError;
 }
 
+/// Olay günlüğü. Kayıtlar tanılama içindir; dile bağlı olmayan kısa teknik
+/// iletiler yazılır (`anahtar=değer`). Günlük yazılamaması uygulamayı
+/// etkilemez.
+extension AppLogging on AppServices {
+  void log(String tag, String message, {String level = 'info'}) {
+    logs
+        .add(
+          LogEntry(
+            time: DateTime.now(),
+            level: level,
+            tag: tag,
+            message: message,
+          ),
+        )
+        .then((_) {}, onError: (Object _) {});
+  }
+}
+
 /// Açılışta `ProviderScope` içinde gerçek servislerle değiştirilir.
 final appServicesProvider = Provider<AppServices>(
   (ref) => throw StateError('appServicesProvider override edilmedi'),
@@ -290,6 +308,24 @@ class SessionListRevision extends Notifier<int> {
 final sessionListRevisionProvider = NotifierProvider<SessionListRevision, int>(
   SessionListRevision.new,
 );
+
+/// Saklanan test sonuçları değiştiğinde artırılır.
+class TestResultsRevision extends Notifier<int> {
+  @override
+  int build() => 0;
+
+  void bump() => state++;
+}
+
+final testResultsRevisionProvider = NotifierProvider<TestResultsRevision, int>(
+  TestResultsRevision.new,
+);
+
+/// Saklanan test sonuçları (en yeni başta).
+final testResultsProvider = FutureProvider<List<TestResult>>((ref) {
+  ref.watch(testResultsRevisionProvider);
+  return ref.read(appServicesProvider).sessions.getTestResults(limit: 2000);
+});
 
 final sessionListProvider = FutureProvider<List<SimulationSession>>((ref) {
   ref.watch(sessionListRevisionProvider);

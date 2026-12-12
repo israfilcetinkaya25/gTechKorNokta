@@ -1676,6 +1676,264 @@ class AppLocalizationsTr extends AppLocalizations {
       'Fren, gaz veya direksiyona müdahale etmez. Tek bir telefon kamerası bütün kör noktaları göremez. Monoküler görüntüden mesafe yalnızca tahmin edilir. Simülasyon sonuçları gerçek dünya performansını temsil etmez. UNECE R151/R159 gibi düzenlemelere uygunluk doğrulanmamıştır.';
 
   @override
+  String get tstNote =>
+      'Senaryolar arayüzsüz koşulur; ölçütler simülasyonun referans (gerçek durum) verisine karşı hesaplanır. Sonuçlar sentetik veriye aittir ve gerçek dünya başarımını göstermez. Koşular ayarlardaki güncel (deneysel) risk eşikleriyle yapılır.';
+
+  @override
+  String get tstRunAll => 'Tümünü koş';
+
+  @override
+  String get tstRunOne => 'Senaryoyu koş';
+
+  @override
+  String tstProgress(String done, String name, String total) {
+    return '$done / $total · $name';
+  }
+
+  @override
+  String get tstProfileOwn => 'Senaryonun aracı';
+
+  @override
+  String get tstProfileActive => 'Etkin profil';
+
+  @override
+  String get tstPassed => 'Geçti';
+
+  @override
+  String get tstFailed => 'Kaldı';
+
+  @override
+  String get tstNoExpectation => 'Beklenti yok';
+
+  @override
+  String get tstNotRun => 'Henüz koşulmadı';
+
+  @override
+  String tstRunError(String error) {
+    return 'Koşulamadı: $error';
+  }
+
+  @override
+  String tstBatchDone(String count) {
+    return '$count senaryo koşuldu';
+  }
+
+  @override
+  String get tstLastRun => 'Son koşu';
+
+  @override
+  String get tstProfile => 'Araç profili';
+
+  @override
+  String get tstPrecision => 'Kesinlik';
+
+  @override
+  String get tstRecall => 'Duyarlılık';
+
+  @override
+  String get tstF1 => 'F1';
+
+  @override
+  String get tstCounts => 'Doğru / yanlış / kaçan';
+
+  @override
+  String get tstPositionMae => 'Konum hatası (ortalama)';
+
+  @override
+  String get tstVelocityMae => 'Hız hatası (ortalama)';
+
+  @override
+  String get tstFirstHazard => 'İlk tehlike uyarısı';
+
+  @override
+  String get tstReferenceHazard => 'Referans tehlike anı';
+
+  @override
+  String get tstAlertDelay => 'Uyarı gecikmesi';
+
+  @override
+  String get tstFalseAlarm => 'Yanlış alarm oranı';
+
+  @override
+  String get tstIdSwitches => 'Kimlik değişimi';
+
+  @override
+  String get tstMaxLevels => 'En yüksek seviyeler';
+
+  @override
+  String get tstCompute => 'İşlem süresi';
+
+  @override
+  String get tstSeed => 'Tohum';
+
+  @override
+  String get tstFailExpectedHazard => 'Beklenen tehlike uyarısı verilmedi';
+
+  @override
+  String get tstFailUnexpectedHazard => 'Beklenmeyen tehlike uyarısı verildi';
+
+  @override
+  String get tstFailExpectedSide => 'Beklenen tarafta uyarı verilmedi';
+
+  @override
+  String get tstFailExpectedFault => 'Beklenen sensör arızası bildirilmedi';
+
+  @override
+  String get tstExportCsv => 'Sonuçları CSV dışa aktar';
+
+  @override
+  String get tstExportJson => 'Sonuçları JSON dışa aktar';
+
+  @override
+  String get tstClear => 'Test sonuçlarını sil';
+
+  @override
+  String get tstClearConfirm => 'Saklanan bütün test sonuçları silinecek.';
+
+  @override
+  String get statTestsTitle => 'Senaryo testleri';
+
+  @override
+  String get statNoTests =>
+      'Henüz test koşulmadı. Ölçütler yalnızca test merkezinde koşulan senaryolardan hesaplanır.';
+
+  @override
+  String get statOpenTests => 'Test merkezini aç';
+
+  @override
+  String statLatestNote(String cases, String runs) {
+    return 'Sayılar, her senaryo ve araç çifti için en yeni koşudan hesaplanır ($cases durum; saklanan toplam $runs koşu).';
+  }
+
+  @override
+  String get statMeanPositionMae => 'Ortalama konum hatası';
+
+  @override
+  String get statMeanVelocityMae => 'Ortalama hız hatası';
+
+  @override
+  String get statMeanDelay => 'Ortalama uyarı gecikmesi';
+
+  @override
+  String get statMeanFalseAlarm => 'Ortalama yanlış alarm oranı';
+
+  @override
+  String get statPerScenario => 'Senaryo başına kesinlik ve duyarlılık';
+
+  @override
+  String get statAlertsTitle => 'Uyarı geçmişi';
+
+  @override
+  String get statLevel => 'Seviye';
+
+  @override
+  String get statTotal => 'Toplam';
+
+  @override
+  String get statNoAlerts => 'Uyarı kaydı yok.';
+
+  @override
+  String get statSessionsTitle => 'Oturumlar';
+
+  @override
+  String get statSessionCount => 'Oturum sayısı';
+
+  @override
+  String get statTotalDuration => 'Toplam süre';
+
+  @override
+  String get statRealOrHybrid => 'Gerçek / hibrit';
+
+  @override
+  String get statSimulation => 'Simülasyon';
+
+  @override
+  String get statRealTitle => 'Gerçek veri doğruluğu';
+
+  @override
+  String get statRealNote =>
+      'Gerçek sensör verisi için doğrulanmış referans bulunmadığından kesinlik, duyarlılık veya başarı oranı hesaplanmaz. Bu ekrandaki gerçek veri sayıları yalnızca kayıt sayımıdır.';
+
+  @override
+  String get hlthDatabase => 'Veri tabanı';
+
+  @override
+  String get hlthDbOk => 'Çalışıyor';
+
+  @override
+  String get hlthDbMemory =>
+      'Açılamadı — veriler yalnızca bellekte tutuluyor ve uygulama kapanınca kaybolur';
+
+  @override
+  String get hlthState => 'Durum';
+
+  @override
+  String get hlthLoop => 'Algılama döngüsü';
+
+  @override
+  String get hlthTickRate => 'Döngü hızı';
+
+  @override
+  String get hlthPipelineTime => 'Hat işlem süresi (son döngü)';
+
+  @override
+  String get hlthSessionTime => 'Oturum zamanı';
+
+  @override
+  String get hlthSensors => 'Sensörler';
+
+  @override
+  String get hlthSensorTotal => 'Tanımlı sensör';
+
+  @override
+  String get hlthSensorActive => 'Etkin';
+
+  @override
+  String get hlthSensorStale => 'Verisi gecikmiş';
+
+  @override
+  String get hlthSensorFault => 'Arızalı';
+
+  @override
+  String get hlthSensorOther => 'Kapalı veya bağlanıyor';
+
+  @override
+  String get hlthNoSession =>
+      'Oturum henüz ilerlemedi; sensör durumu bilinmiyor.';
+
+  @override
+  String hlthFaultList(String list) {
+    return 'Arızalı: $list';
+  }
+
+  @override
+  String get hlthRecords => 'Saklanan kayıtlar';
+
+  @override
+  String get hlthAlertCount => 'Uyarı';
+
+  @override
+  String get hlthSessionCount => 'Oturum';
+
+  @override
+  String get hlthFrameCount => 'Sensör çerçevesi';
+
+  @override
+  String get hlthTestCount => 'Test sonucu';
+
+  @override
+  String get hlthLogs => 'Olay günlüğü';
+
+  @override
+  String get hlthNoLogs => 'Günlük kaydı yok.';
+
+  @override
+  String get hlthClearLogs => 'Günlüğü temizle';
+
+  @override
+  String get hlthRefresh => 'Yenile';
+
+  @override
   String moreComingPhase(String phase) {
     return 'Bu ekran $phase. aşamada eklenecek.';
   }

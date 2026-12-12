@@ -209,6 +209,92 @@ abstract final class SessionExport {
     return _csv(header, rows());
   }
 
+  /// Senaryo test sonuçları. Bütün ölçütler simülasyonun referans verisine
+  /// karşı hesaplanmıştır; `data` sütunu bunu her satırda belirtir.
+  static String testResultsCsv(Iterable<TestResult> results) => _csv(
+    const [
+      'result_id',
+      'time_utc',
+      'data',
+      'scenario_id',
+      'profile_id',
+      'vehicle_type',
+      'mode',
+      'passed',
+      'failure_reasons',
+      'true_positives',
+      'false_positives',
+      'false_negatives',
+      'precision',
+      'recall',
+      'f1',
+      'position_mae_m',
+      'position_rmse_m',
+      'velocity_mae_mps',
+      'first_hazard_time_s',
+      'reference_hazard_time_s',
+      'alert_delay_s',
+      'false_alarm_rate',
+      'id_switches',
+      'alert_count',
+      'frame_count',
+      'seed',
+      'duration_s',
+      'compute_ms',
+    ],
+    [
+      for (final r in results)
+        [
+          r.id,
+          _iso(r.time),
+          r.synthetic ? 'synthetic' : 'real',
+          r.scenarioId,
+          r.profileId,
+          r.vehicleType.name,
+          r.mode.name,
+          r.passed,
+          ((r.metrics['failureReasons'] as List?) ?? const []).join(' '),
+          r.metrics['truePositives'],
+          r.metrics['falsePositives'],
+          r.metrics['falseNegatives'],
+          r.metric('precision'),
+          r.metric('recall'),
+          r.metric('f1'),
+          r.metric('positionMae'),
+          r.metric('positionRmse'),
+          r.metric('velocityMae'),
+          r.metric('firstHazardTime'),
+          r.metric('referenceHazardTime'),
+          r.metric('alertDelay'),
+          r.metric('falseAlarmRate'),
+          r.metrics['idSwitches'],
+          r.metrics['alertCount'],
+          r.metrics['frameCount'],
+          r.metrics['seed'],
+          r.metric('duration'),
+          r.metric('computeMicros') == null
+              ? null
+              : r.metric('computeMicros')! / 1000,
+        ],
+    ],
+  );
+
+  static String testResultsJson(
+    List<TestResult> results, {
+    required DateTime exportedAt,
+    required String appVersion,
+  }) => const JsonEncoder.withIndent(' ').convert({
+    'format': 'gtech-test-results',
+    'schemaVersion': schemaVersion,
+    'exportedAtUtc': _iso(exportedAt),
+    'appVersion': appVersion,
+    'units': 'SI (m, s, m/s, rad)',
+    'notice':
+        'Metrics are computed against simulation ground truth (synthetic '
+        'data). They do not represent real-world performance.',
+    'results': [for (final r in results) r.toJson()],
+  });
+
   /// Bir oturumun tamamı (özet, uyarılar, isteğe bağlı çerçeveler) tek JSON
   /// belgesinde.
   static String sessionJson(

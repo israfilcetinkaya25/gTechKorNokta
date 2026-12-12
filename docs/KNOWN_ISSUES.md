@@ -24,7 +24,7 @@
 | 10l | Kayıtta kamera algılamaları saklanır, görüntü saklanmaz | Oynatmada kamera önizlemesi yoktur | Tasarım gereği (gizlilik) |
 | 10d | Kameranın konumu ve görüş açısı varsayımdır | Kamera her zaman "arkada, ortada, geriye bakıyor" kabul edilir; yön ve mesafe tahminleri gerçek montajla uyuşmayabilir | Aşama 12 (kalibrasyon) |
 | 10e | Kamera mesafesi kaba tahmindir | Nesnenin gerçek boyu tipik değerden farklıysa hata büyür; kesilmiş nesnede tahmin yoktur | Kalıcı sınırlama; arayüzde "tahmin" etiketli |
-| 10f | Modelin doğruluğu bu uygulamada ölçülmedi | Yanlış veya kaçan algılama oranı bilinmiyor; gece, yağmur, ters ışık denenmedi | Referans veriyle ölçüm (Aşama 11) |
+| 10f | Modelin doğruluğu bu uygulamada ölçülmedi | Yanlış veya kaçan algılama oranı bilinmiyor; gece, yağmur, ters ışık denenmedi | Açık — etiketli gerçek görüntü verisi gerekir (test merkezi yalnızca simülasyon referansıyla ölçer) |
 | 10g | Kamera yalnızca tek yöne bakar | Tek telefon kamerası bütün kör noktaları göremez | Kalıcı sınırlama |
 | 10h | Telefon yatay tutulduğunda görüntü dönüşü cihazda denenmedi | Dönüş hesabı birim testlidir ama yatay konum yalnızca kodla doğrulandı | Fiziksel cihaz denemesi |
 | 10i | Hata ayıklama (debug) APK'sı büyük (≈ 240 MB) ve INTERNET izni içerir | Flutter'ın hata ayıklama derlemesine özgüdür; sürüm derlemesinde INTERNET izni yoktur | Aşama 15 (sürüm APK'sı) |
@@ -34,9 +34,13 @@
 | 11 | Senaryo adları ve açıklamaları yalnızca Türkçe | İngilizce arayüzde senaryo metinleri Türkçe kalır | Açık |
 | 12 | Sensör yerleşimi arayüzden düzenlenemiyor | Yerleşim geometriden otomatik türetilir | Aşama 12 |
 | 13 | Dışa aktarılan dosyanın paylaşım hedefine ulaşması ve tablo programında açılması denenmedi | Emülatörde yalnızca dosyanın yazıldığı ve paylaşım sayfasının açıldığı görüldü | Fiziksel cihaz denemesi |
-| 14 | Test merkezi, istatistik, kalibrasyon, sensör yerleşimi, sistem sağlığı, montaj rehberi ekranları yok | "Diğer" menüsünde aşama numarasıyla devre dışı gösterilir | Aşama 11–13 |
+| 14 | Kalibrasyon, sensör yerleşimi, montaj rehberi ekranları yok | "Diğer" menüsünde aşama numarasıyla devre dışı gösterilir | Aşama 12–13 |
+| 14c | Test merkezinin ölçütleri yalnızca simülasyona aittir | Sanal sensör modellerine karşı ölçülür; gerçek sensör başarımını göstermez. Gerçek veri için doğruluk ölçütü yoktur | Kalıcı uyarı; arayüzde SENTETİK etiketli |
+| 14d | Uygulama içi test, ayarlardaki risk eşikleriyle koşar | Eşikler değiştirilmişse sonuçlar `docs/TEST_RESULTS.md` tablosundan farklı olabilir; sonuçta hangi eşiklerin kullanıldığı saklanmaz | Açık — küçük |
+| 14e | Toplu koşu, çalışan senaryo bitmeden durdurulamaz | "Durdur" o anki senaryodan sonra etkili olur | Tasarım gereği |
+| 14f | Olay günlüğünde kamera ve telefon sensörü hataları yok | Günlük yalnızca oturum, sensör arızası geçişi ve test koşularını tutar | Açık — küçük |
 | 14a | Sağ arkadaki hedefin takibinde sol yan kamera da "katkı veren sensör" olarak göründü (varsayılan senaryo, 6. saniye) | Sanal kameranın aracın kendi gövdesinin arkasını görmesi veya yön eşleştirmesi kaynaklı olabilir; **nedeni incelenmedi** | Açık — incelenecek |
-| 14b | Analiz ekranları anlık değerleri gösterir; geçmiş grafiği yok | Zaman içindeki değişim izlenemez | Aşama 11 (istatistik) |
+| 14b | Analiz ekranları anlık değerleri gösterir; geçmiş grafiği yok | Zaman içindeki değişim izlenemez (çerçeve CSV dışa aktarmasıyla dışarıda incelenebilir) | Açık |
 | 15 | Profil dışa aktarma panoya kopyalama ile yapılıyor | Profil için dosya paylaşımı yok (oturum ve uyarı dışa aktarması dosya ile yapılır) | Açık — küçük |
 | 16 | Elle sürüşte hedef hız üst sınırı 90 km/h | — | Tasarım gereği |
 

@@ -1,5 +1,20 @@
 # Değişiklik Günlüğü
 
+## [0.6.0] — 12.12.2026 — Test merkezi, istatistik, sistem sağlığı (Aşama 11)
+
+### Eklendi
+
+- Test ve doğrulama merkezi: senaryolar uygulama içinden ayrı yalıtkanda koşulur (tek / toplu, durdurulabilir; senaryonun aracı veya etkin profil); sonuçlar saklanır.
+- İstatistik ekranı: test özeti, senaryo başına kesinlik / duyarlılık, uyarı ve oturum sayımları (gerçek ve sentetik ayrı).
+- Sistem sağlığı ekranı: veri tabanı, algılama döngüsü, sensör durumu, kayıt sayıları, olay günlüğü.
+- Olay günlüğü: oturum başlangıç / bitişi, sensör arızası geçişleri, test koşuları.
+- Test sonuçları için CSV / JSON dışa aktarma.
+- 13 yeni test (toplam 200).
+
+### Değişti
+
+- Paneldeki "Sistem sağlığı" kutusu sistem sağlığı ekranını açar.
+
 ## [0.5.0] — 12.12.2026 — Kayıt, oynatma ve dışa aktarma (Aşama 10)
 
 ### Eklendi

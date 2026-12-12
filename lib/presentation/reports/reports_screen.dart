@@ -8,6 +8,7 @@ import '../../app/session_controller.dart';
 import '../../domain/algorithms/session_export.dart';
 import '../../domain/models/app_models.dart';
 import '../../domain/models/enums.dart';
+import '../common/export_ui.dart';
 import '../common/mode_widgets.dart';
 import '../common/widgets.dart';
 import '../more/settings_screen.dart' show AboutScreen;
@@ -16,44 +17,6 @@ import '../more/settings_screen.dart' show AboutScreen;
 /// aktarma.
 class ReportsScreen extends ConsumerWidget {
   const ReportsScreen({super.key});
-
-  static String _size(int bytes) => bytes < 1024
-      ? '$bytes B'
-      : bytes < 1024 * 1024
-      ? '${(bytes / 1024).toStringAsFixed(1)} kB'
-      : '${(bytes / (1024 * 1024)).toStringAsFixed(1)} MB';
-
-  static String _stamp(DateTime t) {
-    String two(int v) => v.toString().padLeft(2, '0');
-    return '${t.year}${two(t.month)}${two(t.day)}_'
-        '${two(t.hour)}${two(t.minute)}${two(t.second)}';
-  }
-
-  /// İçeriği üretir, dışa aktarır ve sonucu kullanıcıya bildirir.
-  static Future<void> _export(
-    BuildContext context,
-    WidgetRef ref, {
-    required String fileName,
-    required String mimeType,
-    required Future<String> Function() build,
-  }) async {
-    final l = context.l10n;
-    try {
-      final file = await ref
-          .read(appServicesProvider)
-          .exporter
-          .export(
-            fileName: fileName,
-            content: await build(),
-            mimeType: mimeType,
-          );
-      if (context.mounted) {
-        showSnack(context, l.repExported(file.name, _size(file.bytes)));
-      }
-    } catch (e) {
-      if (context.mounted) showSnack(context, l.repExportFailed('$e'));
-    }
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -71,9 +34,9 @@ class ReportsScreen extends ConsumerWidget {
           PopupMenuButton<int>(
             key: const ValueKey('reports_menu'),
             onSelected: (v) {
-              final stamp = _stamp(DateTime.now());
+              final stamp = exportStamp(DateTime.now());
               if (v == 0) {
-                _export(
+                runExport(
                   context,
                   ref,
                   fileName: 'gtech_sessions_$stamp.csv',
@@ -83,7 +46,7 @@ class ReportsScreen extends ConsumerWidget {
                   ),
                 );
               } else {
-                _export(
+                runExport(
                   context,
                   ref,
                   fileName: 'gtech_alerts_$stamp.csv',
@@ -150,7 +113,7 @@ class _SessionCard extends ConsumerWidget {
     final theme = Theme.of(context);
     final services = ref.read(appServicesProvider);
     final playable = s.recorded && s.frameCount > 0;
-    final stamp = ReportsScreen._stamp(s.startedAt);
+    final stamp = exportStamp(s.startedAt);
 
     Future<void> play() async {
       final ok = await ref.read(sessionProvider.notifier).loadReplay(s.id);
@@ -195,7 +158,7 @@ class _SessionCard extends ConsumerWidget {
                   onSelected: (v) {
                     switch (v) {
                       case 0:
-                        ReportsScreen._export(
+                        runExport(
                           context,
                           ref,
                           fileName: 'gtech_session_$stamp.json',
@@ -214,7 +177,7 @@ class _SessionCard extends ConsumerWidget {
                           ),
                         );
                       case 1:
-                        ReportsScreen._export(
+                        runExport(
                           context,
                           ref,
                           fileName: 'gtech_frames_$stamp.csv',
@@ -224,7 +187,7 @@ class _SessionCard extends ConsumerWidget {
                           ),
                         );
                       case 2:
-                        ReportsScreen._export(
+                        runExport(
                           context,
                           ref,
                           fileName: 'gtech_alerts_$stamp.csv',

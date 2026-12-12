@@ -3158,6 +3158,492 @@ abstract class AppLocalizations {
   /// **'Fren, gaz veya direksiyona müdahale etmez. Tek bir telefon kamerası bütün kör noktaları göremez. Monoküler görüntüden mesafe yalnızca tahmin edilir. Simülasyon sonuçları gerçek dünya performansını temsil etmez. UNECE R151/R159 gibi düzenlemelere uygunluk doğrulanmamıştır.'**
   String get aboutLimitationsBody;
 
+  /// No description provided for @tstNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryolar arayüzsüz koşulur; ölçütler simülasyonun referans (gerçek durum) verisine karşı hesaplanır. Sonuçlar sentetik veriye aittir ve gerçek dünya başarımını göstermez. Koşular ayarlardaki güncel (deneysel) risk eşikleriyle yapılır.'**
+  String get tstNote;
+
+  /// No description provided for @tstRunAll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tümünü koş'**
+  String get tstRunAll;
+
+  /// No description provided for @tstRunOne.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryoyu koş'**
+  String get tstRunOne;
+
+  /// No description provided for @tstProgress.
+  ///
+  /// In tr, this message translates to:
+  /// **'{done} / {total} · {name}'**
+  String tstProgress(String done, String name, String total);
+
+  /// No description provided for @tstProfileOwn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryonun aracı'**
+  String get tstProfileOwn;
+
+  /// No description provided for @tstProfileActive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etkin profil'**
+  String get tstProfileActive;
+
+  /// No description provided for @tstPassed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Geçti'**
+  String get tstPassed;
+
+  /// No description provided for @tstFailed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaldı'**
+  String get tstFailed;
+
+  /// No description provided for @tstNoExpectation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklenti yok'**
+  String get tstNoExpectation;
+
+  /// No description provided for @tstNotRun.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz koşulmadı'**
+  String get tstNotRun;
+
+  /// No description provided for @tstRunError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Koşulamadı: {error}'**
+  String tstRunError(String error);
+
+  /// No description provided for @tstBatchDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} senaryo koşuldu'**
+  String tstBatchDone(String count);
+
+  /// No description provided for @tstLastRun.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son koşu'**
+  String get tstLastRun;
+
+  /// No description provided for @tstProfile.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç profili'**
+  String get tstProfile;
+
+  /// No description provided for @tstPrecision.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kesinlik'**
+  String get tstPrecision;
+
+  /// No description provided for @tstRecall.
+  ///
+  /// In tr, this message translates to:
+  /// **'Duyarlılık'**
+  String get tstRecall;
+
+  /// No description provided for @tstF1.
+  ///
+  /// In tr, this message translates to:
+  /// **'F1'**
+  String get tstF1;
+
+  /// No description provided for @tstCounts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğru / yanlış / kaçan'**
+  String get tstCounts;
+
+  /// No description provided for @tstPositionMae.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum hatası (ortalama)'**
+  String get tstPositionMae;
+
+  /// No description provided for @tstVelocityMae.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız hatası (ortalama)'**
+  String get tstVelocityMae;
+
+  /// No description provided for @tstFirstHazard.
+  ///
+  /// In tr, this message translates to:
+  /// **'İlk tehlike uyarısı'**
+  String get tstFirstHazard;
+
+  /// No description provided for @tstReferenceHazard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Referans tehlike anı'**
+  String get tstReferenceHazard;
+
+  /// No description provided for @tstAlertDelay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarı gecikmesi'**
+  String get tstAlertDelay;
+
+  /// No description provided for @tstFalseAlarm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanlış alarm oranı'**
+  String get tstFalseAlarm;
+
+  /// No description provided for @tstIdSwitches.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kimlik değişimi'**
+  String get tstIdSwitches;
+
+  /// No description provided for @tstMaxLevels.
+  ///
+  /// In tr, this message translates to:
+  /// **'En yüksek seviyeler'**
+  String get tstMaxLevels;
+
+  /// No description provided for @tstCompute.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlem süresi'**
+  String get tstCompute;
+
+  /// No description provided for @tstSeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tohum'**
+  String get tstSeed;
+
+  /// No description provided for @tstFailExpectedHazard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklenen tehlike uyarısı verilmedi'**
+  String get tstFailExpectedHazard;
+
+  /// No description provided for @tstFailUnexpectedHazard.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklenmeyen tehlike uyarısı verildi'**
+  String get tstFailUnexpectedHazard;
+
+  /// No description provided for @tstFailExpectedSide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklenen tarafta uyarı verilmedi'**
+  String get tstFailExpectedSide;
+
+  /// No description provided for @tstFailExpectedFault.
+  ///
+  /// In tr, this message translates to:
+  /// **'Beklenen sensör arızası bildirilmedi'**
+  String get tstFailExpectedFault;
+
+  /// No description provided for @tstExportCsv.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuçları CSV dışa aktar'**
+  String get tstExportCsv;
+
+  /// No description provided for @tstExportJson.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sonuçları JSON dışa aktar'**
+  String get tstExportJson;
+
+  /// No description provided for @tstClear.
+  ///
+  /// In tr, this message translates to:
+  /// **'Test sonuçlarını sil'**
+  String get tstClear;
+
+  /// No description provided for @tstClearConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saklanan bütün test sonuçları silinecek.'**
+  String get tstClearConfirm;
+
+  /// No description provided for @statTestsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo testleri'**
+  String get statTestsTitle;
+
+  /// No description provided for @statNoTests.
+  ///
+  /// In tr, this message translates to:
+  /// **'Henüz test koşulmadı. Ölçütler yalnızca test merkezinde koşulan senaryolardan hesaplanır.'**
+  String get statNoTests;
+
+  /// No description provided for @statOpenTests.
+  ///
+  /// In tr, this message translates to:
+  /// **'Test merkezini aç'**
+  String get statOpenTests;
+
+  /// No description provided for @statLatestNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sayılar, her senaryo ve araç çifti için en yeni koşudan hesaplanır ({cases} durum; saklanan toplam {runs} koşu).'**
+  String statLatestNote(String cases, String runs);
+
+  /// No description provided for @statMeanPositionMae.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortalama konum hatası'**
+  String get statMeanPositionMae;
+
+  /// No description provided for @statMeanVelocityMae.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortalama hız hatası'**
+  String get statMeanVelocityMae;
+
+  /// No description provided for @statMeanDelay.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortalama uyarı gecikmesi'**
+  String get statMeanDelay;
+
+  /// No description provided for @statMeanFalseAlarm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ortalama yanlış alarm oranı'**
+  String get statMeanFalseAlarm;
+
+  /// No description provided for @statPerScenario.
+  ///
+  /// In tr, this message translates to:
+  /// **'Senaryo başına kesinlik ve duyarlılık'**
+  String get statPerScenario;
+
+  /// No description provided for @statAlertsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarı geçmişi'**
+  String get statAlertsTitle;
+
+  /// No description provided for @statLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Seviye'**
+  String get statLevel;
+
+  /// No description provided for @statTotal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam'**
+  String get statTotal;
+
+  /// No description provided for @statNoAlerts.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarı kaydı yok.'**
+  String get statNoAlerts;
+
+  /// No description provided for @statSessionsTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturumlar'**
+  String get statSessionsTitle;
+
+  /// No description provided for @statSessionCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum sayısı'**
+  String get statSessionCount;
+
+  /// No description provided for @statTotalDuration.
+  ///
+  /// In tr, this message translates to:
+  /// **'Toplam süre'**
+  String get statTotalDuration;
+
+  /// No description provided for @statRealOrHybrid.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek / hibrit'**
+  String get statRealOrHybrid;
+
+  /// No description provided for @statSimulation.
+  ///
+  /// In tr, this message translates to:
+  /// **'Simülasyon'**
+  String get statSimulation;
+
+  /// No description provided for @statRealTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek veri doğruluğu'**
+  String get statRealTitle;
+
+  /// No description provided for @statRealNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Gerçek sensör verisi için doğrulanmış referans bulunmadığından kesinlik, duyarlılık veya başarı oranı hesaplanmaz. Bu ekrandaki gerçek veri sayıları yalnızca kayıt sayımıdır.'**
+  String get statRealNote;
+
+  /// No description provided for @hlthDatabase.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri tabanı'**
+  String get hlthDatabase;
+
+  /// No description provided for @hlthDbOk.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çalışıyor'**
+  String get hlthDbOk;
+
+  /// No description provided for @hlthDbMemory.
+  ///
+  /// In tr, this message translates to:
+  /// **'Açılamadı — veriler yalnızca bellekte tutuluyor ve uygulama kapanınca kaybolur'**
+  String get hlthDbMemory;
+
+  /// No description provided for @hlthState.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durum'**
+  String get hlthState;
+
+  /// No description provided for @hlthLoop.
+  ///
+  /// In tr, this message translates to:
+  /// **'Algılama döngüsü'**
+  String get hlthLoop;
+
+  /// No description provided for @hlthTickRate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Döngü hızı'**
+  String get hlthTickRate;
+
+  /// No description provided for @hlthPipelineTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hat işlem süresi (son döngü)'**
+  String get hlthPipelineTime;
+
+  /// No description provided for @hlthSessionTime.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum zamanı'**
+  String get hlthSessionTime;
+
+  /// No description provided for @hlthSensors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensörler'**
+  String get hlthSensors;
+
+  /// No description provided for @hlthSensorTotal.
+  ///
+  /// In tr, this message translates to:
+  /// **'Tanımlı sensör'**
+  String get hlthSensorTotal;
+
+  /// No description provided for @hlthSensorActive.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etkin'**
+  String get hlthSensorActive;
+
+  /// No description provided for @hlthSensorStale.
+  ///
+  /// In tr, this message translates to:
+  /// **'Verisi gecikmiş'**
+  String get hlthSensorStale;
+
+  /// No description provided for @hlthSensorFault.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arızalı'**
+  String get hlthSensorFault;
+
+  /// No description provided for @hlthSensorOther.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kapalı veya bağlanıyor'**
+  String get hlthSensorOther;
+
+  /// No description provided for @hlthNoSession.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum henüz ilerlemedi; sensör durumu bilinmiyor.'**
+  String get hlthNoSession;
+
+  /// No description provided for @hlthFaultList.
+  ///
+  /// In tr, this message translates to:
+  /// **'Arızalı: {list}'**
+  String hlthFaultList(String list);
+
+  /// No description provided for @hlthRecords.
+  ///
+  /// In tr, this message translates to:
+  /// **'Saklanan kayıtlar'**
+  String get hlthRecords;
+
+  /// No description provided for @hlthAlertCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Uyarı'**
+  String get hlthAlertCount;
+
+  /// No description provided for @hlthSessionCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum'**
+  String get hlthSessionCount;
+
+  /// No description provided for @hlthFrameCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör çerçevesi'**
+  String get hlthFrameCount;
+
+  /// No description provided for @hlthTestCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Test sonucu'**
+  String get hlthTestCount;
+
+  /// No description provided for @hlthLogs.
+  ///
+  /// In tr, this message translates to:
+  /// **'Olay günlüğü'**
+  String get hlthLogs;
+
+  /// No description provided for @hlthNoLogs.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlük kaydı yok.'**
+  String get hlthNoLogs;
+
+  /// No description provided for @hlthClearLogs.
+  ///
+  /// In tr, this message translates to:
+  /// **'Günlüğü temizle'**
+  String get hlthClearLogs;
+
+  /// No description provided for @hlthRefresh.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yenile'**
+  String get hlthRefresh;
+
   /// No description provided for @moreComingPhase.
   ///
   /// In tr, this message translates to:

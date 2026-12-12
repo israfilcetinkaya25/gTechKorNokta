@@ -91,3 +91,20 @@ Tanım: `lib/domain/algorithms/session_export.dart`. CSV dosyaları UTF-8 (BOM'l
 | `gtech_session_*.json` | Tek oturum: oturum kaydı (profil kopyası ve niyet değişiklikleriyle), çerçeveler ve o oturumun uyarıları |
 
 `data` sütunu `real` veya `synthetic` değerini taşır; gerçek ve sentetik satırlar aynı dosyada bulunsa da her satırda ayrıca etiketlidir.
+
+### Test sonuçları
+
+| Dosya | İçerik |
+|---|---|
+| `gtech_tests_*.csv` | Koşu başına bir satır (28 sütun): `result_id, time_utc, data, scenario_id, profile_id, vehicle_type, mode, passed, failure_reasons, true_positives, false_positives, false_negatives, precision, recall, f1, position_mae_m, position_rmse_m, velocity_mae_mps, first_hazard_time_s, reference_hazard_time_s, alert_delay_s, false_alarm_rate, id_switches, alert_count, frame_count, seed, duration_s, compute_ms` |
+| `gtech_tests_*.json` | `format: gtech-test-results`; her sonucun bütün ölçümleri (`TestResult.toJson`) |
+
+`TestResult.metrics`, `ScenarioRunResult.toJson()` çıktısıdır; ek olarak `scenarioName` ve `profileName` taşır. Beklentisi olmayan senaryoda `passed` null (CSV'de boş hücre), ölçülemeyen ölçüt null olur. Başarısızlık nedenleri kodlardır: `expectedHazardNotRaised`, `unexpectedHazard`, `expectedSideNotRaised`, `expectedSensorFaultNotRaised`.
+
+### Olay günlüğü (`logs` tablosu)
+
+| Etiket | İleti örneği |
+|---|---|
+| `session` | `start mode=fullSimulation profile=builtin_car scenario=right_motorcycle`, `end mode=… duration=… frames=… alerts=… max=…` |
+| `sensor` | `fault sensor=<sensör kimliği> t=3.20`, `recovered sensor=<sensör kimliği> t=5.00` |
+| `test` | `batch done=20/20 failed=0 errors=0`, `run_error scenario=… error=…` |

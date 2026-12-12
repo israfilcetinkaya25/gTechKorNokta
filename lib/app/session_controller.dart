@@ -137,6 +137,9 @@ class SessionController extends Notifier<SessionState> {
   CameraSensorProvider? _camera;
   ReplayRecording? _replay;
   int _intentIndex = 0;
+
+  /// Arıza bildirilen sensörler (günlüğe yalnızca geçişler yazılır).
+  final Set<String> _faulted = {};
   final List<IntentChange> _intents = [];
   OperatingMode _mode = OperatingMode.fullSimulation;
 
@@ -250,6 +253,7 @@ class SessionController extends Notifier<SessionState> {
     recorded?.start();
     _intentIndex = 0;
     _intents.clear();
+    _faulted.clear();
     _applySettings(settings);
     _alerts.reset();
     _sessionTime = 0;
@@ -394,6 +398,14 @@ class SessionController extends Notifier<SessionState> {
     }
     _startTimer();
     state = _snapshot(SessionStatus.running);
+    ref
+        .read(appServicesProvider)
+        .log(
+          'session',
+          'start mode=${_isReplay ? OperatingMode.replay.name : _mode.name} '
+              'profile=${_engine.profile.id}'
+              '${_usesSim ? ' scenario=${_engine.scenario.id}' : ''}',
+        );
     // Telefon sensörleri ve konum izni tam bu anda (kullanım anında) istenir.
     final phone = _phone;
     final camera = _camera;
@@ -581,6 +593,7 @@ class SessionController extends Notifier<SessionState> {
     }
     final out = _pipeline.process(now, input);
     _output = out;
+    _logSensorTransitions(out);
     final dispatches = _alerts.update(
       out.risk,
       wallTime: DateTime.now(),
@@ -611,6 +624,28 @@ class SessionController extends Notifier<SessionState> {
       _phone?.stop();
       _camera?.stop();
       _closeSession();
+    }
+  }
+
+  void _logSensorTransitions(PipelineOutput out) {
+    for (final st in out.sensorStatus.values) {
+      final fault = st.state == SensorConnectionState.fault;
+      if (fault && _faulted.add(st.sensorId)) {
+        ref
+            .read(appServicesProvider)
+            .log(
+              'sensor',
+              'fault sensor=${st.sensorId} t=${_now.toStringAsFixed(2)}',
+              level: 'warning',
+            );
+      } else if (!fault && _faulted.remove(st.sensorId)) {
+        ref
+            .read(appServicesProvider)
+            .log(
+              'sensor',
+              'recovered sensor=${st.sensorId} t=${_now.toStringAsFixed(2)}',
+            );
+      }
     }
   }
 
@@ -651,7 +686,13 @@ class SessionController extends Notifier<SessionState> {
     final s = _session;
     if (s == null) return;
     _session = null;
-    final sessions = ref.read(appServicesProvider).sessions;
+    final services = ref.read(appServicesProvider);
+    final sessions = services.sessions;
+    services.log(
+      'session',
+      'end mode=${s.mode.name} duration=${_now.toStringAsFixed(1)} '
+          'frames=$_frameCount alerts=$_alertCount max=${_maxLevel.name}',
+    );
     if (s.recorded) {
       final batch = List.of(_frameBuffer);
       _frameBuffer.clear();

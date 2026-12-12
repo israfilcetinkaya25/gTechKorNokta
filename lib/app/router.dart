@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import '../presentation/analysis/analysis_screens.dart';
 import '../presentation/camera/camera_screen.dart';
 import '../presentation/dashboard/dashboard_screen.dart';
+import '../presentation/health/system_health_screen.dart';
 import '../presentation/more/more_screens.dart';
 import '../presentation/more/settings_screen.dart';
 import '../presentation/onboarding/onboarding_screen.dart';
@@ -10,6 +11,8 @@ import '../presentation/radar/radar_screen.dart';
 import '../presentation/reports/reports_screen.dart';
 import '../presentation/shell/app_shell.dart';
 import '../presentation/simulation/simulation_screen.dart';
+import '../presentation/tests/statistics_screen.dart';
+import '../presentation/tests/test_center_screen.dart';
 import '../presentation/vehicles/vehicles_screen.dart';
 
 /// Uygulamanın yönlendirme tablosu. [initialLocation] testlerde açılış
@@ -88,6 +91,18 @@ GoRouter createRouter({String initialLocation = '/'}) => GoRouter(
                 GoRoute(
                   path: 'reports',
                   builder: (_, _) => const ReportsScreen(),
+                ),
+                GoRoute(
+                  path: 'tests',
+                  builder: (_, _) => const TestCenterScreen(),
+                ),
+                GoRoute(
+                  path: 'statistics',
+                  builder: (_, _) => const StatisticsScreen(),
+                ),
+                GoRoute(
+                  path: 'health',
+                  builder: (_, _) => const SystemHealthScreen(),
                 ),
                 GoRoute(
                   path: 'alerts',

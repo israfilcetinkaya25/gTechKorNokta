@@ -204,7 +204,7 @@ class DashboardScreen extends ConsumerWidget {
                       : faulty > 0
                       ? l.dashHealthIssues('$faulty')
                       : l.errorWithMessage('DB'),
-                  onTap: () => context.push('/more/sensors'),
+                  onTap: () => context.push('/more/health'),
                 ),
                 StatTile(
                   icon: Icons.memory,

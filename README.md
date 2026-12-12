@@ -14,6 +14,7 @@ G-TECH DENEYAP Teknoloji Takımı'nın, farklı araç türlerinin kör noktalar�
 - Füzyon, takip ve risk hesabının ara değerlerini gösteren **analiz ekranları**.
 - 20 hazır senaryo, elle sürüş ve sürükle-bırak sahne düzenleme içeren simülasyon laboratuvarı.
 - **Oturum kaydı ve yeniden oynatma:** kaydedilen sensör verisi algılama hattına yeniden verilir; uyarılar, oturumlar ve sensör çerçeveleri CSV / JSON olarak dışa aktarılır.
+- **Test ve doğrulama merkezi:** senaryolar uygulama içinden koşulur; ölçütler yalnızca simülasyonun referans verisinden hesaplanır ve SENTETİK etiketiyle gösterilir. İstatistik ve sistem sağlığı ekranları.
 - Görsel, sesli, titreşimli ve konuşmalı uyarılar; uyarı geçmişi yerel SQLite veri tabanında saklanır.
 - Türkçe / İngilizce arayüz, açık / koyu tema.
 

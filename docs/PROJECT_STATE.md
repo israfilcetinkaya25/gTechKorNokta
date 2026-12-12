@@ -2,7 +2,7 @@
 
 **Son güncelleme:** 12.12.2026
 **Dal:** `develop` (yerelde; uzak depoda yalnızca `main` üzerinde ilk commit var)
-**Sürüm:** 0.5.0 — çevrimdışı MVP + telefon sensörleri + kamera ile nesne algılama + analiz ekranları + kayıt oynatma ve dışa aktarma
+**Sürüm:** 0.6.0 — çevrimdışı MVP + telefon sensörleri + kamera + analiz ekranları + kayıt oynatma ve dışa aktarma + test merkezi, istatistik ve sistem sağlığı
 
 ## Aşama durumu
 
@@ -19,7 +19,7 @@
 | 08 | Kamera ve cihaz üstü nesne algılama | Tamamlandı (gerçek cihazda ve gerçek araçta denenmedi; kamera kalibrasyonu Aşama 12'de) |
 | 09 | Füzyon / takip / risk analiz ekranları | Tamamlandı |
 | 10 | Kayıt, yeniden oynatma, CSV/JSON dışa aktarma | Tamamlandı |
-| 11 | Test ve istatistik merkezi, sistem sağlığı ekranı | Kısmen: arayüzsüz senaryo koşucusu var, ekranı yok |
+| 11 | Test ve istatistik merkezi, sistem sağlığı ekranı | Tamamlandı (ölçütler yalnızca simülasyon referansından; gerçek veri için doğruluk ölçütü yok) |
 | 12 | Kalibrasyon, sensör yerleşim düzenleyicisi | Başlanmadı |
 | 13 | Montaj rehberi | Başlanmadı |
 | 14 | Harici donanım (DENEYAP/ESP32) protokolü ve sahte adaptör | Başlanmadı (arayüz hazır: `SensorProvider`) |
@@ -38,6 +38,9 @@
 - Analiz ekranları: sensör füzyonu (sayaçlar, sensör başına katkı, araç hareket kestirimi), nesne takibi (her takibin konumu, hızı, belirsizliği, kaynağı), risk analizi (taraf başına seviye, nedenler, TTC, en küçük mesafe, yaklaşma hızı, güven).
 - Raporlar: oturum kaydını açma/kapama, kayıtlı oturumların listesi (tarih, senaryo, profil, süre, çerçeve ve uyarı sayısı), oynatma, silme; uyarı geçmişi, oturum özeti ve sensör çerçeveleri için CSV, tek oturum için JSON dışa aktarma (sistem paylaşım sayfasıyla; dosya kullanıcı seçmeden cihazdan çıkmaz).
 - Kayıt oynatma: kaydedilen sensör çerçeveleri özgün zamanlamasıyla algılama hattına yeniden verilir; ekranlarda KAYIT etiketi görünür; oynatılan uyarılar geçmişe yeniden yazılmaz.
+- Test ve doğrulama merkezi: 20 hazır senaryo ve kullanıcı senaryoları uygulama içinden arayüzsüz koşulur (tek tek veya toplu, durdurulabilir; senaryonun kendi aracıyla veya etkin profille). Kesinlik, duyarlılık, konum/hız hatası, uyarı gecikmesi, yanlış alarm oranı simülasyonun referans verisine karşı hesaplanır, SENTETİK etiketiyle saklanır; CSV / JSON dışa aktarılır.
+- İstatistikler: her senaryo + araç çifti için en yeni koşudan özet ve senaryo başına kesinlik/duyarlılık çubukları; uyarı geçmişi seviye × gerçek/sentetik sayımı; oturum sayıları. Gerçek veri için doğruluk ölçütü hesaplanmaz ve bu açıkça yazılır.
+- Sistem sağlığı: veri tabanı durumu ve boyutu, algılama döngüsü hızı ve işlem süresi, sensör durum sayıları, saklanan kayıt sayıları, olay günlüğü (oturum başlangıç/bitişi, sensör arızası geçişleri, test koşuları).
 - Sensör merkezi: sensör başına durum, son veri zamanı, veri kaybı, aç/kapat; telefon sensörlerinin canlı ham değerleri.
 - Uyarılar: görsel şerit, ses, titreşim, konuşma; geçmiş (gerçek / simülasyon süzgeci).
 - Ayarlar: tema, dil, hız birimi, uyarı kanalları, deneysel risk eşikleri, performans modu, kayıt saklama, geçmişi silme.
@@ -47,7 +50,7 @@
 | Denetim | Sonuç |
 |---|---|
 | `flutter analyze` | Sorun yok |
-| `flutter test` | 187 / 187 geçti |
+| `flutter test` | 200 / 200 geçti |
 | `dart run tools/run_scenarios.dart` | Beklentisi olan 19 senaryonun 19'u geçti |
 | `flutter build apk --debug` | Başarılı |
 | Emülatör (Pixel 6a AVD) | Kurulum, ilk kurulum akışı, panel, radar, simülasyon, profil ekranları elle denendi |
@@ -55,6 +58,7 @@
 | Analiz ekranları (emülatör, varsayılan senaryo 6. saniyede duraklatılarak) | Üç ekran da hattın değerlerini gösterdi; hata kaydı yok |
 | Kayıt ve oynatma (emülatör) | Varsayılan senaryo kaydedildi (3571 çerçeve, 1 uyarı); oynatmada 7. saniyede aynı "orta risk · sağ kör noktada motosiklet" uyarısı görüldü; oynatma 14. saniyede bitti |
 | Dışa aktarma (emülatör) | Çerçeve CSV'si yazıldı (≈ 284 kB) ve sistem paylaşım sayfası açıldı. Paylaşım hedefine gönderme ve dosyanın bir tablo programında açılması **denenmedi** |
+| Test merkezi (emülatör) | 20 senaryo ayrı yalıtkanda 8 saniyeden kısa sürede koştu; 19 geçti, 1 beklentisiz; satırlardaki kesinlik/duyarlılık değerleri komut satırı koşucusuyla aynı. İstatistik ve sistem sağlığı ekranları sonuçları gösterdi |
 | Kamera (emülatörün yapay kamerasıyla) | Kamera izni kullanım anında soruldu; önizleme geldi; model yüklendi ve kare işledi (emülatörde ≈ 0,8 kare/s — gerçek cihaz hızı değildir) |
 | Model (emülatörde, gerçek bir sokak fotoğrafıyla, elle) | Otobüs ve üç yaya doğru kutularla algılandı; dört görüntü dönüş açısında aynı sonuç. Tek fotoğraf — doğruluk ölçümü değildir |
 | Kamera (gerçek cihaz, gerçek araç, canlı trafik görüntüsü) | **Denenmedi** |
