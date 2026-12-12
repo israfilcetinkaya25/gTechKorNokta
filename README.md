@@ -21,7 +21,7 @@ G-TECH DENEYAP Teknoloji Takımı'nın, farklı araç türlerinin kör noktalar�
 - Görsel, sesli, titreşimli ve konuşmalı uyarılar; uyarı geçmişi yerel SQLite veri tabanında saklanır.
 - Türkçe / İngilizce arayüz, açık / koyu tema.
 
-Güncel durum ve yapılmamış işler için: [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md), [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+Kullanım: [docs/USER_GUIDE.md](docs/USER_GUIDE.md). Güncel durum ve yapılmamış işler için: [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md), [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
 
 ## Gereksinimler
 

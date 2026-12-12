@@ -12,7 +12,6 @@
 | 6 | Treyler, yanındaki hedefi örtüyor | Treylerli araçta duyarlılık 0,52 | Açık — treyler üzerine sensör yerleşimi gerekli |
 | 7 | Risk eşikleri deneyseldir | Saha verisiyle doğrulanmadı | Kalıcı uyarı; arayüzde DENEYSEL etiketli |
 | 8 | Ortam etkileri (yağmur, sis, ışık) temsilîdir | Gerçek sensör davranışını göstermez | Kalıcı uyarı |
-| 9 | `RiskConfig`'in dört alanı (`maxPathPositionStd`, `maxPathVelocityStd`, `minHitsForPath`, `lowSpeedManeuver`) kaydedilmiyor | Bu değerler her zaman varsayılanda kalır; arayüzden de değiştirilemez | Açık — küçük |
 
 ## Uygulama
 
@@ -60,7 +59,7 @@
 | 18a | Harici donanım protokolü gerçek kartla denenmedi; emülatörde de elle denenmedi (yalnızca otomatik testler) |
 | 19 | Türkçe konuşma motoru cihazda kurulu değilse konuşmalı uyarı sessiz kalır; hata yalnızca içeride tutulur, kullanıcıya gösterilmez |
 | 20 | CI iş akışı henüz GitHub'da çalıştırılmadı |
-| 21 | Sürüm (release) imzalaması yapılandırılmadı |
+| 21 | Sürüm APK'sı yalnızca hata ayıklama anahtarıyla imzalı derlendi; kurulup çalıştırılmadı. Dağıtım imzası yapılandırılmadı (anahtar depoya girmemelidir) |
 | 22 | Uygulama simgesi Flutter varsayılanı |
 
 ## Geliştirme ortamı

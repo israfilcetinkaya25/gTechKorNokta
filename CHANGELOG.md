@@ -1,5 +1,20 @@
 # Değişiklik Günlüğü
 
+## [0.10.0] — 12.12.2026 — Ön sürüm (Aşama 15)
+
+### Eklendi
+
+- Kullanıcı kılavuzu (`docs/USER_GUIDE.md`).
+- Sürüm APK'sı derlemesi denendi: hata ayıklama anahtarıyla imzalı olarak derlendi; kurulup çalıştırılmadı.
+
+### Düzeltildi
+
+- `RiskConfig`'in dört alanı (`maxPathPositionStd`, `maxPathVelocityStd`, `minHitsForPath`, `lowSpeedManeuver`) JSON'a yazılmıyor ve `copyWith` ile varsayılana dönüyordu. 1 yeni test (toplam 239).
+
+### Not
+
+- Bu sürüm 1.0.0 değildir: gerçek cihaz, gerçek araç ve gerçek harici donanım doğrulaması yapılmadı.
+
 ## [0.9.0] — 12.12.2026 — Harici donanım protokolü ve sahte düğüm (Aşama 14)
 
 ### Eklendi

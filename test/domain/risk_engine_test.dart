@@ -337,4 +337,24 @@ void main() {
     expect(back.ttcCritical, 1.2);
     expect(back.highDistance, 0.8);
   });
+
+  test('risk eşiklerinin bütün alanları JSON ve copyWith ile korunur', () {
+    const cfg = RiskConfig(
+      maxPathPositionStd: 0.9,
+      maxPathVelocityStd: 2.5,
+      minHitsForPath: 8,
+      lowSpeedManeuver: 3.5,
+    );
+    for (final c in [RiskConfig.fromJson(cfg.toJson()), cfg.copyWith()]) {
+      expect(c.maxPathPositionStd, 0.9);
+      expect(c.maxPathVelocityStd, 2.5);
+      expect(c.minHitsForPath, 8);
+      expect(c.lowSpeedManeuver, 3.5);
+    }
+    final changed = cfg.copyWith(ttcHigh: 2.2);
+    expect(changed.ttcHigh, 2.2);
+    expect(changed.minHitsForPath, 8);
+    // Eski kayıtlarda bu alanlar yoktur; varsayılan kullanılır.
+    expect(RiskConfig.fromJson(const {}).minHitsForPath, 5);
+  });
 }

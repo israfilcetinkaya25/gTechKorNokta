@@ -86,12 +86,20 @@ Protokol (GT1), çözücü, `ExternalSensorProvider`, sahte düğüm ve bağlant
 2. Bir `HardwareTransport` uygulaması (USB seri, BLE veya Wi-Fi) — paket seçimi pub.dev'de sürüm ve Flutter 3.32 uyumu doğrulanarak yapılmalı; gerekli izinler kullanım anında istenmeli.
 3. Gerçek sensörle uçtan uca deneme; saat kayması ve hata oranı ölçümü.
 
-## Aşama 15 — Sürüm (sıradaki)
+## Aşama 15 — Sürüm (tamamlandı — ön sürüm 0.10.0)
 
-1. Kullanıcı kılavuzu (`docs/USER_GUIDE.md`): kurulum, modlar, ekranlar, sınırlar.
-2. Belgelerin son gözden geçirmesi (PROJECT_OVERVIEW, ARCHITECTURE, README).
-3. Sürüm APK'sı: imzalama yapılandırılmadı; hata ayıklama anahtarıyla imzalı sürüm derlemesi denenir ve sonucu olduğu gibi raporlanır.
-4. Sürüm 1.0.0 değil **0.10.0 / ön sürüm** olarak etiketlenir: gerçek cihaz, gerçek araç ve gerçek donanım doğrulaması yok.
+Kullanıcı kılavuzu yazıldı, sürüm APK'sı hata ayıklama anahtarıyla derlendi. Planlanan 16 aşama (00–15) yazılım olarak tamamlandı.
+
+## Sıradaki: doğrulama (yazılım dışı kaynak gerektirir)
+
+Öncelik sırasıyla:
+
+1. **Dalın uzak depoya gönderilmesi** (kullanıcı onayı gerekir) ve CI iş akışının ilk kez çalıştırılması.
+2. **Fiziksel Android cihazda deneme:** kurulum, izin akışları, ses / titreşim / konuşma, kamera hızı, sürüm APK'sının çalışması.
+3. **Emülatörde elle deneme:** montaj rehberi ve harici donanım ekranları (şimdiye dek yalnızca otomatik testle doğrulandı).
+4. **Gerçek araçta deneme (yolcu koltuğundan, güvenli ortamda):** telefon kalibrasyonu, GPS / IMU hareket kestirimi.
+5. **Gerçek donanım:** Aşama 14 başlığındaki üç madde.
+6. Dağıtım imza anahtarı (depo dışında tutulur) ve 1.0.0 için ölçüt listesi.
 
 ## Küçük işler (herhangi bir zamanda)
 
@@ -105,7 +113,6 @@ Protokol (GT1), çözücü, `ExternalSensorProvider`, sahte düğüm ve bağlant
 
 - Sol yan kameranın sağ arkadaki hedefe katkı vermesinin nedeni (KNOWN_ISSUES #14a).
 
-- `RiskConfig.fromJson` / `copyWith` eksik dört alan (KNOWN_ISSUES #9).
 - Senaryo adlarının yerelleştirilmesi (#11).
 - Konuşma motoru hatasının ayarlar ekranında gösterilmesi (#19).
 - Uygulama simgesi (#22).

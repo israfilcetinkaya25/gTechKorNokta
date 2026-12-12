@@ -2,7 +2,7 @@
 
 **Son güncelleme:** 12.12.2026
 **Dal:** `develop` (yerelde; uzak depoda yalnızca `main` üzerinde ilk commit var)
-**Sürüm:** 0.9.0 — çevrimdışı MVP + telefon sensörleri + kamera + analiz ekranları + kayıt oynatma ve dışa aktarma + test merkezi, istatistik ve sistem sağlığı + kalibrasyon ve sensör yerleşim düzenleyicisi + montaj rehberi + harici donanım satır protokolü ve sahte düğüm
+**Sürüm:** 0.10.0 (ön sürüm) — çevrimdışı MVP + telefon sensörleri + kamera + analiz ekranları + kayıt oynatma ve dışa aktarma + test merkezi, istatistik ve sistem sağlığı + kalibrasyon ve sensör yerleşim düzenleyicisi + montaj rehberi + harici donanım satır protokolü ve sahte düğüm + kullanıcı kılavuzu
 
 ## Aşama durumu
 
@@ -23,7 +23,7 @@
 | 12 | Kalibrasyon, sensör yerleşim düzenleyicisi | Tamamlandı (kalibrasyon yordamları gerçek araçta denenmedi) |
 | 13 | Montaj rehberi | Tamamlandı (öneriler örnek değerlerdir; gerçek montajla doğrulanmadı) |
 | 14 | Harici donanım (DENEYAP/ESP32) protokolü ve sahte adaptör | Tamamlandı — yalnızca yazılım (protokol, çözücü, sahte düğüm). Gerçek kart ve taşıma katmanı yok |
-| 15 | Son belgeler, sürüm APK'sı | Başlanmadı |
+| 15 | Son belgeler, sürüm APK'sı, kullanıcı kılavuzu | Tamamlandı — ön sürüm (0.10.0). Gerçek cihaz, gerçek araç ve gerçek donanım doğrulaması yok; 1.0.0 değildir |
 
 ## Çalışan özellikler
 
@@ -54,9 +54,9 @@
 | Denetim | Sonuç |
 |---|---|
 | `flutter analyze` | Sorun yok |
-| `flutter test` | 238 / 238 geçti |
+| `flutter test` | 239 / 239 geçti |
 | `dart run tools/run_scenarios.dart` | Beklentisi olan 19 senaryonun 19'u geçti |
-| `flutter build apk --debug` | Başarılı |
+| `flutter build apk --debug` | Başarılı (son derleme 0.9.0 kodunda; 0.10.0 için sürüm derlemesi yapıldı) |
 | Emülatör (Pixel 6a AVD) | Kurulum, ilk kurulum akışı, panel, radar, simülasyon, profil ekranları elle denendi |
 | Telefon modu (emülatörün sanal sensörleriyle) | Konum izni penceresi kullanım anında açıldı; IMU ve GPS "Etkin" göründü; risk "Veri yetersiz" bildirildi |
 | Analiz ekranları (emülatör, varsayılan senaryo 6. saniyede duraklatılarak) | Üç ekran da hattın değerlerini gösterdi; hata kaydı yok |
@@ -73,7 +73,7 @@
 | Telefon modu (gerçek araç içinde, gerçek hareketle) | **Denenmedi** |
 | Fiziksel cihaz | **Denenmedi** (bağlı cihaz yoktu) |
 | Ses / titreşim / konuşma çıkışı | **Doğrulanmadı** (emülatör sessiz başlatıldı; kod yolu yalnızca sahte çıkışla test edildi) |
-| Sürüm (release) APK'sı | Derlenmedi (imzalama yapılandırılmadı) |
+| Sürüm (release) APK'sı | Hata ayıklama anahtarıyla imzalı sürüm APK'sı derlendi (`flutter build apk --release`, 88,2 MB). **Kurulmadı ve çalıştırılmadı**; kod küçültmenin (R8) model / kamera yolunu bozup bozmadığı denenmedi. Dağıtım için gerçek imza anahtarı yapılandırılmadı |
 | CI (GitHub Actions) | İş akışı yazıldı, **henüz çalıştırılmadı** (dal uzak depoya gönderilmedi) |
 
 ## Ortam

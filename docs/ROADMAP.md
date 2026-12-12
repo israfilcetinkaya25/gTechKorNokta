@@ -19,6 +19,6 @@ Aşamalar sırayla yürütülür. Her aşamanın sonunda: biçimlendirme, analiz
 | 12 | Kalibrasyon ve sensör yerleşimi | Sensör konumu düzenlenir; telefon montaj kalibrasyonu | ✔ |
 | 13 | Montaj rehberi | Araç türüne göre sensör yerleşim önerileri | ✔ |
 | 14 | Harici donanım | DENEYAP / ESP32 veri protokolü ve sahte adaptör (gerçek donanım yok) | ✔ |
-| 15 | Sürüm | Son belgeler, sürüm APK'sı, kullanıcı kılavuzu | |
+| 15 | Sürüm | Son belgeler, sürüm APK'sı, kullanıcı kılavuzu (ön sürüm 0.10.0) | ✔ |
 
 Aşama 06 sonrası her aşama, çalışan MVP'yi bozmadan eklenir.

@@ -183,6 +183,11 @@ class RiskConfig {
       collisionMargin: v('collisionMargin', d.collisionMargin),
       minTrackConfidence: v('minTrackConfidence', d.minTrackConfidence),
       egoMovingSpeed: v('egoMovingSpeed', d.egoMovingSpeed),
+      maxPathPositionStd: v('maxPathPositionStd', d.maxPathPositionStd),
+      maxPathVelocityStd: v('maxPathVelocityStd', d.maxPathVelocityStd),
+      minHitsForPath:
+          (j['minHitsForPath'] as num?)?.toInt() ?? d.minHitsForPath,
+      lowSpeedManeuver: v('lowSpeedManeuver', d.lowSpeedManeuver),
     );
   }
 
@@ -250,6 +255,10 @@ class RiskConfig {
     collisionMargin: collisionMargin,
     minTrackConfidence: minTrackConfidence,
     egoMovingSpeed: egoMovingSpeed,
+    maxPathPositionStd: maxPathPositionStd,
+    maxPathVelocityStd: maxPathVelocityStd,
+    minHitsForPath: minHitsForPath,
+    lowSpeedManeuver: lowSpeedManeuver,
   );
 
   Map<String, dynamic> toJson() => {
@@ -265,6 +274,10 @@ class RiskConfig {
     'collisionMargin': collisionMargin,
     'minTrackConfidence': minTrackConfidence,
     'egoMovingSpeed': egoMovingSpeed,
+    'maxPathPositionStd': maxPathPositionStd,
+    'maxPathVelocityStd': maxPathVelocityStd,
+    'minHitsForPath': minHitsForPath,
+    'lowSpeedManeuver': lowSpeedManeuver,
   };
 }
 
