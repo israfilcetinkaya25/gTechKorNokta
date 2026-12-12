@@ -1,0 +1,85 @@
+import 'package:go_router/go_router.dart';
+
+import '../presentation/dashboard/dashboard_screen.dart';
+import '../presentation/more/more_screens.dart';
+import '../presentation/more/settings_screen.dart';
+import '../presentation/onboarding/onboarding_screen.dart';
+import '../presentation/radar/radar_screen.dart';
+import '../presentation/shell/app_shell.dart';
+import '../presentation/simulation/simulation_screen.dart';
+import '../presentation/vehicles/vehicles_screen.dart';
+
+/// Uygulamanın yönlendirme tablosu. [initialLocation] testlerde açılış
+/// ekranını atlamak için değiştirilebilir.
+GoRouter createRouter({String initialLocation = '/'}) => GoRouter(
+  initialLocation: initialLocation,
+  routes: [
+    GoRoute(path: '/', builder: (_, _) => const SplashScreen()),
+    GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+    StatefulShellRoute.indexedStack(
+      builder: (_, _, shell) => AppShell(shell: shell),
+      branches: [
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/dashboard',
+              builder: (_, _) => const DashboardScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(path: '/radar', builder: (_, _) => const RadarScreen()),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/simulation',
+              builder: (_, _) => const SimulationScreen(),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/vehicles',
+              builder: (_, _) => const VehiclesScreen(),
+              routes: [
+                GoRoute(
+                  path: 'edit/:id',
+                  builder: (_, state) => VehicleEditorScreen(
+                    profileId: state.pathParameters['id']!,
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
+              path: '/more',
+              builder: (_, _) => const MoreScreen(),
+              routes: [
+                GoRoute(
+                  path: 'sensors',
+                  builder: (_, _) => const SensorCenterScreen(),
+                ),
+                GoRoute(
+                  path: 'alerts',
+                  builder: (_, _) => const AlertHistoryScreen(),
+                ),
+                GoRoute(
+                  path: 'settings',
+                  builder: (_, _) => const SettingsScreen(),
+                ),
+                GoRoute(path: 'about', builder: (_, _) => const AboutScreen()),
+              ],
+            ),
+          ],
+        ),
+      ],
+    ),
+  ],
+);
