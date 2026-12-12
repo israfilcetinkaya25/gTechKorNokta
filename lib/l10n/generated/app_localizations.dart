@@ -2492,6 +2492,228 @@ abstract class AppLocalizations {
   /// **'Bu modda araçta mesafe ölçen bir sensör yoktur. Telefon kendi hareketini ölçer; kamera açıksa nesneleri de algılar ama mesafeyi yalnızca tahmin eder. Bu yüzden bölgeler \"Veri yetersiz\" olarak bildirilir.'**
   String get modePhoneNote;
 
+  /// No description provided for @anNoSession.
+  ///
+  /// In tr, this message translates to:
+  /// **'Veri için bir oturum başlatın.'**
+  String get anNoSession;
+
+  /// No description provided for @anSinceStart.
+  ///
+  /// In tr, this message translates to:
+  /// **'Oturum başından beri'**
+  String get anSinceStart;
+
+  /// No description provided for @anFramesProcessed.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlenen sensör çerçevesi'**
+  String get anFramesProcessed;
+
+  /// No description provided for @anFramesDroppedStale.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atılan çerçeve (çok eski)'**
+  String get anFramesDroppedStale;
+
+  /// No description provided for @anFramesDroppedUnknown.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atılan çerçeve (tanımsız sensör)'**
+  String get anFramesDroppedUnknown;
+
+  /// No description provided for @anDetections.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takibe verilen algılama'**
+  String get anDetections;
+
+  /// No description provided for @anOutliers.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atılan ölçüm (geçersiz / aykırı)'**
+  String get anOutliers;
+
+  /// No description provided for @anSelfDetections.
+  ///
+  /// In tr, this message translates to:
+  /// **'Atılan ölçüm (aracın kendi gövdesi)'**
+  String get anSelfDetections;
+
+  /// No description provided for @anBySensor.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör başına katkı'**
+  String get anBySensor;
+
+  /// No description provided for @anDetectionCount.
+  ///
+  /// In tr, this message translates to:
+  /// **'{count} algılama'**
+  String anDetectionCount(String count);
+
+  /// No description provided for @anEgoEstimate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç hareket kestirimi'**
+  String get anEgoEstimate;
+
+  /// No description provided for @anEgoFromSensors.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensörlerden kestirildi'**
+  String get anEgoFromSensors;
+
+  /// No description provided for @anYawRate.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sapma hızı'**
+  String get anYawRate;
+
+  /// No description provided for @anManeuver.
+  ///
+  /// In tr, this message translates to:
+  /// **'Manevra'**
+  String get anManeuver;
+
+  /// No description provided for @anConfidence.
+  ///
+  /// In tr, this message translates to:
+  /// **'Güven'**
+  String get anConfidence;
+
+  /// No description provided for @anTracks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Takipler'**
+  String get anTracks;
+
+  /// No description provided for @anTracksSummary.
+  ///
+  /// In tr, this message translates to:
+  /// **'{confirmed} doğrulanmış · {tentative} aday · {coasting} tahminle sürüyor'**
+  String anTracksSummary(String coasting, String confirmed, String tentative);
+
+  /// No description provided for @anFusionNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Her sensör yalnızca gerçekten ölçtüğü büyüklüğe katkı verir: radar konum ve radyal hız, LiDAR ve ultrasonik konum, kamera sınıf ve yön. Gerçek ve sentetik ölçümler aynı takipte birleştirilmez.'**
+  String get anFusionNote;
+
+  /// No description provided for @anNoTracks.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an takip edilen hedef yok.'**
+  String get anNoTracks;
+
+  /// No description provided for @anConfirmed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Doğrulandı'**
+  String get anConfirmed;
+
+  /// No description provided for @anTentative.
+  ///
+  /// In tr, this message translates to:
+  /// **'Aday'**
+  String get anTentative;
+
+  /// No description provided for @anPosition.
+  ///
+  /// In tr, this message translates to:
+  /// **'Konum (x ileri, y sol)'**
+  String get anPosition;
+
+  /// No description provided for @anVelocity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız (yere göre)'**
+  String get anVelocity;
+
+  /// No description provided for @anRelVelocity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bağıl hız (araca göre)'**
+  String get anRelVelocity;
+
+  /// No description provided for @anVelocityStd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hız belirsizliği'**
+  String get anVelocityStd;
+
+  /// No description provided for @anHits.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ölçüm sayısı'**
+  String get anHits;
+
+  /// No description provided for @anXY.
+  ///
+  /// In tr, this message translates to:
+  /// **'x {x} · y {y}'**
+  String anXY(String x, String y);
+
+  /// No description provided for @anMpsXY.
+  ///
+  /// In tr, this message translates to:
+  /// **'x {x} · y {y} m/s'**
+  String anMpsXY(String x, String y);
+
+  /// No description provided for @anBySide.
+  ///
+  /// In tr, this message translates to:
+  /// **'Taraflara göre'**
+  String get anBySide;
+
+  /// No description provided for @anAssessments.
+  ///
+  /// In tr, this message translates to:
+  /// **'Değerlendirmeler'**
+  String get anAssessments;
+
+  /// No description provided for @anNoAssessments.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu an değerlendirme yok.'**
+  String get anNoAssessments;
+
+  /// No description provided for @anZoneLevel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölge düzeyi'**
+  String get anZoneLevel;
+
+  /// No description provided for @anCurrentDistance.
+  ///
+  /// In tr, this message translates to:
+  /// **'Şu anki mesafe (gövdeler arası)'**
+  String get anCurrentDistance;
+
+  /// No description provided for @anClosingSpeed.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yaklaşma hızı'**
+  String get anClosingSpeed;
+
+  /// No description provided for @anTimeOfMinDistance.
+  ///
+  /// In tr, this message translates to:
+  /// **'En yakın ana kalan süre'**
+  String get anTimeOfMinDistance;
+
+  /// No description provided for @anZones.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölgeler'**
+  String get anZones;
+
+  /// No description provided for @anRiskNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Risk eşikleri deneyseldir ve saha verisiyle doğrulanmamıştır. Risk motoru simülasyonun gerçek durumunu görmez; yalnızca sensör verisinden türetilen takipleri kullanır.'**
+  String get anRiskNote;
+
   /// No description provided for @camPrivacy.
   ///
   /// In tr, this message translates to:

@@ -1300,6 +1300,127 @@ class AppLocalizationsEn extends AppLocalizations {
       'In this mode there is no ranging sensor on the vehicle. The phone measures its own motion; with the camera on it also detects objects but can only estimate range. Zones are therefore reported as \"Insufficient data\".';
 
   @override
+  String get anNoSession => 'Start a session to see data.';
+
+  @override
+  String get anSinceStart => 'Since session start';
+
+  @override
+  String get anFramesProcessed => 'Sensor frames processed';
+
+  @override
+  String get anFramesDroppedStale => 'Frames dropped (too old)';
+
+  @override
+  String get anFramesDroppedUnknown => 'Frames dropped (unknown sensor)';
+
+  @override
+  String get anDetections => 'Detections passed to tracking';
+
+  @override
+  String get anOutliers => 'Measurements rejected (invalid / outlier)';
+
+  @override
+  String get anSelfDetections => 'Measurements rejected (own body)';
+
+  @override
+  String get anBySensor => 'Contribution by sensor';
+
+  @override
+  String anDetectionCount(String count) {
+    return '$count detections';
+  }
+
+  @override
+  String get anEgoEstimate => 'Ego motion estimate';
+
+  @override
+  String get anEgoFromSensors => 'Estimated from sensors';
+
+  @override
+  String get anYawRate => 'Yaw rate';
+
+  @override
+  String get anManeuver => 'Maneuver';
+
+  @override
+  String get anConfidence => 'Confidence';
+
+  @override
+  String get anTracks => 'Tracks';
+
+  @override
+  String anTracksSummary(String coasting, String confirmed, String tentative) {
+    return '$confirmed confirmed · $tentative tentative · $coasting coasting';
+  }
+
+  @override
+  String get anFusionNote =>
+      'Each sensor contributes only what it actually measures: radar position and radial speed, LiDAR and ultrasonic position, camera class and bearing. Real and synthetic measurements are never merged into one track.';
+
+  @override
+  String get anNoTracks => 'No targets are being tracked right now.';
+
+  @override
+  String get anConfirmed => 'Confirmed';
+
+  @override
+  String get anTentative => 'Tentative';
+
+  @override
+  String get anPosition => 'Position (x forward, y left)';
+
+  @override
+  String get anVelocity => 'Velocity (over ground)';
+
+  @override
+  String get anRelVelocity => 'Relative velocity (to vehicle)';
+
+  @override
+  String get anVelocityStd => 'Velocity uncertainty';
+
+  @override
+  String get anHits => 'Measurement count';
+
+  @override
+  String anXY(String x, String y) {
+    return 'x $x · y $y';
+  }
+
+  @override
+  String anMpsXY(String x, String y) {
+    return 'x $x · y $y m/s';
+  }
+
+  @override
+  String get anBySide => 'By side';
+
+  @override
+  String get anAssessments => 'Assessments';
+
+  @override
+  String get anNoAssessments => 'No assessments right now.';
+
+  @override
+  String get anZoneLevel => 'Zone level';
+
+  @override
+  String get anCurrentDistance => 'Current distance (body to body)';
+
+  @override
+  String get anClosingSpeed => 'Closing speed';
+
+  @override
+  String get anTimeOfMinDistance => 'Time to closest approach';
+
+  @override
+  String get anZones => 'Zones';
+
+  @override
+  String get anRiskNote =>
+      'Risk thresholds are experimental and not validated with field data. The risk engine never sees the simulation\'s ground truth; it only uses tracks derived from sensor data.';
+
+  @override
   String get camPrivacy =>
       'Images are processed only on this device, in memory. They are not saved or sent anywhere. No audio is recorded.';
 

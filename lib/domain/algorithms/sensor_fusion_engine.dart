@@ -48,6 +48,47 @@ class FusionStats {
     selfDetectionsRejected = 0;
     detectionsBySensor.clear();
   }
+
+  FusionSnapshot snapshot() => FusionSnapshot(
+    framesProcessed: framesProcessed,
+    framesDroppedStale: framesDroppedStale,
+    framesDroppedUnknownSensor: framesDroppedUnknownSensor,
+    detections: detections,
+    outliersRejected: outliersRejected,
+    selfDetectionsRejected: selfDetectionsRejected,
+    detectionsBySensor: Map.unmodifiable(detectionsBySensor),
+  );
+}
+
+/// Füzyon sayaçlarının bir andaki değişmez kopyası (oturum başından beri).
+class FusionSnapshot {
+  const FusionSnapshot({
+    this.framesProcessed = 0,
+    this.framesDroppedStale = 0,
+    this.framesDroppedUnknownSensor = 0,
+    this.detections = 0,
+    this.outliersRejected = 0,
+    this.selfDetectionsRejected = 0,
+    this.detectionsBySensor = const {},
+  });
+
+  final int framesProcessed;
+
+  /// Çok eski zaman damgası nedeniyle atılan çerçeveler.
+  final int framesDroppedStale;
+
+  /// Tanımsız sensörden geldiği için atılan çerçeveler.
+  final int framesDroppedUnknownSensor;
+
+  /// Takip motoruna verilen algılama sayısı.
+  final int detections;
+
+  /// Geçersiz veya aykırı olduğu için atılan ölçümler.
+  final int outliersRejected;
+
+  /// Aracın kendi gövdesine (veya römorkuna) ait olduğu için atılanlar.
+  final int selfDetectionsRejected;
+  final Map<String, int> detectionsBySensor;
 }
 
 /// Sensör füzyon motoru.

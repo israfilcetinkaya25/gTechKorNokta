@@ -31,7 +31,9 @@
 | 11 | Senaryo adları ve açıklamaları yalnızca Türkçe | İngilizce arayüzde senaryo metinleri Türkçe kalır | Açık |
 | 12 | Sensör yerleşimi arayüzden düzenlenemiyor | Yerleşim geometriden otomatik türetilir | Aşama 12 |
 | 13 | Kaydedilen oturumlar oynatılamıyor ve dışa aktarılamıyor | "Oturumları kaydet" yalnızca veriyi saklar | Aşama 10 |
-| 14 | Füzyon, takip, risk analizi, test merkezi, istatistik, kalibrasyon, sistem sağlığı, montaj rehberi ekranları yok | "Diğer" menüsünde aşama numarasıyla devre dışı gösterilir | Aşama 09–13 |
+| 14 | Test merkezi, istatistik, raporlar, kalibrasyon, sensör yerleşimi, sistem sağlığı, montaj rehberi ekranları yok | "Diğer" menüsünde aşama numarasıyla devre dışı gösterilir | Aşama 10–13 |
+| 14a | Sağ arkadaki hedefin takibinde sol yan kamera da "katkı veren sensör" olarak göründü (varsayılan senaryo, 6. saniye) | Sanal kameranın aracın kendi gövdesinin arkasını görmesi veya yön eşleştirmesi kaynaklı olabilir; **nedeni incelenmedi** | Açık — incelenecek |
+| 14b | Analiz ekranları anlık değerleri gösterir; geçmiş grafiği yok | Zaman içindeki değişim izlenemez | Aşama 11 (istatistik) |
 | 15 | Profil dışa aktarma panoya kopyalama ile yapılıyor | Dosya paylaşımı yok | Aşama 10 |
 | 16 | Elle sürüşte hedef hız üst sınırı 90 km/h | — | Tasarım gereği |
 

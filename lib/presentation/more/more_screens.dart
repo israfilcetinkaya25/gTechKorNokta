@@ -43,9 +43,9 @@ class MoreScreen extends StatelessWidget {
           item(Icons.sensors, l.titleSensorCenter, '/more/sensors'),
           item(Icons.history, l.titleAlertHistory, '/more/alerts'),
           item(Icons.photo_camera_outlined, l.titleCamera, '/more/camera'),
-          soon(Icons.hub_outlined, l.titleFusion, 9),
-          soon(Icons.track_changes, l.titleTracking, 9),
-          soon(Icons.analytics_outlined, l.titleRisk, 9),
+          item(Icons.hub_outlined, l.titleFusion, '/more/fusion'),
+          item(Icons.track_changes, l.titleTracking, '/more/tracking'),
+          item(Icons.analytics_outlined, l.titleRisk, '/more/risk'),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: SectionTitle(l.sectionVehicle),

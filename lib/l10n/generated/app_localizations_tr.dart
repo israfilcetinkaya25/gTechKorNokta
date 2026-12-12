@@ -1298,6 +1298,127 @@ class AppLocalizationsTr extends AppLocalizations {
       'Bu modda araçta mesafe ölçen bir sensör yoktur. Telefon kendi hareketini ölçer; kamera açıksa nesneleri de algılar ama mesafeyi yalnızca tahmin eder. Bu yüzden bölgeler \"Veri yetersiz\" olarak bildirilir.';
 
   @override
+  String get anNoSession => 'Veri için bir oturum başlatın.';
+
+  @override
+  String get anSinceStart => 'Oturum başından beri';
+
+  @override
+  String get anFramesProcessed => 'İşlenen sensör çerçevesi';
+
+  @override
+  String get anFramesDroppedStale => 'Atılan çerçeve (çok eski)';
+
+  @override
+  String get anFramesDroppedUnknown => 'Atılan çerçeve (tanımsız sensör)';
+
+  @override
+  String get anDetections => 'Takibe verilen algılama';
+
+  @override
+  String get anOutliers => 'Atılan ölçüm (geçersiz / aykırı)';
+
+  @override
+  String get anSelfDetections => 'Atılan ölçüm (aracın kendi gövdesi)';
+
+  @override
+  String get anBySensor => 'Sensör başına katkı';
+
+  @override
+  String anDetectionCount(String count) {
+    return '$count algılama';
+  }
+
+  @override
+  String get anEgoEstimate => 'Araç hareket kestirimi';
+
+  @override
+  String get anEgoFromSensors => 'Sensörlerden kestirildi';
+
+  @override
+  String get anYawRate => 'Sapma hızı';
+
+  @override
+  String get anManeuver => 'Manevra';
+
+  @override
+  String get anConfidence => 'Güven';
+
+  @override
+  String get anTracks => 'Takipler';
+
+  @override
+  String anTracksSummary(String coasting, String confirmed, String tentative) {
+    return '$confirmed doğrulanmış · $tentative aday · $coasting tahminle sürüyor';
+  }
+
+  @override
+  String get anFusionNote =>
+      'Her sensör yalnızca gerçekten ölçtüğü büyüklüğe katkı verir: radar konum ve radyal hız, LiDAR ve ultrasonik konum, kamera sınıf ve yön. Gerçek ve sentetik ölçümler aynı takipte birleştirilmez.';
+
+  @override
+  String get anNoTracks => 'Şu an takip edilen hedef yok.';
+
+  @override
+  String get anConfirmed => 'Doğrulandı';
+
+  @override
+  String get anTentative => 'Aday';
+
+  @override
+  String get anPosition => 'Konum (x ileri, y sol)';
+
+  @override
+  String get anVelocity => 'Hız (yere göre)';
+
+  @override
+  String get anRelVelocity => 'Bağıl hız (araca göre)';
+
+  @override
+  String get anVelocityStd => 'Hız belirsizliği';
+
+  @override
+  String get anHits => 'Ölçüm sayısı';
+
+  @override
+  String anXY(String x, String y) {
+    return 'x $x · y $y';
+  }
+
+  @override
+  String anMpsXY(String x, String y) {
+    return 'x $x · y $y m/s';
+  }
+
+  @override
+  String get anBySide => 'Taraflara göre';
+
+  @override
+  String get anAssessments => 'Değerlendirmeler';
+
+  @override
+  String get anNoAssessments => 'Şu an değerlendirme yok.';
+
+  @override
+  String get anZoneLevel => 'Bölge düzeyi';
+
+  @override
+  String get anCurrentDistance => 'Şu anki mesafe (gövdeler arası)';
+
+  @override
+  String get anClosingSpeed => 'Yaklaşma hızı';
+
+  @override
+  String get anTimeOfMinDistance => 'En yakın ana kalan süre';
+
+  @override
+  String get anZones => 'Bölgeler';
+
+  @override
+  String get anRiskNote =>
+      'Risk eşikleri deneyseldir ve saha verisiyle doğrulanmamıştır. Risk motoru simülasyonun gerçek durumunu görmez; yalnızca sensör verisinden türetilen takipleri kullanır.';
+
+  @override
   String get camPrivacy =>
       'Görüntü yalnızca bu cihazda, bellekte işlenir. Kaydedilmez ve hiçbir yere gönderilmez. Ses kaydı yapılmaz.';
 

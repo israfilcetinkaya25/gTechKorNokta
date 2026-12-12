@@ -19,6 +19,7 @@ class PipelineOutput {
     required this.risk,
     required this.sensorStatus,
     required this.rawPoints,
+    this.fusion = const FusionSnapshot(),
   });
 
   final double time;
@@ -31,6 +32,9 @@ class PipelineOutput {
   final RiskSummary risk;
   final Map<String, SensorStatus> sensorStatus;
   final List<RawDetectionPoint> rawPoints;
+
+  /// Füzyon sayaçları (oturum başından beri).
+  final FusionSnapshot fusion;
 
   int get confirmedTrackCount => tracks.where((t) => t.confirmed).length;
 }
@@ -107,6 +111,7 @@ class PerceptionPipeline {
       risk: risk,
       sensorStatus: status,
       rawPoints: fusion.recentPoints,
+      fusion: fusion.stats.snapshot(),
     );
   }
 }

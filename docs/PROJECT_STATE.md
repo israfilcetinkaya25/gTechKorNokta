@@ -2,7 +2,7 @@
 
 **Son güncelleme:** 12.12.2026
 **Dal:** `develop` (yerelde; uzak depoda yalnızca `main` üzerinde ilk commit var)
-**Sürüm:** 0.3.0 — çevrimdışı MVP + telefon sensörleri + kamera ile nesne algılama
+**Sürüm:** 0.4.0 — çevrimdışı MVP + telefon sensörleri + kamera ile nesne algılama + analiz ekranları
 
 ## Aşama durumu
 
@@ -17,7 +17,7 @@
 | 06 | Uyarı sistemi, MVP | Tamamlandı — **ilk çevrimdışı MVP** |
 | 07 | Telefon sensörleri (IMU, GPS), çalışma modları | Tamamlandı (montaj kalibrasyonu Aşama 12'de) |
 | 08 | Kamera ve cihaz üstü nesne algılama | Tamamlandı (gerçek cihazda ve gerçek araçta denenmedi; kamera kalibrasyonu Aşama 12'de) |
-| 09 | Füzyon / takip / risk analiz ekranları | Başlanmadı |
+| 09 | Füzyon / takip / risk analiz ekranları | Tamamlandı |
 | 10 | Kayıt, yeniden oynatma, CSV/JSON dışa aktarma | Kısmen: çerçeve kaydı var, oynatma ve dışa aktarma yok |
 | 11 | Test ve istatistik merkezi, sistem sağlığı ekranı | Kısmen: arayüzsüz senaryo koşucusu var, ekranı yok |
 | 12 | Kalibrasyon, sensör yerleşim düzenleyicisi | Başlanmadı |
@@ -35,6 +35,7 @@
 - Çalışma modları: tam simülasyon, telefon sensörleri, hibrit (panelden seçilir; oynatma Aşama 10'da).
 - Telefon sensörleri: ivmeölçer, jiroskop, GPS; konum izni oturum başlatılırken istenir; duraklatınca dinleme durur.
 - Kamera ve yapay zekâ ekranı: telefonun arka kamerasıyla cihaz üstü nesne algılama (EfficientDet-Lite0, COCO); yaya, bisiklet, motosiklet, otomobil, kamyon, otobüs, hayvan. Varsayılan kapalıdır; kamera izni oturum başlatılırken istenir. Görüntü kaydedilmez. Mesafe yalnızca "tahmin" olarak gösterilir; tahmine dayalı risk "orta"yı aşamaz.
+- Analiz ekranları: sensör füzyonu (sayaçlar, sensör başına katkı, araç hareket kestirimi), nesne takibi (her takibin konumu, hızı, belirsizliği, kaynağı), risk analizi (taraf başına seviye, nedenler, TTC, en küçük mesafe, yaklaşma hızı, güven).
 - Sensör merkezi: sensör başına durum, son veri zamanı, veri kaybı, aç/kapat; telefon sensörlerinin canlı ham değerleri.
 - Uyarılar: görsel şerit, ses, titreşim, konuşma; geçmiş (gerçek / simülasyon süzgeci).
 - Ayarlar: tema, dil, hız birimi, uyarı kanalları, deneysel risk eşikleri, performans modu, kayıt saklama, geçmişi silme.
@@ -44,11 +45,12 @@
 | Denetim | Sonuç |
 |---|---|
 | `flutter analyze` | Sorun yok |
-| `flutter test` | 175 / 175 geçti |
+| `flutter test` | 179 / 179 geçti |
 | `dart run tools/run_scenarios.dart` | Beklentisi olan 19 senaryonun 19'u geçti |
 | `flutter build apk --debug` | Başarılı |
 | Emülatör (Pixel 6a AVD) | Kurulum, ilk kurulum akışı, panel, radar, simülasyon, profil ekranları elle denendi |
 | Telefon modu (emülatörün sanal sensörleriyle) | Konum izni penceresi kullanım anında açıldı; IMU ve GPS "Etkin" göründü; risk "Veri yetersiz" bildirildi |
+| Analiz ekranları (emülatör, varsayılan senaryo 6. saniyede duraklatılarak) | Üç ekran da hattın değerlerini gösterdi; hata kaydı yok |
 | Kamera (emülatörün yapay kamerasıyla) | Kamera izni kullanım anında soruldu; önizleme geldi; model yüklendi ve kare işledi (emülatörde ≈ 0,8 kare/s — gerçek cihaz hızı değildir) |
 | Model (emülatörde, gerçek bir sokak fotoğrafıyla, elle) | Otobüs ve üç yaya doğru kutularla algılandı; dört görüntü dönüş açısında aynı sonuç. Tek fotoğraf — doğruluk ölçümü değildir |
 | Kamera (gerçek cihaz, gerçek araç, canlı trafik görüntüsü) | **Denenmedi** |

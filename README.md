@@ -11,6 +11,7 @@ G-TECH DENEYAP Teknoloji Takımı'nın, farklı araç türlerinin kör noktalar�
 - Üç çalışma modu: tam simülasyon, telefon sensörleri (gerçek IMU ve GPS), hibrit. Gerçek ve sentetik veri her zaman ayrı etiketlenir.
 - İsteğe bağlı **kamera ile cihaz üstü nesne algılama** (yaya, bisiklet, motosiklet, otomobil, kamyon, otobüs). Görüntü kaydedilmez ve cihazdan çıkmaz; kamera mesafesi yalnızca tahmindir.
 - Sensör füzyonu → nesne takibi → risk analizi → uyarı zinciri gerçek zamanlı çalışır; sonuç 2B radar ekranında gösterilir.
+- Füzyon, takip ve risk hesabının ara değerlerini gösteren **analiz ekranları**.
 - 20 hazır senaryo, elle sürüş ve sürükle-bırak sahne düzenleme içeren simülasyon laboratuvarı.
 - Görsel, sesli, titreşimli ve konuşmalı uyarılar; uyarı geçmişi yerel SQLite veri tabanında saklanır.
 - Türkçe / İngilizce arayüz, açık / koyu tema.

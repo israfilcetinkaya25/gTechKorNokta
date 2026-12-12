@@ -7,7 +7,7 @@
 | Denetim | Komut | Sonuç |
 |---|---|---|
 | Statik analiz | `flutter analyze` | Sorun yok |
-| Birim + widget testleri | `flutter test` | 175 / 175 geçti |
+| Birim + widget testleri | `flutter test` | 179 / 179 geçti |
 | Senaryo koşusu | `dart run tools/run_scenarios.dart` | Beklentisi olan 19 senaryonun 19'u geçti |
 | Hata ayıklama APK'sı | `flutter build apk --debug` | Derlendi |
 | Emülatör denemesi | Pixel 6a AVD, elle | Açılış, ilk kurulum, panel, radar, simülasyon, profil ekranları çalıştı |

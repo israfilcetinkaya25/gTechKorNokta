@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import '../presentation/analysis/analysis_screens.dart';
 import '../presentation/camera/camera_screen.dart';
 import '../presentation/dashboard/dashboard_screen.dart';
 import '../presentation/more/more_screens.dart';
@@ -70,6 +71,18 @@ GoRouter createRouter({String initialLocation = '/'}) => GoRouter(
                 GoRoute(
                   path: 'camera',
                   builder: (_, _) => const CameraScreen(),
+                ),
+                GoRoute(
+                  path: 'fusion',
+                  builder: (_, _) => const FusionScreen(),
+                ),
+                GoRoute(
+                  path: 'tracking',
+                  builder: (_, _) => const TrackingScreen(),
+                ),
+                GoRoute(
+                  path: 'risk',
+                  builder: (_, _) => const RiskAnalysisScreen(),
                 ),
                 GoRoute(
                   path: 'alerts',

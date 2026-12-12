@@ -13,7 +13,7 @@ Aşamalar sırayla yürütülür. Her aşamanın sonunda: biçimlendirme, analiz
 | 06 | Uyarılar ve MVP | Uçtan uca çevrimdışı çalışan APK | ✔ |
 | 07 | Telefon sensörleri | IMU ve GPS gerçek veriyle okunur; izinler kullanım anında; bulunmayan sensör "yok" olarak bildirilir | ✔ |
 | 08 | Kamera ve yapay zekâ | Cihaz üstü nesne algılama; görüntü kaydedilmez; mesafe "tahmin" etiketli | ✔ |
-| 09 | Analiz ekranları | Füzyon, takip ve risk hesabının ara değerleri izlenir | |
+| 09 | Analiz ekranları | Füzyon, takip ve risk hesabının ara değerleri izlenir | ✔ |
 | 10 | Kayıt ve oynatma | Oturum kaydedilir, yeniden oynatılır; CSV / JSON dışa aktarma | |
 | 11 | Test ve istatistik | Senaryo testleri uygulamadan koşulur; ölçütler yalnızca referans veriden | |
 | 12 | Kalibrasyon ve sensör yerleşimi | Sensör konumu düzenlenir; telefon montaj kalibrasyonu | |

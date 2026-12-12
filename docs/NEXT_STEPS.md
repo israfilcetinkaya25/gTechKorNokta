@@ -30,14 +30,26 @@ Kalan doğrulama: gerçek cihazda hız ve yatay tutuş; gerçek trafik görünt�
 3. Algılamalar `CameraDetection` olarak hatta girer; mesafe yalnızca tahmin olarak işaretlenir.
 4. Model dosyasının lisansı `docs/REFERENCES.md` içine yazılır.
 
-## Aşama 09 — Analiz ekranları (sıradaki)
+## Aşama 09 — Analiz ekranları (tamamlandı)
+
+Özgün plan:
 
 1. Füzyon ekranı: sensör başına algılama sayıları, eşleşme istatistikleri, ham noktalar.
 2. Takip ekranı: takip listesi (kimlik, sınıf, konum, hız, belirsizlik, yaş, kaynak, tahmin işareti).
 3. Risk ekranı: taraf başına değerlendirme, nedenler, TTC / CPA ara değerleri, güven.
 4. "Diğer" menüsündeki üç devre dışı öğe etkinleştirilir.
 
+## Aşama 10 — Kayıt, yeniden oynatma, dışa aktarma (sıradaki)
+
+1. `ReplaySensorProvider`: kaydedilmiş oturumun çerçevelerini zaman damgasına göre yeniden verir; `DataSource.replay` etiketi korunur.
+2. Oturum listesi ekranı ("Raporlar"): kayıtlı oturumlar, süre, çerçeve ve uyarı sayısı; oynat / sil.
+3. Çalışma modu seçicisinde "Kayıt oynatma" etkinleştirilir.
+4. CSV / JSON dışa aktarma (uyarılar, oturum özeti, çerçeveler). Dosya paylaşımı için paket seçimi önce doğrulanır.
+5. Aynı kayıt iki kez oynatıldığında aynı risk çıktısı (tekrarlanabilirlik testi).
+
 ## Küçük işler (herhangi bir zamanda)
+
+- Sol yan kameranın sağ arkadaki hedefe katkı vermesinin nedeni (KNOWN_ISSUES #14a).
 
 - `RiskConfig.fromJson` / `copyWith` eksik dört alan (KNOWN_ISSUES #9).
 - Senaryo adlarının yerelleştirilmesi (#11).

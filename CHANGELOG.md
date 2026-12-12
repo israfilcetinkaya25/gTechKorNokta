@@ -1,5 +1,15 @@
 # Değişiklik Günlüğü
 
+## [0.4.0] — 12.12.2026 — Analiz ekranları (Aşama 09)
+
+### Eklendi
+
+- Sensör füzyonu analizi: işlenen / atılan çerçeve ve ölçüm sayaçları, sensör başına katkı, araç hareket kestirimi.
+- Nesne takibi ekranı: takip başına konum, hız, bağıl hız, belirsizlik, güven, yaş, katkı veren sensörler, GERÇEK / SENTETİK / TAHMİN etiketleri.
+- Risk analizi ekranı: taraf başına seviye; her değerlendirmenin nedenleri ve ara değerleri.
+- Hat çıktısına füzyon sayaçlarının değişmez kopyası (`FusionSnapshot`).
+- 4 yeni test (toplam 179).
+
 ## [0.3.0] — 12.12.2026 — Kamera ve nesne algılama (Aşama 08)
 
 ### Eklendi

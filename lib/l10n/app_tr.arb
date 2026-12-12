@@ -673,6 +673,83 @@
   "modeChoose": "Çalışma modunu seç",
   "modeReplayPending": "Kayıt oynatma 10. aşamada eklenecek.",
   "modePhoneNote": "Bu modda araçta mesafe ölçen bir sensör yoktur. Telefon kendi hareketini ölçer; kamera açıksa nesneleri de algılar ama mesafeyi yalnızca tahmin eder. Bu yüzden bölgeler \"Veri yetersiz\" olarak bildirilir.",
+  "anNoSession": "Veri için bir oturum başlatın.",
+  "anSinceStart": "Oturum başından beri",
+  "anFramesProcessed": "İşlenen sensör çerçevesi",
+  "anFramesDroppedStale": "Atılan çerçeve (çok eski)",
+  "anFramesDroppedUnknown": "Atılan çerçeve (tanımsız sensör)",
+  "anDetections": "Takibe verilen algılama",
+  "anOutliers": "Atılan ölçüm (geçersiz / aykırı)",
+  "anSelfDetections": "Atılan ölçüm (aracın kendi gövdesi)",
+  "anBySensor": "Sensör başına katkı",
+  "anDetectionCount": "{count} algılama",
+  "@anDetectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "anEgoEstimate": "Araç hareket kestirimi",
+  "anEgoFromSensors": "Sensörlerden kestirildi",
+  "anYawRate": "Sapma hızı",
+  "anManeuver": "Manevra",
+  "anConfidence": "Güven",
+  "anTracks": "Takipler",
+  "anTracksSummary": "{confirmed} doğrulanmış · {tentative} aday · {coasting} tahminle sürüyor",
+  "@anTracksSummary": {
+    "placeholders": {
+      "coasting": {
+        "type": "String"
+      },
+      "confirmed": {
+        "type": "String"
+      },
+      "tentative": {
+        "type": "String"
+      }
+    }
+  },
+  "anFusionNote": "Her sensör yalnızca gerçekten ölçtüğü büyüklüğe katkı verir: radar konum ve radyal hız, LiDAR ve ultrasonik konum, kamera sınıf ve yön. Gerçek ve sentetik ölçümler aynı takipte birleştirilmez.",
+  "anNoTracks": "Şu an takip edilen hedef yok.",
+  "anConfirmed": "Doğrulandı",
+  "anTentative": "Aday",
+  "anPosition": "Konum (x ileri, y sol)",
+  "anVelocity": "Hız (yere göre)",
+  "anRelVelocity": "Bağıl hız (araca göre)",
+  "anVelocityStd": "Hız belirsizliği",
+  "anHits": "Ölçüm sayısı",
+  "anXY": "x {x} · y {y}",
+  "@anXY": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      },
+      "y": {
+        "type": "String"
+      }
+    }
+  },
+  "anMpsXY": "x {x} · y {y} m/s",
+  "@anMpsXY": {
+    "placeholders": {
+      "x": {
+        "type": "String"
+      },
+      "y": {
+        "type": "String"
+      }
+    }
+  },
+  "anBySide": "Taraflara göre",
+  "anAssessments": "Değerlendirmeler",
+  "anNoAssessments": "Şu an değerlendirme yok.",
+  "anZoneLevel": "Bölge düzeyi",
+  "anCurrentDistance": "Şu anki mesafe (gövdeler arası)",
+  "anClosingSpeed": "Yaklaşma hızı",
+  "anTimeOfMinDistance": "En yakın ana kalan süre",
+  "anZones": "Bölgeler",
+  "anRiskNote": "Risk eşikleri deneyseldir ve saha verisiyle doğrulanmamıştır. Risk motoru simülasyonun gerçek durumunu görmez; yalnızca sensör verisinden türetilen takipleri kullanır.",
   "camPrivacy": "Görüntü yalnızca bu cihazda, bellekte işlenir. Kaydedilmez ve hiçbir yere gönderilmez. Ses kaydı yapılmaz.",
   "camModeRequired": "Kamera yalnızca \"Telefon sensörleri\" ve \"Hibrit\" modunda kullanılır.",
   "camUseInSession": "Kamerayla nesne algıla",
