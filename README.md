@@ -1,1 +1,66 @@
-# gTech
+# G-TECH — Akıllı Kör Nokta Algılama, Sensör Simülasyonu ve Dinamik Risk Analiz Sistemi
+
+G-TECH DENEYAP Teknoloji Takımı'nın, farklı araç türlerinin kör noktalarındaki nesneleri algılayan, risk seviyesini hesaplayan ve sürücüyü uyaran sisteminin **mobil prototipi** (`gtech_mobile`).
+
+> **Önemli:** Bu uygulama eğitim ve araştırma prototipidir. Sertifikalı bir otomotiv güvenlik sistemi değildir, gerçek trafikte güvenlik amacıyla kullanılmamalıdır. Fren, gaz veya direksiyona müdahale etmez. UNECE R151/R159 gibi düzenlemelere uygunluk iddiası yoktur.
+
+## Ne yapar?
+
+- Tek bir ortak çekirdek, **dinamik araç profilleriyle** otomobilden treylerli araca kadar farklı araçlara uyarlanır (10 hazır örnek profil + kullanıcı profilleri).
+- Radar, LiDAR, ultrasonik, kamera, IMU, GPS ve tekerlek hızı sensörleri **yazılımla simüle edilir**; harici donanım veya internet gerekmez.
+- Sensör füzyonu → nesne takibi → risk analizi → uyarı zinciri gerçek zamanlı çalışır; sonuç 2B radar ekranında gösterilir.
+- 20 hazır senaryo, elle sürüş ve sürükle-bırak sahne düzenleme içeren simülasyon laboratuvarı.
+- Görsel, sesli, titreşimli ve konuşmalı uyarılar; uyarı geçmişi yerel SQLite veri tabanında saklanır.
+- Türkçe / İngilizce arayüz, açık / koyu tema.
+
+Güncel durum ve yapılmamış işler için: [docs/PROJECT_STATE.md](docs/PROJECT_STATE.md), [docs/KNOWN_ISSUES.md](docs/KNOWN_ISSUES.md).
+
+## Gereksinimler
+
+| Araç | Sürüm (doğrulanan) |
+|---|---|
+| Flutter | 3.32.1 (stable) |
+| Dart | 3.8.1 |
+| Android SDK | compileSdk 36, minSdk 24 (Android 7.0) |
+| NDK | 27.0.12077973 |
+| JDK | 17 veya 21 |
+
+## Çalıştırma
+
+```bash
+flutter pub get
+flutter run                 # bağlı cihaz veya emülatörde
+flutter build apk --debug   # build/app/outputs/flutter-apk/app-debug.apk
+```
+
+## Geliştirme komutları
+
+```bash
+dart format lib test tools          # biçimlendirme
+flutter analyze                     # statik analiz
+flutter test                        # birim + widget testleri
+dart run tools/run_scenarios.dart   # 20 senaryoyu arayüzsüz koşar, ölçüm tablosu basar
+python tools/gen_l10n.py && flutter gen-l10n   # dil metinlerini yeniden üretir
+python tools/gen_sounds.py          # uyarı seslerini yeniden üretir
+```
+
+## Klasör yapısı
+
+```
+lib/
+  core/            Matematik ve geometri (Vec2, Pose2, çokgen işlemleri, RNG)
+  domain/          Modeller, arayüzler, algoritmalar (saf Dart, Flutter'a bağımsız)
+  infrastructure/  Simülasyon, sensör yönetimi, veri tabanı, uyarı çıkışları
+  app/             Tema, yönlendirme, Riverpod sağlayıcıları, oturum denetleyicisi
+  presentation/    Ekranlar ve bileşenler
+  l10n/            ARB dil dosyaları (tools/gen_l10n.py üretir)
+test/              Birim ve widget testleri
+tools/             Geliştirme betikleri
+docs/              Proje belgeleri (kalıcı proje hafızası)
+```
+
+Mimari ayrıntıları: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Katkı kuralları: [CONTRIBUTING.md](CONTRIBUTING.md). Yapay zekâ ajanları için çalışma kuralları: [AGENTS.md](AGENTS.md).
+
+## Gizlilik
+
+Uygulama hesap, bulut veya sunucu kullanmaz. İnternet izni istemez. Şu an yalnızca titreşim izni kullanılır; kamera ve konum izinleri ilgili aşamalarda, kullanım anında istenecektir.
