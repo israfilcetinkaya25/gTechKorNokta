@@ -2489,8 +2489,146 @@ abstract class AppLocalizations {
   /// No description provided for @modePhoneNote.
   ///
   /// In tr, this message translates to:
-  /// **'Bu modda araçta takılı algılama sensörü yoktur; telefon yalnızca kendi hareketini ölçer. Bu yüzden risk \"Veri yetersiz\" olarak bildirilir.'**
+  /// **'Bu modda araçta mesafe ölçen bir sensör yoktur. Telefon kendi hareketini ölçer; kamera açıksa nesneleri de algılar ama mesafeyi yalnızca tahmin eder. Bu yüzden bölgeler \"Veri yetersiz\" olarak bildirilir.'**
   String get modePhoneNote;
+
+  /// No description provided for @camPrivacy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görüntü yalnızca bu cihazda, bellekte işlenir. Kaydedilmez ve hiçbir yere gönderilmez. Ses kaydı yapılmaz.'**
+  String get camPrivacy;
+
+  /// No description provided for @camModeRequired.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera yalnızca \"Telefon sensörleri\" ve \"Hibrit\" modunda kullanılır.'**
+  String get camModeRequired;
+
+  /// No description provided for @camUseInSession.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamerayla nesne algıla'**
+  String get camUseInSession;
+
+  /// No description provided for @camUseInSessionDesc.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera izni oturum başlatılınca istenir. Oturum duraklatılınca kamera kapanır.'**
+  String get camUseInSessionDesc;
+
+  /// No description provided for @camStartHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamerayı açmak için oturumu başlatın.'**
+  String get camStartHint;
+
+  /// No description provided for @camOpening.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera açılıyor…'**
+  String get camOpening;
+
+  /// No description provided for @camAccessDenied.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera izni verilmedi. Kamera kullanılmıyor; uygulamanın geri kalanı çalışmaya devam eder.'**
+  String get camAccessDenied;
+
+  /// No description provided for @camAccessUnavailable.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera veya model kullanılamıyor.'**
+  String get camAccessUnavailable;
+
+  /// No description provided for @camModel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Model'**
+  String get camModel;
+
+  /// No description provided for @camFps.
+  ///
+  /// In tr, this message translates to:
+  /// **'Çıkarım hızı'**
+  String get camFps;
+
+  /// No description provided for @camFpsValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{fps} kare/s'**
+  String camFpsValue(String fps);
+
+  /// No description provided for @camLatency.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kare başına gecikme'**
+  String get camLatency;
+
+  /// No description provided for @camMsValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{ms} ms'**
+  String camMsValue(String ms);
+
+  /// No description provided for @camFrames.
+  ///
+  /// In tr, this message translates to:
+  /// **'İşlenen kare'**
+  String get camFrames;
+
+  /// No description provided for @camError.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son hata'**
+  String get camError;
+
+  /// No description provided for @camDetections.
+  ///
+  /// In tr, this message translates to:
+  /// **'Algılanan nesneler'**
+  String get camDetections;
+
+  /// No description provided for @camNoDetections.
+  ///
+  /// In tr, this message translates to:
+  /// **'Son karede ilgili nesne algılanmadı.'**
+  String get camNoDetections;
+
+  /// No description provided for @camThreshold.
+  ///
+  /// In tr, this message translates to:
+  /// **'En düşük güven puanı'**
+  String get camThreshold;
+
+  /// No description provided for @camBearing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yön'**
+  String get camBearing;
+
+  /// No description provided for @camRangeEstimate.
+  ///
+  /// In tr, this message translates to:
+  /// **'≈ {meters} m (tahmin)'**
+  String camRangeEstimate(String meters);
+
+  /// No description provided for @camNoRangeEstimate.
+  ///
+  /// In tr, this message translates to:
+  /// **'mesafe tahmini yok'**
+  String get camNoRangeEstimate;
+
+  /// No description provided for @camAssumptionNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kameranın araçtaki konumu (arkada, ortada, geriye bakıyor) ve görüş açısı varsayımdır; kalibre edilmemiştir. Mesafe, nesnenin tipik boyundan hesaplanan kaba bir tahmindir; ölçüm değildir. Model sonuçlarının doğruluğu bu uygulamada ölçülmemiştir.'**
+  String get camAssumptionNote;
+
+  /// No description provided for @camHybridNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hibrit modda kamera algılamaları yalnızca bu ekranda gösterilir; sanal sensörlerin takipleriyle birleştirilmez.'**
+  String get camHybridNote;
 
   /// No description provided for @modeHybridNote.
   ///

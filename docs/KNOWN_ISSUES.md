@@ -18,14 +18,20 @@
 
 | # | Konu | Etki | Durum |
 |---|---|---|---|
-| 10 | Oynatma modu yok; telefon modunda kamera yok | Oynatma seçilemez; telefon modu yalnızca IMU ve GPS okur, nesne algılamaz | Aşama 08, 10 |
+| 10 | Oynatma modu yok | Oynatma seçilemez | Aşama 10 |
+| 10d | Kameranın konumu ve görüş açısı varsayımdır | Kamera her zaman "arkada, ortada, geriye bakıyor" kabul edilir; yön ve mesafe tahminleri gerçek montajla uyuşmayabilir | Aşama 12 (kalibrasyon) |
+| 10e | Kamera mesafesi kaba tahmindir | Nesnenin gerçek boyu tipik değerden farklıysa hata büyür; kesilmiş nesnede tahmin yoktur | Kalıcı sınırlama; arayüzde "tahmin" etiketli |
+| 10f | Modelin doğruluğu bu uygulamada ölçülmedi | Yanlış veya kaçan algılama oranı bilinmiyor; gece, yağmur, ters ışık denenmedi | Referans veriyle ölçüm (Aşama 11) |
+| 10g | Kamera yalnızca tek yöne bakar | Tek telefon kamerası bütün kör noktaları göremez | Kalıcı sınırlama |
+| 10h | Telefon yatay tutulduğunda görüntü dönüşü cihazda denenmedi | Dönüş hesabı birim testlidir ama yatay konum yalnızca kodla doğrulandı | Fiziksel cihaz denemesi |
+| 10i | Hata ayıklama (debug) APK'sı büyük (≈ 240 MB) ve INTERNET izni içerir | Flutter'ın hata ayıklama derlemesine özgüdür; sürüm derlemesinde INTERNET izni yoktur | Aşama 15 (sürüm APK'sı) |
 | 10a | Telefonun montaj açısı kalibre edilmiyor | İvme değerleri cihaz eksenlerinde kalır; boyuna/yanal ivme hesaplanmaz | Aşama 12 |
 | 10b | Telefon modunda vites ve sinyal bilgisi yok | Geri gidiş ve dönüş niyeti bilinmez; GPS hızı işaretsizdir | Harici donanım (Aşama 14) |
 | 10c | Hibrit modda gerçek sensörler yalnızca izlenir | Gerçek hareket simülasyonu etkilemez (bilinçli karar) | Tasarım gereği |
 | 11 | Senaryo adları ve açıklamaları yalnızca Türkçe | İngilizce arayüzde senaryo metinleri Türkçe kalır | Açık |
 | 12 | Sensör yerleşimi arayüzden düzenlenemiyor | Yerleşim geometriden otomatik türetilir | Aşama 12 |
 | 13 | Kaydedilen oturumlar oynatılamıyor ve dışa aktarılamıyor | "Oturumları kaydet" yalnızca veriyi saklar | Aşama 10 |
-| 14 | Füzyon, takip, risk analizi, test merkezi, istatistik, kalibrasyon, sistem sağlığı, montaj rehberi, kamera ekranları yok | "Diğer" menüsünde aşama numarasıyla devre dışı gösterilir | Aşama 08–13 |
+| 14 | Füzyon, takip, risk analizi, test merkezi, istatistik, kalibrasyon, sistem sağlığı, montaj rehberi ekranları yok | "Diğer" menüsünde aşama numarasıyla devre dışı gösterilir | Aşama 09–13 |
 | 15 | Profil dışa aktarma panoya kopyalama ile yapılıyor | Dosya paylaşımı yok | Aşama 10 |
 | 16 | Elle sürüşte hedef hız üst sınırı 90 km/h | — | Tasarım gereği |
 
@@ -33,7 +39,7 @@
 
 | # | Konu |
 |---|---|
-| 17 | Fiziksel Android cihazda denenmedi (telefon sensörleri yalnızca emülatörün sanal sensörleriyle denendi) |
+| 17 | Fiziksel Android cihazda denenmedi (telefon sensörleri ve kamera yalnızca emülatörde denendi; gerçek cihazdaki çıkarım hızı bilinmiyor) |
 | 18 | Ses, titreşim ve konuşma çıkışı gerçek donanımda doğrulanmadı |
 | 19 | Türkçe konuşma motoru cihazda kurulu değilse konuşmalı uyarı sessiz kalır; hata yalnızca içeride tutulur, kullanıcıya gösterilmez |
 | 20 | CI iş akışı henüz GitHub'da çalıştırılmadı |

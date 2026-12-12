@@ -1297,7 +1297,88 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get modePhoneNote =>
-      'In this mode there is no perception sensor on the vehicle; the phone only measures its own motion. Risk is therefore reported as \"Insufficient data\".';
+      'In this mode there is no ranging sensor on the vehicle. The phone measures its own motion; with the camera on it also detects objects but can only estimate range. Zones are therefore reported as \"Insufficient data\".';
+
+  @override
+  String get camPrivacy =>
+      'Images are processed only on this device, in memory. They are not saved or sent anywhere. No audio is recorded.';
+
+  @override
+  String get camModeRequired =>
+      'The camera is only used in \"Phone sensors\" and \"Hybrid\" modes.';
+
+  @override
+  String get camUseInSession => 'Detect objects with the camera';
+
+  @override
+  String get camUseInSessionDesc =>
+      'Camera permission is requested when the session starts. The camera turns off when the session is paused.';
+
+  @override
+  String get camStartHint => 'Start the session to turn the camera on.';
+
+  @override
+  String get camOpening => 'Opening camera…';
+
+  @override
+  String get camAccessDenied =>
+      'Camera permission was not granted. The camera is not used; the rest of the app keeps working.';
+
+  @override
+  String get camAccessUnavailable => 'The camera or the model is unavailable.';
+
+  @override
+  String get camModel => 'Model';
+
+  @override
+  String get camFps => 'Inference rate';
+
+  @override
+  String camFpsValue(String fps) {
+    return '$fps fps';
+  }
+
+  @override
+  String get camLatency => 'Latency per frame';
+
+  @override
+  String camMsValue(String ms) {
+    return '$ms ms';
+  }
+
+  @override
+  String get camFrames => 'Frames processed';
+
+  @override
+  String get camError => 'Last error';
+
+  @override
+  String get camDetections => 'Detected objects';
+
+  @override
+  String get camNoDetections => 'No relevant object in the last frame.';
+
+  @override
+  String get camThreshold => 'Minimum confidence';
+
+  @override
+  String get camBearing => 'Bearing';
+
+  @override
+  String camRangeEstimate(String meters) {
+    return '≈ $meters m (estimate)';
+  }
+
+  @override
+  String get camNoRangeEstimate => 'no range estimate';
+
+  @override
+  String get camAssumptionNote =>
+      'The camera\'s position on the vehicle (rear, centred, facing backwards) and its field of view are assumptions; they are not calibrated. Range is a rough estimate from the object\'s typical height, not a measurement. The accuracy of the model\'s results has not been measured in this app.';
+
+  @override
+  String get camHybridNote =>
+      'In hybrid mode camera detections are only shown on this screen; they are not merged with tracks from the virtual sensors.';
 
   @override
   String get modeHybridNote =>

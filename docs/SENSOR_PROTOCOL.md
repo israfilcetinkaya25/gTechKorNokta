@@ -21,7 +21,8 @@ abstract interface class SensorProvider {
 | Kaynak | Sınıf | Durum |
 |---|---|---|
 | Simülasyon | `SimulatedSensorProvider` | Çalışıyor |
-| Telefon | `PhoneSensorProvider` (IMU, GPS) | Çalışıyor; kamera Aşama 08 |
+| Telefon | `PhoneSensorProvider` (IMU, GPS) | Çalışıyor |
+| Telefon kamerası | `CameraSensorProvider` | Çalışıyor (emülatörde doğrulandı) |
 | Kayıt oynatma | `ReplaySensorProvider` | Aşama 10 |
 | Harici donanım | `ExternalSensorProvider` + sahte adaptör | Aşama 14 |
 
@@ -45,6 +46,22 @@ abstract interface class SensorProvider {
 - **Durdurma:** oturum duraklatılınca veya uygulama arka plana geçince bütün dinleyiciler kapatılır.
 - Yeni ölçüm yoksa çerçeve yollanmaz; sensör sağlığı bunu "veri yok" olarak gösterir.
 
+## Telefon kamerası
+
+`CameraSensorProvider`, `CameraDetectionSource` soyutlaması üzerinden çalışır (gerçek: `DeviceCameraDetectionSource` — `camera` + `ObjectDetectorModel`; testte sahte kaynak).
+
+Kare → YUV 4:2:0'dan dik RGB'ye (320×320) → model → kutular → `CameraDetection` ölçümleri.
+
+- **Varsayılan kapalıdır.** Kullanıcı kamera ekranından açar; izin oturum başlatılırken istenir; oturum duraklatılınca kamera kapanır.
+- **Görüntü saklanmaz ve gönderilmez.** Kareler yalnızca bellekte işlenir; ses açılmaz.
+- **Her işlenen kare bir çerçeve yollar**; ilgili nesne yoksa ölçüm listesi boştur.
+- **Süzme:** güven puanı eşiğin (varsayılan 0,5) altındakiler ve araç/yaya/hayvan dışındaki etiketler hatta girmez.
+- **Yön (`azimuth`):** kutunun merkezinden ve yatay görüş açısından. Görüş açısı (0,87 rad) VARSAYIMDIR, cihazdan okunmaz.
+- **Mesafe (`estimatedRange`):** kutu yüksekliği ve sınıfın tipik boyundan TAHMİN. Kutu görüntünün üst/alt kenarına dayanıyorsa veya çok küçükse `null`. Hiçbir yerde ölçüm olarak sunulmaz; takipte `rangeIsEstimate` olarak taşınır ve risk "orta" ile sınırlanır.
+- **Konum:** kameranın aracın arkasında, ortada, geriye baktığı VARSAYILIR (kalibrasyon Aşama 12).
+- **Zaman damgası:** karenin alındığı an (çıkarım gecikmesi düşülür).
+- **Sağlık:** beklenen en düşük hız 1 kare/s; gerçek hız ölçülüp kamera ekranında gösterilir.
+
 ### Modlara göre kullanım
 
 | Mod | Simülasyon | Telefon sensörleri | Araç hareket kestirimi |
@@ -53,7 +70,7 @@ abstract interface class SensorProvider {
 | Telefon sensörleri | Hayır | Evet | Telefonun GPS hızı ve sapma hızından |
 | Hibrit | Evet | Evet (yalnızca izlenir ve gösterilir) | Sanal sensörlerden — gerçek veri karıştırılmaz |
 
-Telefon modunda araçta algılama sensörü olmadığı için risk motoru her taraf için "veri yetersiz" bildirir.
+Telefon modunda araçta mesafe ölçen sensör olmadığı için risk motoru bölgeler için "veri yetersiz" bildirir. Kamera açıksa algılanan nesneler takip edilir, ancak mesafe tahmin olduğundan bunlara dayalı risk "orta"yı aşamaz. Hibrit modda kamera algılamaları yalnızca kamera ekranında gösterilir ve sağlığı izlenir; sanal sensörlerin takipleriyle birleştirilmez.
 
 ## Sensör sağlığı
 

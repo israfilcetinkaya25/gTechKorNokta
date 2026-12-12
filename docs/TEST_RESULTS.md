@@ -7,7 +7,7 @@
 | Denetim | Komut | Sonuç |
 |---|---|---|
 | Statik analiz | `flutter analyze` | Sorun yok |
-| Birim + widget testleri | `flutter test` | 145 / 145 geçti |
+| Birim + widget testleri | `flutter test` | 175 / 175 geçti |
 | Senaryo koşusu | `dart run tools/run_scenarios.dart` | Beklentisi olan 19 senaryonun 19'u geçti |
 | Hata ayıklama APK'sı | `flutter build apk --debug` | Derlendi |
 | Emülatör denemesi | Pixel 6a AVD, elle | Açılış, ilk kurulum, panel, radar, simülasyon, profil ekranları çalıştı |
@@ -42,6 +42,21 @@ Sütunlar: TP / FP / FN = doğru / yanlış / kaçan takip örneği, P = kesinli
 | profile_change | Geçti | sağ: orta | 195 | 0 | 5 | 1,00 | 0,97 | 0,02 | 0,11 | 0,36 | 0,06 | 0 |
 | tractor_trailer | Geçti | sağ: kritik | 121 | 0 | 113 | 1,00 | 0,52 | 0,10 | 0,37 | 0,24 | 0,06 | 1 |
 | custom_template | Beklenti tanımlı değil | sol: orta, sağ: orta | 164 | 73 | 12 | 0,69 | 0,93 | 0,18 | 0,88 | 0,36 | 0,06 | 1 |
+
+## Kamera ve nesne algılama — elle doğrulama (emülatör)
+
+Otomatik testler kamerayı ve modeli sahte kaynakla sınar (geometri, model çıktısı çözümleme, YUV→RGB dönüşümü, izin reddi, modlar). Gerçek model ayrıca emülatörde elle denendi:
+
+| Denetim | Sonuç |
+|---|---|
+| Kamera izni | Oturum başlatılınca soruldu (uygulama açılışında değil) |
+| Önizleme ve kare akışı (emülatörün yapay kamerası) | Çalıştı; sahnede araç/yaya olmadığı için algılama listesi boştu |
+| Çıkarım hızı (x86 emülatör, hata ayıklama derlemesi) | ≈ 0,8 kare/s, kare başına ≈ 1,0–1,4 s. **Gerçek cihaz hızı değildir.** |
+| Model + çözümleme, gerçek bir sokak fotoğrafıyla (geçici sınama girişi; depoda yok) | Otobüs %76, yayalar %77 / %69 / %52; kutular fotoğraftaki konumlarla uyumlu |
+| Görüntü dönüşü (0°, 90°, 180°, 270° sensör yönü benzetimi) | Dört açıda da aynı nesneler ve kutular |
+| Emülatörün "sanal sahne" kamerası | Bu makinede kare üretmedi; kullanılamadı |
+
+Bu tek fotoğraflık bir çalışırlık denetimidir. Algılama doğruluğu, yanlış alarm ve kaçırma oranı **ölçülmemiştir**.
 
 ## Sonuçların yorumu
 

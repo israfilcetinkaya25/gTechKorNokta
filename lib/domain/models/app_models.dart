@@ -18,6 +18,7 @@ class AppSettings {
     this.performanceMode = false,
     this.showCoverage = false,
     this.showRawPoints = false,
+    this.cameraEnabled = false,
     this.cameraConfidenceThreshold = 0.5,
     this.cameraResolution = 'medium',
     this.aiMaxFps = 8,
@@ -52,6 +53,7 @@ class AppSettings {
       performanceMode: j['performanceMode'] as bool? ?? d.performanceMode,
       showCoverage: j['showCoverage'] as bool? ?? d.showCoverage,
       showRawPoints: j['showRawPoints'] as bool? ?? d.showRawPoints,
+      cameraEnabled: j['cameraEnabled'] as bool? ?? d.cameraEnabled,
       cameraConfidenceThreshold:
           (j['cameraConfidenceThreshold'] as num?)?.toDouble() ??
           d.cameraConfidenceThreshold,
@@ -83,6 +85,9 @@ class AppSettings {
   final bool showRawPoints;
 
   /// Kamera algılamalarının gösterileceği en düşük güven skoru (0–1).
+  /// Telefon/hibrit modunda kamera ile nesne algılama kullanılsın mı.
+  /// Varsayılan kapalıdır; kullanıcı kamera ekranından açar.
+  final bool cameraEnabled;
   final double cameraConfidenceThreshold;
 
   /// 'low', 'medium' veya 'high'.
@@ -112,6 +117,7 @@ class AppSettings {
     bool? performanceMode,
     bool? showCoverage,
     bool? showRawPoints,
+    bool? cameraEnabled,
     double? cameraConfidenceThreshold,
     String? cameraResolution,
     int? aiMaxFps,
@@ -132,6 +138,7 @@ class AppSettings {
     performanceMode: performanceMode ?? this.performanceMode,
     showCoverage: showCoverage ?? this.showCoverage,
     showRawPoints: showRawPoints ?? this.showRawPoints,
+    cameraEnabled: cameraEnabled ?? this.cameraEnabled,
     cameraConfidenceThreshold:
         cameraConfidenceThreshold ?? this.cameraConfidenceThreshold,
     cameraResolution: cameraResolution ?? this.cameraResolution,
@@ -155,6 +162,7 @@ class AppSettings {
     'performanceMode': performanceMode,
     'showCoverage': showCoverage,
     'showRawPoints': showRawPoints,
+    'cameraEnabled': cameraEnabled,
     'cameraConfidenceThreshold': cameraConfidenceThreshold,
     'cameraResolution': cameraResolution,
     'aiMaxFps': aiMaxFps,

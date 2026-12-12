@@ -672,7 +672,51 @@
   "setShowOnboarding": "İlk kurulum ekranını yeniden göster",
   "modeChoose": "Çalışma modunu seç",
   "modeReplayPending": "Kayıt oynatma 10. aşamada eklenecek.",
-  "modePhoneNote": "Bu modda araçta takılı algılama sensörü yoktur; telefon yalnızca kendi hareketini ölçer. Bu yüzden risk \"Veri yetersiz\" olarak bildirilir.",
+  "modePhoneNote": "Bu modda araçta mesafe ölçen bir sensör yoktur. Telefon kendi hareketini ölçer; kamera açıksa nesneleri de algılar ama mesafeyi yalnızca tahmin eder. Bu yüzden bölgeler \"Veri yetersiz\" olarak bildirilir.",
+  "camPrivacy": "Görüntü yalnızca bu cihazda, bellekte işlenir. Kaydedilmez ve hiçbir yere gönderilmez. Ses kaydı yapılmaz.",
+  "camModeRequired": "Kamera yalnızca \"Telefon sensörleri\" ve \"Hibrit\" modunda kullanılır.",
+  "camUseInSession": "Kamerayla nesne algıla",
+  "camUseInSessionDesc": "Kamera izni oturum başlatılınca istenir. Oturum duraklatılınca kamera kapanır.",
+  "camStartHint": "Kamerayı açmak için oturumu başlatın.",
+  "camOpening": "Kamera açılıyor…",
+  "camAccessDenied": "Kamera izni verilmedi. Kamera kullanılmıyor; uygulamanın geri kalanı çalışmaya devam eder.",
+  "camAccessUnavailable": "Kamera veya model kullanılamıyor.",
+  "camModel": "Model",
+  "camFps": "Çıkarım hızı",
+  "camFpsValue": "{fps} kare/s",
+  "@camFpsValue": {
+    "placeholders": {
+      "fps": {
+        "type": "String"
+      }
+    }
+  },
+  "camLatency": "Kare başına gecikme",
+  "camMsValue": "{ms} ms",
+  "@camMsValue": {
+    "placeholders": {
+      "ms": {
+        "type": "String"
+      }
+    }
+  },
+  "camFrames": "İşlenen kare",
+  "camError": "Son hata",
+  "camDetections": "Algılanan nesneler",
+  "camNoDetections": "Son karede ilgili nesne algılanmadı.",
+  "camThreshold": "En düşük güven puanı",
+  "camBearing": "Yön",
+  "camRangeEstimate": "≈ {meters} m (tahmin)",
+  "@camRangeEstimate": {
+    "placeholders": {
+      "meters": {
+        "type": "String"
+      }
+    }
+  },
+  "camNoRangeEstimate": "mesafe tahmini yok",
+  "camAssumptionNote": "Kameranın araçtaki konumu (arkada, ortada, geriye bakıyor) ve görüş açısı varsayımdır; kalibre edilmemiştir. Mesafe, nesnenin tipik boyundan hesaplanan kaba bir tahmindir; ölçüm değildir. Model sonuçlarının doğruluğu bu uygulamada ölçülmemiştir.",
+  "camHybridNote": "Hibrit modda kamera algılamaları yalnızca bu ekranda gösterilir; sanal sensörlerin takipleriyle birleştirilmez.",
   "modeHybridNote": "Simülasyon değişmeden çalışır. Telefonun gerçek sensörleri ayrıca okunur ve GERÇEK etiketiyle gösterilir; sanal aracın hareketine karıştırılmaz.",
   "modeNoSimulation": "Bu modda simülasyon kullanılmıyor. Senaryo ve sahne kontrolleri kapalı.",
   "phoneLiveTitle": "Telefon sensörleri (canlı)",

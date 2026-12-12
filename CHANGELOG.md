@@ -1,5 +1,23 @@
 # Değişiklik Günlüğü
 
+## [0.3.0] — 12.12.2026 — Kamera ve nesne algılama (Aşama 08)
+
+### Eklendi
+
+- Kamera ve yapay zekâ ekranı: canlı önizleme, algılama kutuları, model adı, ölçülen çıkarım hızı ve gecikme, güven eşiği.
+- Cihaz üstü nesne algılama: EfficientDet-Lite0 (COCO), `tflite_flutter` ile ayrı yalıtkanda.
+- `CameraSensorProvider`: algılamalar ortak sensör sözleşmesiyle hatta girer; mesafe yalnızca tahmin olarak işaretlenir.
+- Kamera izni kullanım anında; reddedilirse uygulama kamerasız çalışır.
+- 20 yeni test (toplam 175).
+
+### Değişti
+
+- Eklentilerin eklediği kullanılmayan izinler (ses kaydı, depolama, telefon durumu) kaldırıldı.
+
+### Doğrulanmadı
+
+- Gerçek cihazda çıkarım hızı, yatay tutuş, gerçek trafik görüntüsü. Modelin doğruluğu ölçülmedi.
+
 ## [0.2.0] — 12.12.2026 — Telefon sensörleri (Aşama 07)
 
 ### Eklendi

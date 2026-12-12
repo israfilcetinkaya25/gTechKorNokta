@@ -1,5 +1,6 @@
 import 'package:go_router/go_router.dart';
 
+import '../presentation/camera/camera_screen.dart';
 import '../presentation/dashboard/dashboard_screen.dart';
 import '../presentation/more/more_screens.dart';
 import '../presentation/more/settings_screen.dart';
@@ -65,6 +66,10 @@ GoRouter createRouter({String initialLocation = '/'}) => GoRouter(
                 GoRoute(
                   path: 'sensors',
                   builder: (_, _) => const SensorCenterScreen(),
+                ),
+                GoRoute(
+                  path: 'camera',
+                  builder: (_, _) => const CameraScreen(),
                 ),
                 GoRoute(
                   path: 'alerts',

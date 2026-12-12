@@ -47,6 +47,10 @@ SensorProvider'lar (Simüle / Telefon / Kayıt / Harici)
 
 Bu zincirin tamamı `PerceptionPipeline.process(now, frames)` içinde toplanır ve saf Dart'tır. `SessionController` zinciri 50 ms'de bir (performans modunda 100 ms) çalıştırır.
 
+## Kamera hattı
+
+`camera` kare akışı → `yuv420ToRgb` (dik, 320×320) → `ObjectDetectorModel` (ayrı yalıtkan) → `parseDetectionOutputs` → `CameraSensorProvider` → `CameraGeometry.toMeasurements` (etiket eşleme, yön, mesafe tahmini) → `SensorFrame`. Saf hesaplar (`CameraGeometry`) `lib/domain` içindedir; eklentiye bağlı kod `lib/infrastructure/camera` içindedir ve `CameraDetectionSource` arayüzüyle soyutlanır.
+
 ## Simülasyon
 
 `SimulationEngine` sabit zaman adımlıdır (20 ms) ve arayüz kare hızından bağımsızdır. Aynı senaryo + profil + tohum her zaman aynı sensör çerçevelerini üretir (kendi xorshift32 üreteci, sensör başına ayrı akış).

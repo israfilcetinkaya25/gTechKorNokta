@@ -26,6 +26,9 @@ Her karar: ne seçildi, neden, hangi seçenek bırakıldı.
 | 19 | Hibrit modda gerçek sensörler sanal aracın hareket kestirimine karıştırılmaz | Masada duran telefon, hareket eden sanal araçla çelişir ve sahte takip hızı üretirdi; testle doğrulanır | Gerçek hareketi simülasyona sürmek |
 | 20 | Telefon modunda profilin sanal sensörleri kullanılmaz | Araçta olmayan sensörü varmış gibi göstermemek | Sanal sensörleri "gerçek" modda açık bırakmak |
 
-## Sonraki aşamalar için adaylar (henüz doğrulanmadı)
-
-- Nesne algılama: `tflite_flutter` + EfficientDet-Lite0 veya MediaPipe Tasks. Paket sürümü ve Flutter 3.32 uyumu Aşama 08'de doğrulanacak.
+| 21 | Kamera: `camera` 0.11.0 | Flutter 3.32 ile çözülen en yeni sürüm (0.11.4 ve sonrası Flutter ≥ 3.35 ister) | Flutter'ı yükseltmek (kurulu aracı gereksiz yere değiştirmemek için yapılmadı) |
+| 22 | Nesne algılama: `tflite_flutter` 0.12.1 + EfficientDet-Lite0 (COCO, 320×320, uint8, algılama son işlemi modelin içinde) | Saf Dart'tan çağrılır, model 4,4 MB, lisansı Apache-2.0; emülatörde çalıştığı doğrulandı | MediaPipe Tasks (resmî Flutter eklentisi yok); `google_mlkit_object_detection` (Flutter ≥ 3.44 ister, hazır modeli araç/yaya ayırmaz) |
+| 23 | Çıkarım ayrı yalıtkanda (`IsolateInterpreter`), aynı anda tek kare, kare hızı sınırlı | Arayüz ve algılama döngüsü bloke olmaz; yavaş cihazda kareler atlanır, kuyruk birikmez | Ana yalıtkanda çıkarım |
+| 24 | Kamera mesafesi: kutu yüksekliği + sınıfın tipik boyu (iğne deliği modeli), her zaman "tahmin" | Montaj açısı kalibrasyonu gerektirmez; kesilmiş kutuda tahmin verilmez | Zemin düzlemi yöntemi (kalibre edilmiş eğim ve yükseklik ister — Aşama 12 sonrası değerlendirilecek) |
+| 25 | Kamera varsayılan kapalı; yalnızca telefon/hibrit modunda, oturum çalışırken açık | Gizlilik ve pil; izin kullanım anında istenir | Uygulama açılışında kamerayı başlatmak |
+| 26 | Eklentilerin eklediği kullanılmayan izinler manifestten kaldırılır (ses kaydı, depolama, telefon durumu) | Uygulama yalnızca ihtiyaç duyduğu izinleri ister | Eklenti varsayılanlarını bırakmak |

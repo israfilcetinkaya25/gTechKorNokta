@@ -3,7 +3,7 @@
 ## Hemen (kullanıcı kararı gerekir)
 
 1. **`develop` dalını GitHub'a göndermek** — onay bekliyor. Gönderildikten sonra CI iş akışının ilk koşusu izlenecek.
-2. **Fiziksel cihazda deneme** — APK: `build/app/outputs/flutter-apk/app-debug.apk`. Özellikle ses, titreşim ve Türkçe konuşma (Ayarlar → "Uyarıyı dene") ile telefon sensörleri modu (Panel → Çalışma modu) denenecek.
+2. **Fiziksel cihazda deneme** — APK: `build/app/outputs/flutter-apk/app-debug.apk`. Özellikle ses, titreşim ve Türkçe konuşma (Ayarlar → "Uyarıyı dene") ile telefon sensörleri modu (Panel → Çalışma modu) ve kamera (Diğer → Kamera ve yapay zekâ) denenecek. Kamera ekranındaki çıkarım hızı not edilmeli.
 
 ## Aşama 07 — Telefon sensörleri (tamamlandı)
 
@@ -19,12 +19,23 @@ Kalan doğrulama: gerçek cihazla araç içinde deneme (GPS hızı ve sapma hız
 6. `EgoEstimator` gerçek IMU/GPS ile denenir; telefon montaj açısı kalibrasyona (Aşama 12) kadar "tahmini" işaretlenir.
 7. Testler: sahte platform kanallarıyla sağlayıcı testleri; izin reddi akışı.
 
-## Aşama 08 — Kamera ve nesne algılama
+## Aşama 08 — Kamera ve nesne algılama (tamamlandı)
+
+Kalan doğrulama: gerçek cihazda hız ve yatay tutuş; gerçek trafik görüntüsüyle algılama.
+
+Özgün plan:
 
 1. `camera` + cihaz üstü model (aday: `tflite_flutter` + EfficientDet-Lite0 veya MediaPipe Tasks). Önce uyumluluğu doğrula.
 2. Kamera izni kullanım anında; görüntü kaydedilmez, cihazdan çıkmaz.
 3. Algılamalar `CameraDetection` olarak hatta girer; mesafe yalnızca tahmin olarak işaretlenir.
 4. Model dosyasının lisansı `docs/REFERENCES.md` içine yazılır.
+
+## Aşama 09 — Analiz ekranları (sıradaki)
+
+1. Füzyon ekranı: sensör başına algılama sayıları, eşleşme istatistikleri, ham noktalar.
+2. Takip ekranı: takip listesi (kimlik, sınıf, konum, hız, belirsizlik, yaş, kaynak, tahmin işareti).
+3. Risk ekranı: taraf başına değerlendirme, nedenler, TTC / CPA ara değerleri, güven.
+4. "Diğer" menüsündeki üç devre dışı öğe etkinleştirilir.
 
 ## Küçük işler (herhangi bir zamanda)
 

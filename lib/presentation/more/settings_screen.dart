@@ -315,7 +315,7 @@ class _Header extends StatelessWidget {
 class AboutScreen extends StatelessWidget {
   const AboutScreen({super.key});
 
-  static const String version = '0.2.0';
+  static const String version = '0.3.0';
 
   @override
   Widget build(BuildContext context) {

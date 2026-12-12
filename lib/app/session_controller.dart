@@ -16,6 +16,7 @@ import '../domain/models/risk.dart';
 import '../domain/models/scenario.dart';
 import '../domain/models/sensor.dart';
 import '../domain/models/vehicle.dart';
+import '../infrastructure/sensors/camera_sensor_provider.dart';
 import '../infrastructure/sensors/phone_sensor_provider.dart';
 import '../infrastructure/sensors/sensor_manager.dart';
 import '../infrastructure/sensors/simulated_sensor_provider.dart';
@@ -47,6 +48,7 @@ class SessionState {
     this.alertCount = 0,
     this.sessionId,
     this.phone,
+    this.camera,
   });
 
   final SessionStatus status;
@@ -83,6 +85,9 @@ class SessionState {
   /// Telefon sensörlerinin son ham değerleri (telefon/hibrit modunda).
   final PhoneLiveData? phone;
 
+  /// Telefon kamerasının son durumu (kamera oturumda kullanılıyorsa).
+  final CameraLiveData? camera;
+
   bool get isRunning => status == SessionStatus.running;
 
   /// Oturumda simülasyon (sentetik veri) kullanılıyor mu.
@@ -110,6 +115,7 @@ class SessionController extends Notifier<SessionState> {
   final SensorManager _manager = SensorManager();
   final AlertManager _alerts = AlertManager();
   PhoneSensorProvider? _phone;
+  CameraSensorProvider? _camera;
   OperatingMode _mode = OperatingMode.fullSimulation;
 
   Timer? _timer;
@@ -145,12 +151,16 @@ class SessionController extends Notifier<SessionState> {
     ref.onDispose(() {
       _timer?.cancel();
       _phone?.stop();
+      _camera?.stop();
     });
     ref.listen(activeProfileProvider, (_, _) => _onProfileChanged());
     ref.listen(settingsProvider, (prev, next) {
       if (prev != null &&
-          effectiveMode(prev.operatingMode) !=
-              effectiveMode(next.operatingMode)) {
+          (effectiveMode(prev.operatingMode) !=
+                  effectiveMode(next.operatingMode) ||
+              prev.cameraEnabled != next.cameraEnabled ||
+              prev.cameraResolution != next.cameraResolution ||
+              prev.aiMaxFps != next.aiMaxFps)) {
         loadScenario(_engine.scenario);
         return;
       }
@@ -183,10 +193,20 @@ class SessionController extends Notifier<SessionState> {
     _phone = _mode == OperatingMode.fullSimulation
         ? null
         : PhoneSensorProvider(ref.read(appServicesProvider).phoneSensors);
+    _camera?.stop();
+    _camera = _phone != null && settings.cameraEnabled
+        ? CameraSensorProvider(
+            ref.read(appServicesProvider).camera,
+            config: CameraSensorProvider.configFor(profile.geometry),
+            minScore: settings.cameraConfidenceThreshold,
+            resolution: settings.cameraResolution,
+            maxFps: settings.aiMaxFps,
+          )
+        : null;
     _pipeline = PerceptionPipeline(riskConfig: settings.riskConfig);
     _configurePipeline(profile, 0);
     final sim = _usesSim ? SimulatedSensorProvider(_engine) : null;
-    _manager.setProviders([?sim, ?_phone]);
+    _manager.setProviders([?sim, ?_phone, ?_camera]);
     // Simülasyon kaynağı hemen hazırdır; telefon sensörleri (ve konum izni
     // isteği) oturum başlatılınca devreye girer.
     sim?.start();
@@ -206,16 +226,17 @@ class SessionController extends Notifier<SessionState> {
 
   void _configurePipeline(VehicleProfile profile, double now) {
     if (_usesSim) {
-      final extra = _phone == null
-          ? const <SensorConfiguration>[]
-          : PhoneSensorProvider.configs;
+      final extra = <SensorConfiguration>[
+        if (_phone != null) ...PhoneSensorProvider.configs,
+        ?_camera?.config,
+      ];
       _shownProfile = profile.copyWith(sensors: [...profile.sensors, ...extra]);
       _pipeline.configure(profile, extraSensors: extra, now: now);
     } else {
       // Araçta fiziksel algılama sensörü yok: profilin sanal sensörleri
       // kullanılmaz, yalnızca telefonun sensörleri bildirilir.
       _shownProfile = profile.copyWith(
-        sensors: PhoneSensorProvider.configs,
+        sensors: [...PhoneSensorProvider.configs, ?_camera?.config],
         autoSensors: false,
       );
       _pipeline.configure(_shownProfile, now: now);
@@ -230,10 +251,16 @@ class SessionController extends Notifier<SessionState> {
       minimumLevel: s.minimumAlertLevel,
     );
     _pipeline.riskEngine.config = s.riskConfig;
+    _camera?.minScore = s.cameraConfidenceThreshold;
   }
 
   void _onProfileChanged() {
     if (_usesSim && _engine.scenario.vehicleProfileId != null) return;
+    if (_camera != null) {
+      // Kameranın varsayılan konumu araç geometrisine bağlıdır.
+      loadScenario(_engine.scenario);
+      return;
+    }
     final profile = ref.read(activeProfileProvider);
     // Çalışma sırasında profil değişimi: oturum zamanı korunur, sensör
     // yerleşimi ve risk bölgeleri yeni profile göre kurulur.
@@ -262,6 +289,7 @@ class SessionController extends Notifier<SessionState> {
     alertCount: _alertCount,
     sessionId: _session?.id,
     phone: _phone?.live,
+    camera: _camera?.live,
   );
 
   // ------------------------------------------------------------- Komutlar
@@ -294,10 +322,13 @@ class SessionController extends Notifier<SessionState> {
     state = _snapshot(SessionStatus.running);
     // Telefon sensörleri ve konum izni tam bu anda (kullanım anında) istenir.
     final phone = _phone;
-    if (phone != null && !phone.isRunning) {
-      await phone.start();
-      if (ref.mounted) state = _snapshot(state.status);
-    }
+    final camera = _camera;
+    await Future.wait([
+      if (phone != null && !phone.isRunning) phone.start(),
+      // Kamera izni de tam bu anda istenir.
+      if (camera != null && !camera.isRunning) camera.start(),
+    ]);
+    if (ref.mounted) state = _snapshot(state.status);
   }
 
   void _startTimer() {
@@ -318,6 +349,7 @@ class SessionController extends Notifier<SessionState> {
     _timer?.cancel();
     _timer = null;
     _phone?.stop();
+    _camera?.stop();
     if (state.status == SessionStatus.running) {
       state = _snapshot(SessionStatus.paused);
     }
@@ -472,6 +504,7 @@ class SessionController extends Notifier<SessionState> {
       _timer?.cancel();
       _timer = null;
       _phone?.stop();
+      _camera?.stop();
       _closeSession();
     }
   }

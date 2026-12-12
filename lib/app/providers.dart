@@ -8,6 +8,7 @@ import '../domain/models/scenario.dart';
 import '../domain/models/vehicle.dart';
 import '../domain/repositories/repositories.dart';
 import '../infrastructure/alerts/alert_output.dart';
+import '../infrastructure/camera/camera_detection_source.dart';
 import '../infrastructure/database/app_database.dart';
 import '../infrastructure/database/sqlite_repositories.dart';
 import '../infrastructure/memory/memory_repositories.dart';
@@ -28,6 +29,7 @@ class AppServices {
     required this.storage,
     required this.alertOutput,
     required this.phoneSensors,
+    required this.camera,
     required this.initialSettings,
     required this.initialProfiles,
     required this.initialScenarios,
@@ -39,6 +41,7 @@ class AppServices {
     AppSettings settings = const AppSettings(),
     AlertOutput? alertOutput,
     PhoneSensorSource phoneSensors = const NoPhoneSensorSource(),
+    CameraDetectionSource camera = const NoCameraDetectionSource(),
     String? databaseError,
   }) {
     final alerts = MemoryAlertRepository();
@@ -54,6 +57,7 @@ class AppServices {
       storage: MemoryStorageMaintenance(alerts, sessions, logs),
       alertOutput: alertOutput ?? SilentAlertOutput(),
       phoneSensors: phoneSensors,
+      camera: camera,
       initialSettings: settings,
       initialProfiles: const [],
       initialScenarios: const [],
@@ -67,6 +71,7 @@ class AppServices {
   static Future<AppServices> open({
     required AlertOutput alertOutput,
     PhoneSensorSource phoneSensors = const NoPhoneSensorSource(),
+    CameraDetectionSource camera = const NoCameraDetectionSource(),
     DatabaseFactory? factory,
     String? path,
   }) async {
@@ -92,6 +97,7 @@ class AppServices {
         storage: storage,
         alertOutput: alertOutput,
         phoneSensors: phoneSensors,
+        camera: camera,
         initialSettings: settings,
         initialProfiles: await profileRepo.getAll(),
         initialScenarios: await scenarioRepo.getAll(),
@@ -100,6 +106,7 @@ class AppServices {
       return AppServices.memory(
         alertOutput: alertOutput,
         phoneSensors: phoneSensors,
+        camera: camera,
         databaseError: e.toString(),
       );
     }
@@ -116,6 +123,9 @@ class AppServices {
 
   /// Telefonun fiziksel sensörlerine erişim.
   final PhoneSensorSource phoneSensors;
+
+  /// Telefon kamerası ve cihaz üstü nesne algılama.
+  final CameraDetectionSource camera;
 
   final AppSettings initialSettings;
   final List<VehicleProfile> initialProfiles;

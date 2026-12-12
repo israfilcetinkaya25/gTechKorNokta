@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'app/app.dart';
 import 'app/providers.dart';
 import 'infrastructure/alerts/alert_output.dart';
+import 'infrastructure/camera/device_camera_detection_source.dart';
 import 'infrastructure/sensors/device_phone_sensor_source.dart';
 
 Future<void> main() async {
@@ -11,6 +12,7 @@ Future<void> main() async {
   final services = await AppServices.open(
     alertOutput: DeviceAlertOutput(),
     phoneSensors: const DevicePhoneSensorSource(),
+    camera: DeviceCameraDetectionSource(),
   );
   runApp(
     ProviderScope(

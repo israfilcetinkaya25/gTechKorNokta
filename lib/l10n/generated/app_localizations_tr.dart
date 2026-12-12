@@ -1295,7 +1295,88 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get modePhoneNote =>
-      'Bu modda araçta takılı algılama sensörü yoktur; telefon yalnızca kendi hareketini ölçer. Bu yüzden risk \"Veri yetersiz\" olarak bildirilir.';
+      'Bu modda araçta mesafe ölçen bir sensör yoktur. Telefon kendi hareketini ölçer; kamera açıksa nesneleri de algılar ama mesafeyi yalnızca tahmin eder. Bu yüzden bölgeler \"Veri yetersiz\" olarak bildirilir.';
+
+  @override
+  String get camPrivacy =>
+      'Görüntü yalnızca bu cihazda, bellekte işlenir. Kaydedilmez ve hiçbir yere gönderilmez. Ses kaydı yapılmaz.';
+
+  @override
+  String get camModeRequired =>
+      'Kamera yalnızca \"Telefon sensörleri\" ve \"Hibrit\" modunda kullanılır.';
+
+  @override
+  String get camUseInSession => 'Kamerayla nesne algıla';
+
+  @override
+  String get camUseInSessionDesc =>
+      'Kamera izni oturum başlatılınca istenir. Oturum duraklatılınca kamera kapanır.';
+
+  @override
+  String get camStartHint => 'Kamerayı açmak için oturumu başlatın.';
+
+  @override
+  String get camOpening => 'Kamera açılıyor…';
+
+  @override
+  String get camAccessDenied =>
+      'Kamera izni verilmedi. Kamera kullanılmıyor; uygulamanın geri kalanı çalışmaya devam eder.';
+
+  @override
+  String get camAccessUnavailable => 'Kamera veya model kullanılamıyor.';
+
+  @override
+  String get camModel => 'Model';
+
+  @override
+  String get camFps => 'Çıkarım hızı';
+
+  @override
+  String camFpsValue(String fps) {
+    return '$fps kare/s';
+  }
+
+  @override
+  String get camLatency => 'Kare başına gecikme';
+
+  @override
+  String camMsValue(String ms) {
+    return '$ms ms';
+  }
+
+  @override
+  String get camFrames => 'İşlenen kare';
+
+  @override
+  String get camError => 'Son hata';
+
+  @override
+  String get camDetections => 'Algılanan nesneler';
+
+  @override
+  String get camNoDetections => 'Son karede ilgili nesne algılanmadı.';
+
+  @override
+  String get camThreshold => 'En düşük güven puanı';
+
+  @override
+  String get camBearing => 'Yön';
+
+  @override
+  String camRangeEstimate(String meters) {
+    return '≈ $meters m (tahmin)';
+  }
+
+  @override
+  String get camNoRangeEstimate => 'mesafe tahmini yok';
+
+  @override
+  String get camAssumptionNote =>
+      'Kameranın araçtaki konumu (arkada, ortada, geriye bakıyor) ve görüş açısı varsayımdır; kalibre edilmemiştir. Mesafe, nesnenin tipik boyundan hesaplanan kaba bir tahmindir; ölçüm değildir. Model sonuçlarının doğruluğu bu uygulamada ölçülmemiştir.';
+
+  @override
+  String get camHybridNote =>
+      'Hibrit modda kamera algılamaları yalnızca bu ekranda gösterilir; sanal sensörlerin takipleriyle birleştirilmez.';
 
   @override
   String get modeHybridNote =>

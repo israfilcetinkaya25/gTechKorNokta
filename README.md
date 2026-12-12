@@ -9,6 +9,7 @@ G-TECH DENEYAP Teknoloji Takımı'nın, farklı araç türlerinin kör noktalar�
 - Tek bir ortak çekirdek, **dinamik araç profilleriyle** otomobilden treylerli araca kadar farklı araçlara uyarlanır (10 hazır örnek profil + kullanıcı profilleri).
 - Radar, LiDAR, ultrasonik, kamera, IMU, GPS ve tekerlek hızı sensörleri **yazılımla simüle edilir**; harici donanım veya internet gerekmez.
 - Üç çalışma modu: tam simülasyon, telefon sensörleri (gerçek IMU ve GPS), hibrit. Gerçek ve sentetik veri her zaman ayrı etiketlenir.
+- İsteğe bağlı **kamera ile cihaz üstü nesne algılama** (yaya, bisiklet, motosiklet, otomobil, kamyon, otobüs). Görüntü kaydedilmez ve cihazdan çıkmaz; kamera mesafesi yalnızca tahmindir.
 - Sensör füzyonu → nesne takibi → risk analizi → uyarı zinciri gerçek zamanlı çalışır; sonuç 2B radar ekranında gösterilir.
 - 20 hazır senaryo, elle sürüş ve sürükle-bırak sahne düzenleme içeren simülasyon laboratuvarı.
 - Görsel, sesli, titreşimli ve konuşmalı uyarılar; uyarı geçmişi yerel SQLite veri tabanında saklanır.
@@ -64,11 +65,13 @@ Mimari ayrıntıları: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Katkı kura
 
 ## Gizlilik
 
-Uygulama hesap, bulut veya sunucu kullanmaz. İnternet izni istemez.
+Uygulama hesap, bulut veya sunucu kullanmaz ve internete bağlanmaz.
 
 | İzin | Ne zaman | Neden |
 |---|---|---|
 | Titreşim | Her zaman (kullanıcıya sorulmaz) | Yüksek ve kritik risk uyarıları |
 | Konum | Yalnızca "Telefon sensörleri" veya "Hibrit" modunda oturum başlatılırken | GPS hızı; veri cihazdan çıkmaz, reddedilirse uygulama GPS'siz çalışır |
 
-Kamera izni Aşama 08'de, kullanım anında istenecektir.
+| Kamera | Yalnızca kullanıcı "Kamerayla nesne algıla"yı açıp oturumu başlattığında | Cihaz üstü nesne algılama; görüntü kaydedilmez, gönderilmez, ses alınmaz |
+
+Hata ayıklama (debug) derlemesi, Flutter geliştirme araçları için INTERNET izni içerir; sürüm derlemesinde bu izin yoktur.

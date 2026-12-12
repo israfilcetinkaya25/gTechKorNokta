@@ -42,7 +42,7 @@ class MoreScreen extends StatelessWidget {
           ),
           item(Icons.sensors, l.titleSensorCenter, '/more/sensors'),
           item(Icons.history, l.titleAlertHistory, '/more/alerts'),
-          soon(Icons.photo_camera_outlined, l.titleCamera, 8),
+          item(Icons.photo_camera_outlined, l.titleCamera, '/more/camera'),
           soon(Icons.hub_outlined, l.titleFusion, 9),
           soon(Icons.track_changes, l.titleTracking, 9),
           soon(Icons.analytics_outlined, l.titleRisk, 9),

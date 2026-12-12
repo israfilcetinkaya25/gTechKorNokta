@@ -315,7 +315,7 @@ void main() {
     expect(find.text('GERÇEK'), findsWidgets);
     expect(find.text('SENTETİK'), findsNothing);
     expect(
-      find.textContaining('telefon yalnızca kendi hareketini ölçer'),
+      find.textContaining('mesafe ölçen bir sensör yoktur'),
       findsOneWidget,
     );
   });
