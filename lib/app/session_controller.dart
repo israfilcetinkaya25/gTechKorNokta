@@ -186,6 +186,16 @@ class SessionController extends Notifier<SessionState> {
       _camera?.stop();
     });
     ref.listen(activeProfileProvider, (_, _) => _onProfileChanged());
+    ref.listen(calibrationProvider, (prev, next) {
+      _phone?.calibration = next;
+      // Kameranın konumu değiştiyse sensör yapılandırması yeniden kurulur.
+      final cameraChanged =
+          prev?.cameraSetAt != next.cameraSetAt ||
+          prev?.hasCamera != next.hasCamera;
+      if (_camera != null && cameraChanged && !_isReplay) {
+        loadScenario(_engine.scenario);
+      }
+    });
     ref.listen(settingsProvider, (prev, next) {
       if (prev != null &&
           (effectiveMode(prev.operatingMode) !=
@@ -228,13 +238,19 @@ class SessionController extends Notifier<SessionState> {
     final usesPhone =
         _mode == OperatingMode.phoneSensors || _mode == OperatingMode.hybrid;
     _phone = usesPhone
-        ? PhoneSensorProvider(ref.read(appServicesProvider).phoneSensors)
+        ? PhoneSensorProvider(
+            ref.read(appServicesProvider).phoneSensors,
+            calibration: ref.read(calibrationProvider),
+          )
         : null;
     _camera?.stop();
     _camera = _phone != null && settings.cameraEnabled
         ? CameraSensorProvider(
             ref.read(appServicesProvider).camera,
-            config: CameraSensorProvider.configFor(profile.geometry),
+            config: CameraSensorProvider.configFor(
+              profile.geometry,
+              ref.read(calibrationProvider),
+            ),
             minScore: settings.cameraConfidenceThreshold,
             resolution: settings.cameraResolution,
             maxFps: settings.aiMaxFps,

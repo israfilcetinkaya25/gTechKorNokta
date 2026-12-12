@@ -2,7 +2,7 @@
 
 **Son güncelleme:** 12.12.2026
 **Dal:** `develop` (yerelde; uzak depoda yalnızca `main` üzerinde ilk commit var)
-**Sürüm:** 0.6.0 — çevrimdışı MVP + telefon sensörleri + kamera + analiz ekranları + kayıt oynatma ve dışa aktarma + test merkezi, istatistik ve sistem sağlığı
+**Sürüm:** 0.7.0 — çevrimdışı MVP + telefon sensörleri + kamera + analiz ekranları + kayıt oynatma ve dışa aktarma + test merkezi, istatistik ve sistem sağlığı + kalibrasyon ve sensör yerleşim düzenleyicisi
 
 ## Aşama durumu
 
@@ -10,17 +10,17 @@
 |---|---|---|
 | 00 | Ortam denetimi, depo | Tamamlandı |
 | 01 | Proje iskeleti, tema, gezinme, dil | Tamamlandı |
-| 02 | Araç profilleri, yerel veri tabanı | Tamamlandı (sensör yerleşim düzenleyicisi Aşama 12'de) |
+| 02 | Araç profilleri, yerel veri tabanı | Tamamlandı |
 | 03 | 2B radar ekranı | Tamamlandı |
 | 04 | Simülasyon motoru, sanal sensörler, 20 senaryo | Tamamlandı |
 | 05 | Füzyon, takip, risk motoru | Tamamlandı (analiz ekranları Aşama 09'da) |
 | 06 | Uyarı sistemi, MVP | Tamamlandı — **ilk çevrimdışı MVP** |
-| 07 | Telefon sensörleri (IMU, GPS), çalışma modları | Tamamlandı (montaj kalibrasyonu Aşama 12'de) |
-| 08 | Kamera ve cihaz üstü nesne algılama | Tamamlandı (gerçek cihazda ve gerçek araçta denenmedi; kamera kalibrasyonu Aşama 12'de) |
+| 07 | Telefon sensörleri (IMU, GPS), çalışma modları | Tamamlandı |
+| 08 | Kamera ve cihaz üstü nesne algılama | Tamamlandı (gerçek cihazda ve gerçek araçta denenmedi) |
 | 09 | Füzyon / takip / risk analiz ekranları | Tamamlandı |
 | 10 | Kayıt, yeniden oynatma, CSV/JSON dışa aktarma | Tamamlandı |
 | 11 | Test ve istatistik merkezi, sistem sağlığı ekranı | Tamamlandı (ölçütler yalnızca simülasyon referansından; gerçek veri için doğruluk ölçütü yok) |
-| 12 | Kalibrasyon, sensör yerleşim düzenleyicisi | Başlanmadı |
+| 12 | Kalibrasyon, sensör yerleşim düzenleyicisi | Tamamlandı (kalibrasyon yordamları gerçek araçta denenmedi) |
 | 13 | Montaj rehberi | Başlanmadı |
 | 14 | Harici donanım (DENEYAP/ESP32) protokolü ve sahte adaptör | Başlanmadı (arayüz hazır: `SensorProvider`) |
 | 15 | Son belgeler, sürüm APK'sı | Başlanmadı |
@@ -41,6 +41,8 @@
 - Test ve doğrulama merkezi: 20 hazır senaryo ve kullanıcı senaryoları uygulama içinden arayüzsüz koşulur (tek tek veya toplu, durdurulabilir; senaryonun kendi aracıyla veya etkin profille). Kesinlik, duyarlılık, konum/hız hatası, uyarı gecikmesi, yanlış alarm oranı simülasyonun referans verisine karşı hesaplanır, SENTETİK etiketiyle saklanır; CSV / JSON dışa aktarılır.
 - İstatistikler: her senaryo + araç çifti için en yeni koşudan özet ve senaryo başına kesinlik/duyarlılık çubukları; uyarı geçmişi seviye × gerçek/sentetik sayımı; oturum sayıları. Gerçek veri için doğruluk ölçütü hesaplanmaz ve bu açıkça yazılır.
 - Sistem sağlığı: veri tabanı durumu ve boyutu, algılama döngüsü hızı ve işlem süresi, sensör durum sayıları, saklanan kayıt sayıları, olay günlüğü (oturum başlangıç/bitişi, sensör arızası geçişleri, test koşuları).
+- Sensör yerleşim düzenleyicisi: kullanıcı profilinin algılama sensörleri üstten görünüm üzerinde eklenir (radar, ultrasonik, LiDAR, kamera), sürüklenerek taşınır, döndürülür, görüş açısı ve menzili değiştirilir, kapatılır, silinir; "otomatik yerleşime dön". Hazır profil önce kopyalanır. Her risk bölgesinin geometrik kapsanma oranı gösterilir.
+- Kalibrasyon merkezi: dururken ölçüm (telefonun eğimi, yer çekimi, jiroskop sapması), düz hızlanmada ileri yönün ölçümü, kameranın araç üzerindeki konumu / bakış yönü / görüş açısı. Ölçülmeyen değer "kalibre edilmedi" kalır. Jiroskop sapması dönüş hızından çıkarılır; ileri yön ölçüldüyse boyuna / yanal ivme gösterilir.
 - Sensör merkezi: sensör başına durum, son veri zamanı, veri kaybı, aç/kapat; telefon sensörlerinin canlı ham değerleri.
 - Uyarılar: görsel şerit, ses, titreşim, konuşma; geçmiş (gerçek / simülasyon süzgeci).
 - Ayarlar: tema, dil, hız birimi, uyarı kanalları, deneysel risk eşikleri, performans modu, kayıt saklama, geçmişi silme.
@@ -50,7 +52,7 @@
 | Denetim | Sonuç |
 |---|---|
 | `flutter analyze` | Sorun yok |
-| `flutter test` | 200 / 200 geçti |
+| `flutter test` | 221 / 221 geçti |
 | `dart run tools/run_scenarios.dart` | Beklentisi olan 19 senaryonun 19'u geçti |
 | `flutter build apk --debug` | Başarılı |
 | Emülatör (Pixel 6a AVD) | Kurulum, ilk kurulum akışı, panel, radar, simülasyon, profil ekranları elle denendi |
@@ -59,6 +61,8 @@
 | Kayıt ve oynatma (emülatör) | Varsayılan senaryo kaydedildi (3571 çerçeve, 1 uyarı); oynatmada 7. saniyede aynı "orta risk · sağ kör noktada motosiklet" uyarısı görüldü; oynatma 14. saniyede bitti |
 | Dışa aktarma (emülatör) | Çerçeve CSV'si yazıldı (≈ 284 kB) ve sistem paylaşım sayfası açıldı. Paylaşım hedefine gönderme ve dosyanın bir tablo programında açılması **denenmedi** |
 | Test merkezi (emülatör) | 20 senaryo ayrı yalıtkanda 8 saniyeden kısa sürede koştu; 19 geçti, 1 beklentisiz; satırlardaki kesinlik/duyarlılık değerleri komut satırı koşucusuyla aynı. İstatistik ve sistem sağlığı ekranları sonuçları gösterdi |
+| Sensör yerleşimi (emülatör) | Hazır profilden kopya oluşturuldu, LiDAR eklendi, çizimde sürüklendi, kaydedildi |
+| Kalibrasyon (emülatörün sanal sensörleriyle) | Durağan ölçüm kaydedildi (eğim 85°, 9,81 m/s², sapma 0); sanal ivme verilerek ileri yön ölçüldü ve durum "Kalibre edildi" oldu. **Gerçek araçta denenmedi**; ölçülen yönün doğruluğu sınanmadı |
 | Kamera (emülatörün yapay kamerasıyla) | Kamera izni kullanım anında soruldu; önizleme geldi; model yüklendi ve kare işledi (emülatörde ≈ 0,8 kare/s — gerçek cihaz hızı değildir) |
 | Model (emülatörde, gerçek bir sokak fotoğrafıyla, elle) | Otobüs ve üç yaya doğru kutularla algılandı; dört görüntü dönüş açısında aynı sonuç. Tek fotoğraf — doğruluk ölçümü değildir |
 | Kamera (gerçek cihaz, gerçek araç, canlı trafik görüntüsü) | **Denenmedi** |

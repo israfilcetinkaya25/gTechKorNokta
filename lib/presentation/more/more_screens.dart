@@ -50,8 +50,12 @@ class MoreScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: SectionTitle(l.sectionVehicle),
           ),
-          soon(Icons.edit_location_alt_outlined, l.titleSensorLayout, 12),
-          soon(Icons.straighten, l.titleCalibration, 12),
+          item(
+            Icons.edit_location_alt_outlined,
+            l.titleSensorLayout,
+            '/more/layout',
+          ),
+          item(Icons.straighten, l.titleCalibration, '/more/calibration'),
           soon(Icons.handyman_outlined, l.titleMountingGuide, 13),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),

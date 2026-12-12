@@ -182,6 +182,18 @@ class PhoneLiveCard extends StatelessWidget {
                   ? l.notMeasured
                   : l.radPerSec(data.yawRate!.toStringAsFixed(3)),
             ),
+            InfoRow(
+              l.phoneLongAccel,
+              data.longitudinalAccel == null
+                  ? l.phoneNeedsForward
+                  : l.calAccelValue(data.longitudinalAccel!.toStringAsFixed(2)),
+            ),
+            InfoRow(
+              l.phoneLatAccel,
+              data.lateralAccel == null
+                  ? l.phoneNeedsForward
+                  : l.calAccelValue(data.lateralAccel!.toStringAsFixed(2)),
+            ),
             InfoRow(l.phoneLocation, switch (data.location) {
               LocationAccess.granted => l.phoneLocationGranted,
               LocationAccess.denied => l.phoneLocationDenied,
@@ -200,8 +212,10 @@ class PhoneLiveCard extends StatelessWidget {
                   ? l.notMeasured
                   : '± ${Fmt.m(fix!.accuracy, digits: 0)}',
             ),
-            const SizedBox(height: 4),
-            Text(l.phoneMountNote, style: theme.textTheme.bodySmall),
+            if (data.longitudinalAccel == null) ...[
+              const SizedBox(height: 4),
+              Text(l.phoneMountNote, style: theme.textTheme.bodySmall),
+            ],
           ],
         ),
       ),

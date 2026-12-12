@@ -59,14 +59,26 @@ Kalan doğrulama: gerçek cihazda hız ve yatay tutuş; gerçek trafik görünt�
 4. Sistem sağlığı ekranı: sensör durumu, döngü süresi, kare hızı, veri tabanı boyutu, kayıt sayıları, günlükler.
 5. Test sonuçlarının CSV / JSON dışa aktarması.
 
-## Aşama 12 — Kalibrasyon ve sensör yerleşim düzenleyicisi (sıradaki)
+## Aşama 12 — Kalibrasyon ve sensör yerleşim düzenleyicisi (tamamlandı)
+
+Kalan doğrulama: kalibrasyon yordamlarının gerçek araçta denenmesi.
+
+Özgün plan:
 
 1. Sensör yerleşim düzenleyicisi: profilin sensörleri araç çizimi üzerinde eklenir, taşınır, döndürülür, silinir; görüş açısı ve menzil düzenlenir; değişiklik kullanıcı profiline kaydedilir (hazır profil önce kopyalanır).
 2. Kalibrasyon merkezi: telefonun montaj açısı (araç dururken yer çekimi vektöründen eğim; düz sürüşte ivme yönünden sapma — yapılamıyorsa "tahmini"), jiroskop sıfır kayması, kameranın konumu / bakış yönü / görüş açısı.
 3. `CalibrationProfile` kaydedilir; kalibre edilmemiş değerler arayüzde "kalibre edilmedi" etiketiyle kalır, varsayım sayı uydurulmaz.
 4. Kamera geometrisi kalibrasyondan okunur (KNOWN_ISSUES #10d).
 
+## Aşama 13 — Montaj rehberi (sıradaki)
+
+1. Araç türüne göre sensör yerleşim önerileri (hangi bölge için hangi sensör, nereye, hangi yöne) — etkin profilin ölçülerinden türetilen ÖRNEK değerler; belirli bir ürün veya araç için doğrulanmış montaj talimatı değildir.
+2. Telefon tutucu ve kamera yerleşimi için genel yönergeler; güvenlik uyarıları (sürücünün görüşünü kapatmama, hava yastığı bölgeleri, kablolama).
+3. Önerilen yerleşimin tek dokunuşla düzenleyiciye aktarılması ve kapsama oranının gösterilmesi.
+
 ## Küçük işler (herhangi bir zamanda)
+
+- Yerleşim düzenleyicisinde yakınlaştırma ve risk bölgesi düzenleme (KNOWN_ISSUES #12, #12b).
 
 - Test sonucunda kullanılan risk eşiklerinin saklanması (KNOWN_ISSUES #14d).
 - Kamera ve telefon sensörü hatalarının olay günlüğüne yazılması (#14f).

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 
 import '../../domain/algorithms/camera_geometry.dart';
 import '../../domain/interfaces/sensor_provider.dart';
+import '../../domain/models/app_models.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/measurements.dart';
 import '../../domain/models/sensor.dart';
@@ -65,22 +66,45 @@ class CameraSensorProvider implements SensorProvider {
   /// (telefon dik tutulurken). Cihazdan okunmamıştır.
   static const double assumedHorizontalFov = 0.87;
 
-  /// Kameranın araç üzerindeki VARSAYILAN konumu: aracın arkasında, ortada,
-  /// geriye bakıyor. Gerçek montaj Aşama 12'de kalibre edilecektir.
-  static SensorConfiguration configFor(VehicleGeometry g) =>
-      SensorConfiguration(
-        id: cameraId,
-        name: 'Telefon kamerası',
-        type: SensorType.camera,
-        source: DataSource.phone,
-        pose: SensorPose(x: g.rearX, y: 0, z: 1.2, yaw: math.pi),
-        fov: assumedHorizontalFov,
-        maxRange: 30,
-        // Sağlık izleme için beklenen EN DÜŞÜK kare hızı; gerçek hız cihaza
-        // göre değişir ve arayüzde ayrıca ölçülerek gösterilir.
-        rateHz: 1,
-        calibration: CalibrationStatus.notCalibrated,
-      );
+  /// Kameranın varsayılan yerden yüksekliği (m).
+  static const double assumedHeight = 1.2;
+
+  /// Kameranın araç üzerindeki konumu. Kullanıcı kalibrasyon merkezinde
+  /// girdiyse o değerler, girmediyse VARSAYIM kullanılır: aracın
+  /// arkasında, ortada, geriye bakıyor.
+  static SensorConfiguration configFor(
+    VehicleGeometry g, [
+    CalibrationProfile calibration = const CalibrationProfile(),
+  ]) => calibration.hasCamera
+      ? SensorConfiguration(
+          id: cameraId,
+          name: 'Telefon kamerası',
+          type: SensorType.camera,
+          source: DataSource.phone,
+          pose: SensorPose(
+            x: calibration.cameraX!,
+            y: calibration.cameraY!,
+            z: calibration.cameraHeight!,
+            yaw: calibration.cameraYaw!,
+          ),
+          fov: calibration.cameraHorizontalFov!,
+          maxRange: 30,
+          rateHz: 1,
+          calibration: calibration.cameraStatus,
+        )
+      : SensorConfiguration(
+          id: cameraId,
+          name: 'Telefon kamerası',
+          type: SensorType.camera,
+          source: DataSource.phone,
+          pose: SensorPose(x: g.rearX, y: 0, z: assumedHeight, yaw: math.pi),
+          fov: assumedHorizontalFov,
+          maxRange: 30,
+          // Sağlık izleme için beklenen EN DÜŞÜK kare hızı; gerçek hız cihaza
+          // göre değişir ve arayüzde ayrıca ölçülerek gösterilir.
+          rateHz: 1,
+          calibration: CalibrationStatus.notCalibrated,
+        );
 
   bool _running = false;
   bool _starting = false;

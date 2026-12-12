@@ -1,9 +1,11 @@
 import 'package:go_router/go_router.dart';
 
 import '../presentation/analysis/analysis_screens.dart';
+import '../presentation/calibration/calibration_screen.dart';
 import '../presentation/camera/camera_screen.dart';
 import '../presentation/dashboard/dashboard_screen.dart';
 import '../presentation/health/system_health_screen.dart';
+import '../presentation/layout/sensor_layout_screen.dart';
 import '../presentation/more/more_screens.dart';
 import '../presentation/more/settings_screen.dart';
 import '../presentation/onboarding/onboarding_screen.dart';
@@ -91,6 +93,14 @@ GoRouter createRouter({String initialLocation = '/'}) => GoRouter(
                 GoRoute(
                   path: 'reports',
                   builder: (_, _) => const ReportsScreen(),
+                ),
+                GoRoute(
+                  path: 'calibration',
+                  builder: (_, _) => const CalibrationScreen(),
+                ),
+                GoRoute(
+                  path: 'layout',
+                  builder: (_, _) => const SensorLayoutScreen(),
                 ),
                 GoRoute(
                   path: 'tests',

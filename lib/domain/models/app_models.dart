@@ -1,3 +1,4 @@
+import '../../core/math/vec3.dart';
 import 'enums.dart';
 import 'risk.dart';
 import 'sensor.dart';
@@ -391,115 +392,187 @@ class TestResult {
   };
 }
 
-/// Telefonun araç içindeki montajına ve sensör düzeltmelerine ait
-/// kalibrasyon. Değerler kullanıcının yaptığı kalibrasyon adımlarından
-/// gelir; yapılmadıysa [status] bunu belirtir.
+/// Telefonun araç içindeki montajına ve kameranın konumuna ait kalibrasyon.
+///
+/// Her değer yalnızca bir kalibrasyon adımı yapıldığında veya kullanıcı
+/// girdiğinde dolar; yapılmadıysa null kalır ve yerine sayı uydurulmaz.
 class CalibrationProfile {
   const CalibrationProfile({
-    this.status = CalibrationStatus.notCalibrated,
-    this.mountYaw = 0,
-    this.mountPitch = 0,
-    this.mountRoll = 0,
-    this.gyroBiasX = 0,
-    this.gyroBiasY = 0,
-    this.gyroBiasZ = 0,
-    this.cameraHorizontalFov = 1.13,
-    this.cameraHeight = 1.2,
-    this.cameraX = 0,
-    this.cameraY = 0,
-    this.cameraYaw = 3.141592653589793,
-    this.calibratedAt,
+    this.mountUp,
+    this.gravity,
+    this.gyroBias,
+    this.mountCalibratedAt,
+    this.mountForward,
+    this.forwardCalibratedAt,
+    this.cameraX,
+    this.cameraY,
+    this.cameraHeight,
+    this.cameraYaw,
+    this.cameraHorizontalFov,
+    this.cameraSetAt,
   });
 
   factory CalibrationProfile.fromJson(Map<String, dynamic> j) {
-    double v(String k, double d) => (j[k] as num?)?.toDouble() ?? d;
-    const d = CalibrationProfile();
+    double? v(String k) => (j[k] as num?)?.toDouble();
+    DateTime? t(String k) =>
+        j[k] == null ? null : DateTime.fromMillisecondsSinceEpoch(j[k] as int);
     return CalibrationProfile(
-      status: enumByName(CalibrationStatus.values, j['status'], d.status),
-      mountYaw: v('mountYaw', 0),
-      mountPitch: v('mountPitch', 0),
-      mountRoll: v('mountRoll', 0),
-      gyroBiasX: v('gyroBiasX', 0),
-      gyroBiasY: v('gyroBiasY', 0),
-      gyroBiasZ: v('gyroBiasZ', 0),
-      cameraHorizontalFov: v('cameraHorizontalFov', d.cameraHorizontalFov),
-      cameraHeight: v('cameraHeight', d.cameraHeight),
-      cameraX: v('cameraX', 0),
-      cameraY: v('cameraY', 0),
-      cameraYaw: v('cameraYaw', d.cameraYaw),
-      calibratedAt: j['calibratedAtMs'] == null
-          ? null
-          : DateTime.fromMillisecondsSinceEpoch(j['calibratedAtMs'] as int),
+      mountUp: vec3FromJson(j['mountUp']),
+      gravity: v('gravity'),
+      gyroBias: vec3FromJson(j['gyroBias']),
+      mountCalibratedAt: t('mountCalibratedAtMs'),
+      mountForward: vec3FromJson(j['mountForward']),
+      forwardCalibratedAt: t('forwardCalibratedAtMs'),
+      cameraX: v('cameraX'),
+      cameraY: v('cameraY'),
+      cameraHeight: v('cameraHeight'),
+      cameraYaw: v('cameraYaw'),
+      cameraHorizontalFov: v('cameraHorizontalFov'),
+      cameraSetAt: t('cameraSetAtMs'),
     );
   }
 
-  final CalibrationStatus status;
+  /// Cihaz eksenlerinde "yukarı" birim vektörü (araç dururken ölçülür).
+  final Vec3? mountUp;
 
-  /// Telefonun araç eksenlerine göre montaj açıları (radyan).
-  final double mountYaw;
-  final double mountPitch;
-  final double mountRoll;
+  /// Aynı ölçümdeki yer çekimi ivmesinin büyüklüğü (m/s²).
+  final double? gravity;
 
-  /// Dururken ölçülen jiroskop sapması (rad/s).
-  final double gyroBiasX;
-  final double gyroBiasY;
-  final double gyroBiasZ;
+  /// Dururken ölçülen jiroskop sapması (rad/s, cihaz eksenlerinde).
+  final Vec3? gyroBias;
+  final DateTime? mountCalibratedAt;
 
-  /// Kameranın yatay görüş açısı (radyan). Varsayılan değer tipik bir
-  /// telefon arka kamerası için YAKLAŞIK değerdir; cihazdan okunmamıştır.
-  final double cameraHorizontalFov;
+  /// Cihaz eksenlerinde aracın "ileri" birim vektörü (yatay). Düz
+  /// hızlanma sırasında ölçülür; ölçülmediyse boyuna / yanal ivme
+  /// hesaplanamaz.
+  final Vec3? mountForward;
+  final DateTime? forwardCalibratedAt;
 
-  /// Kameranın yerden yüksekliği ve araç üzerindeki konumu/yönü.
-  final double cameraHeight;
-  final double cameraX;
-  final double cameraY;
-  final double cameraYaw;
-  final DateTime? calibratedAt;
+  /// Kameranın araç çerçevesindeki konumu (m), bakış yönü (rad) ve yatay
+  /// görüş açısı (rad). Kullanıcı girer; girilmediyse varsayım kullanılır
+  /// ve arayüzde "varsayım" olarak gösterilir.
+  final double? cameraX;
+  final double? cameraY;
+  final double? cameraHeight;
+  final double? cameraYaw;
+  final double? cameraHorizontalFov;
+  final DateTime? cameraSetAt;
 
-  CalibrationProfile copyWith({
-    CalibrationStatus? status,
-    double? mountYaw,
-    double? mountPitch,
-    double? mountRoll,
-    double? gyroBiasX,
-    double? gyroBiasY,
-    double? gyroBiasZ,
-    double? cameraHorizontalFov,
-    double? cameraHeight,
-    double? cameraX,
-    double? cameraY,
-    double? cameraYaw,
-    DateTime? calibratedAt,
+  /// Eğim ve jiroskop sapması ölçüldü mü.
+  bool get hasMount => mountUp != null && gyroBias != null && gravity != null;
+
+  /// Boyuna / yanal ivme hesaplanabilir mi.
+  bool get hasForward => hasMount && mountForward != null;
+
+  /// Kamera konumu kullanıcı tarafından girildi mi.
+  bool get hasCamera =>
+      cameraX != null &&
+      cameraY != null &&
+      cameraHeight != null &&
+      cameraYaw != null &&
+      cameraHorizontalFov != null;
+
+  /// Telefon montajının durumu: yalnızca eğim ölçüldüyse "tahmini" (ileri
+  /// yön bilinmiyor), ileri yön de ölçüldüyse "kalibre".
+  CalibrationStatus get mountStatus => !hasMount
+      ? CalibrationStatus.notCalibrated
+      : hasForward
+      ? CalibrationStatus.calibrated
+      : CalibrationStatus.estimated;
+
+  /// Kullanıcının girdiği kamera değerleri bir ölçüm yordamıyla
+  /// doğrulanmadığı için "tahmini" sayılır.
+  CalibrationStatus get cameraStatus =>
+      hasCamera ? CalibrationStatus.estimated : CalibrationStatus.notCalibrated;
+
+  CalibrationProfile withMount({
+    required Vec3 up,
+    required double gravity,
+    required Vec3 gyroBias,
+    required DateTime at,
   }) => CalibrationProfile(
-    status: status ?? this.status,
-    mountYaw: mountYaw ?? this.mountYaw,
-    mountPitch: mountPitch ?? this.mountPitch,
-    mountRoll: mountRoll ?? this.mountRoll,
-    gyroBiasX: gyroBiasX ?? this.gyroBiasX,
-    gyroBiasY: gyroBiasY ?? this.gyroBiasY,
-    gyroBiasZ: gyroBiasZ ?? this.gyroBiasZ,
-    cameraHorizontalFov: cameraHorizontalFov ?? this.cameraHorizontalFov,
-    cameraHeight: cameraHeight ?? this.cameraHeight,
-    cameraX: cameraX ?? this.cameraX,
-    cameraY: cameraY ?? this.cameraY,
-    cameraYaw: cameraYaw ?? this.cameraYaw,
-    calibratedAt: calibratedAt ?? this.calibratedAt,
+    mountUp: up,
+    gravity: gravity,
+    gyroBias: gyroBias,
+    mountCalibratedAt: at,
+    // Telefonun duruşu değişmiş olabilir; eski ileri yön geçersizdir.
+    cameraX: cameraX,
+    cameraY: cameraY,
+    cameraHeight: cameraHeight,
+    cameraYaw: cameraYaw,
+    cameraHorizontalFov: cameraHorizontalFov,
+    cameraSetAt: cameraSetAt,
+  );
+
+  CalibrationProfile withForward(Vec3 forward, DateTime at) =>
+      CalibrationProfile(
+        mountUp: mountUp,
+        gravity: gravity,
+        gyroBias: gyroBias,
+        mountCalibratedAt: mountCalibratedAt,
+        mountForward: forward,
+        forwardCalibratedAt: at,
+        cameraX: cameraX,
+        cameraY: cameraY,
+        cameraHeight: cameraHeight,
+        cameraYaw: cameraYaw,
+        cameraHorizontalFov: cameraHorizontalFov,
+        cameraSetAt: cameraSetAt,
+      );
+
+  CalibrationProfile withoutMount() => CalibrationProfile(
+    cameraX: cameraX,
+    cameraY: cameraY,
+    cameraHeight: cameraHeight,
+    cameraYaw: cameraYaw,
+    cameraHorizontalFov: cameraHorizontalFov,
+    cameraSetAt: cameraSetAt,
+  );
+
+  CalibrationProfile withCamera({
+    required double x,
+    required double y,
+    required double height,
+    required double yaw,
+    required double horizontalFov,
+    required DateTime at,
+  }) => CalibrationProfile(
+    mountUp: mountUp,
+    gravity: gravity,
+    gyroBias: gyroBias,
+    mountCalibratedAt: mountCalibratedAt,
+    mountForward: mountForward,
+    forwardCalibratedAt: forwardCalibratedAt,
+    cameraX: x,
+    cameraY: y,
+    cameraHeight: height,
+    cameraYaw: yaw,
+    cameraHorizontalFov: horizontalFov,
+    cameraSetAt: at,
+  );
+
+  CalibrationProfile withoutCamera() => CalibrationProfile(
+    mountUp: mountUp,
+    gravity: gravity,
+    gyroBias: gyroBias,
+    mountCalibratedAt: mountCalibratedAt,
+    mountForward: mountForward,
+    forwardCalibratedAt: forwardCalibratedAt,
   );
 
   Map<String, dynamic> toJson() => {
-    'status': status.name,
-    'mountYaw': mountYaw,
-    'mountPitch': mountPitch,
-    'mountRoll': mountRoll,
-    'gyroBiasX': gyroBiasX,
-    'gyroBiasY': gyroBiasY,
-    'gyroBiasZ': gyroBiasZ,
-    'cameraHorizontalFov': cameraHorizontalFov,
-    'cameraHeight': cameraHeight,
+    'mountUp': mountUp?.toList(),
+    'gravity': gravity,
+    'gyroBias': gyroBias?.toList(),
+    'mountCalibratedAtMs': mountCalibratedAt?.millisecondsSinceEpoch,
+    'mountForward': mountForward?.toList(),
+    'forwardCalibratedAtMs': forwardCalibratedAt?.millisecondsSinceEpoch,
     'cameraX': cameraX,
     'cameraY': cameraY,
+    'cameraHeight': cameraHeight,
     'cameraYaw': cameraYaw,
-    'calibratedAtMs': calibratedAt?.millisecondsSinceEpoch,
+    'cameraHorizontalFov': cameraHorizontalFov,
+    'cameraSetAtMs': cameraSetAt?.millisecondsSinceEpoch,
   };
 }
 

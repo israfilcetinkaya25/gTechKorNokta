@@ -108,3 +108,23 @@ Tanım: `lib/domain/algorithms/session_export.dart`. CSV dosyaları UTF-8 (BOM'l
 | `session` | `start mode=fullSimulation profile=builtin_car scenario=right_motorcycle`, `end mode=… duration=… frames=… alerts=… max=…` |
 | `sensor` | `fault sensor=<sensör kimliği> t=3.20`, `recovered sensor=<sensör kimliği> t=5.00` |
 | `test` | `batch done=20/20 failed=0 errors=0`, `run_error scenario=… error=…` |
+
+## Kalibrasyon (`CalibrationProfile`, `settings` tablosunda `calibration` anahtarı)
+
+Bütün alanlar boş (null) başlar; yalnızca ilgili adım yapıldığında dolar.
+
+| Alan | Birim | Kaynak |
+|---|---|---|
+| `mountUp` | birim vektör [x, y, z], cihaz eksenleri | Dururken ölçüm: ortalama ivmenin yönü |
+| `gravity` | m/s² | Aynı ölçümdeki ivme büyüklüğü (9,3–10,3 dışında ise kaydedilmez) |
+| `gyroBias` | rad/s [x, y, z] | Dururken ölçüm: jiroskop ortalaması |
+| `mountForward` | birim vektör, cihaz eksenleri | Düz hızlanma: yatay ortalama ivmenin yönü (≥ 0,6 m/s²) |
+| `cameraX`, `cameraY`, `cameraHeight` | m, araç çerçevesi | Kullanıcı girer |
+| `cameraYaw`, `cameraHorizontalFov` | rad | Kullanıcı girer |
+| `mountCalibratedAtMs`, `forwardCalibratedAtMs`, `cameraSetAtMs` | epoch ms | — |
+
+Cihaz eksenleri Android sözleşmesidir: x sağ, y üst kenar, z ekrandan dışarı. Araç ivmesi: `boyuna = (a − g·yukarı) · ileri`, `yanal = (a − g·yukarı) · (yukarı × ileri)`.
+
+## Sensör yerleşimi
+
+Elle düzenlenen yerleşim profilin `sensors` listesinde saklanır ve `autoSensors: false` olur. Yeni sensör kimlikleri `user_<tür>_<n>` biçimindedir. Doğrulama kodları: `duplicateId`, `emptyName`, `invalidNumber`, `outsideVehicle` (gövde + 0,5 m pay), `heightOutOfRange`, `fovOutOfRange`, `rangeOutOfRange`, `rateOutOfRange`.

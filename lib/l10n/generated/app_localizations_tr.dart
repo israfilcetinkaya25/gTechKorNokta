@@ -1637,7 +1637,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get phoneMountNote =>
-      'Telefonun araç içindeki montaj açısı kalibre edilmedi; ivme ve dönüş değerleri cihaz eksenlerindedir.';
+      'Telefonun ileri yönü kalibre edilmedi; ivme ve jiroskop değerleri cihaz eksenlerindedir. Kalibrasyon merkezinden ölçülebilir.';
 
   @override
   String vec3Value(String x, String y, String z) {
@@ -1932,6 +1932,232 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get hlthRefresh => 'Yenile';
+
+  @override
+  String get layNote =>
+      'Sensörü çizimde sürükleyerek taşıyın veya aşağıdaki denetimlerle düzenleyin. Çizimde +X (ileri) yukarı, +Y (sol) soldadır.';
+
+  @override
+  String get layBuiltIn =>
+      'Hazır profillerin yerleşimi değiştirilemez. Düzenlemek için bir kopya oluşturun.';
+
+  @override
+  String get layMakeCopy => 'Düzenlenebilir kopya oluştur';
+
+  @override
+  String get layAdd => 'Sensör ekle';
+
+  @override
+  String get layResetAuto => 'Otomatik yerleşime dön';
+
+  @override
+  String get layResetConfirm =>
+      'Elle yapılan bütün yerleşim değişiklikleri silinecek ve sensörler araç ölçülerinden yeniden türetilecek.';
+
+  @override
+  String get layAuto => 'Yerleşim araç ölçülerinden otomatik türetiliyor';
+
+  @override
+  String get layManual => 'Yerleşim elle düzenlendi';
+
+  @override
+  String get layUnsaved => 'Kaydedilmemiş değişiklik var';
+
+  @override
+  String get layNoSelection => 'Düzenlemek için bir sensör seçin.';
+
+  @override
+  String get layName => 'Ad';
+
+  @override
+  String get layPosX => 'Boyuna konum (X, ileri +)';
+
+  @override
+  String get layPosY => 'Yanal konum (Y, sol +)';
+
+  @override
+  String get layHeight => 'Yerden yükseklik';
+
+  @override
+  String get layYaw => 'Bakış yönü (0° ileri, sola +)';
+
+  @override
+  String get layFov => 'Görüş açısı';
+
+  @override
+  String get layMaxRange => 'En büyük menzil';
+
+  @override
+  String get layEnabled => 'Etkin';
+
+  @override
+  String layNewName(String n, String type) {
+    return '$type $n';
+  }
+
+  @override
+  String get layCoverage => 'Bölge kapsaması';
+
+  @override
+  String get layCoverageNote =>
+      'Yalnızca geometrik hesaptır: sensörün konumu, yönü, görüş açısı ve menzili kullanılır. Gövdenin veya treylerin görüşü kapatması ve gerçek algılama başarımı dahil değildir.';
+
+  @override
+  String layZoneLabel(String kind, String side) {
+    return '$kind · $side';
+  }
+
+  @override
+  String layErrDuplicate(String name) {
+    return '$name: sensör kimliği yineleniyor';
+  }
+
+  @override
+  String get layErrName => 'Adı boş olan sensör var';
+
+  @override
+  String layErrNumber(String name) {
+    return '$name: geçersiz sayı';
+  }
+
+  @override
+  String layErrOutside(String name) {
+    return '$name: araç gövdesinin dışında';
+  }
+
+  @override
+  String layErrHeight(String name) {
+    return '$name: yükseklik araç yüksekliğini aşıyor';
+  }
+
+  @override
+  String layErrFov(String name) {
+    return '$name: görüş açısı 0–360° aralığında olmalı';
+  }
+
+  @override
+  String layErrRange(String name) {
+    return '$name: menzil değerleri tutarsız';
+  }
+
+  @override
+  String layErrRate(String name) {
+    return '$name: ölçüm sıklığı sıfırdan büyük olmalı';
+  }
+
+  @override
+  String get calNote =>
+      'Kalibrasyon değerleri yalnızca bu adımlar yapıldığında dolar; yapılmayan değer \"kalibre edilmedi\" olarak kalır. Yordamlar gerçek bir araçta doğrulanmamıştır.';
+
+  @override
+  String get calMountTitle => 'Telefon montajı';
+
+  @override
+  String get calStationary => 'Dururken kalibre et';
+
+  @override
+  String get calStationaryHint =>
+      'Araç dururken ve telefon tutucusunda sabitken başlatın. 3 saniye boyunca telefona dokunmayın. Eğim ve jiroskop sapması ölçülür.';
+
+  @override
+  String get calForward => 'İleri yönü öğren';
+
+  @override
+  String get calForwardHint =>
+      'Bir yolcu, araç düz bir hatta sabit biçimde hızlanırken başlatsın. 3 saniyelik ortalama ivmenin yönü \"ileri\" kabul edilir. Sürücü sürüş sırasında telefonu kullanmamalıdır.';
+
+  @override
+  String get calCapturing => 'Ölçülüyor…';
+
+  @override
+  String get calStatus => 'Durum';
+
+  @override
+  String get calTilt => 'Ekranın düşeyle açısı';
+
+  @override
+  String get calRoll => 'Yana yatış';
+
+  @override
+  String get calGravity => 'Ölçülen yer çekimi';
+
+  @override
+  String get calGyroBias => 'Jiroskop sapması';
+
+  @override
+  String get calForwardState => 'İleri yön';
+
+  @override
+  String get calForwardKnown => 'Ölçüldü';
+
+  @override
+  String get calForwardUnknown => 'Ölçülmedi — boyuna / yanal ivme hesaplanmaz';
+
+  @override
+  String get calMeasuredAt => 'Ölçüm zamanı';
+
+  @override
+  String calDegPerSec(String value) {
+    return '$value °/s';
+  }
+
+  @override
+  String calAccelValue(String value) {
+    return '$value m/s²';
+  }
+
+  @override
+  String get calResetMount => 'Montaj kalibrasyonunu sil';
+
+  @override
+  String get calFailNoSamples =>
+      'Yeterli sensör verisi gelmedi. Cihazda ivmeölçer ve jiroskop olmalı.';
+
+  @override
+  String get calFailMoving =>
+      'Telefon ölçüm sırasında hareket etti. Sabitleyip yeniden deneyin.';
+
+  @override
+  String get calFailGravity =>
+      'Ölçülen yer çekimi beklenen aralıkta değil; ivmeölçer güvenilir görünmüyor.';
+
+  @override
+  String get calFailWeak =>
+      'Yatay ivme çok zayıf. Araç belirgin biçimde hızlanırken deneyin.';
+
+  @override
+  String get calDone => 'Kalibrasyon kaydedildi';
+
+  @override
+  String get calCameraTitle => 'Kamera konumu';
+
+  @override
+  String get calCameraHint =>
+      'Telefon kamerasının araç üzerindeki yerini ölçerek girin. Girilmezse varsayım kullanılır: aracın arkasında, ortada, geriye bakıyor.';
+
+  @override
+  String get calAssumed => 'VARSAYIM';
+
+  @override
+  String get calUserEntered => 'KULLANICI GİRDİ';
+
+  @override
+  String get calCameraFov => 'Yatay görüş açısı';
+
+  @override
+  String get calCameraSave => 'Kamera konumunu kaydet';
+
+  @override
+  String get calCameraReset => 'Varsayıma dön';
+
+  @override
+  String get phoneLongAccel => 'Boyuna ivme (ileri +)';
+
+  @override
+  String get phoneLatAccel => 'Yanal ivme (sol +)';
+
+  @override
+  String get phoneNeedsForward => 'ileri yön kalibre edilmedi';
 
   @override
   String moreComingPhase(String phase) {

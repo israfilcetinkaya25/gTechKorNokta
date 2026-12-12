@@ -3095,7 +3095,7 @@ abstract class AppLocalizations {
   /// No description provided for @phoneMountNote.
   ///
   /// In tr, this message translates to:
-  /// **'Telefonun araç içindeki montaj açısı kalibre edilmedi; ivme ve dönüş değerleri cihaz eksenlerindedir.'**
+  /// **'Telefonun ileri yönü kalibre edilmedi; ivme ve jiroskop değerleri cihaz eksenlerindedir. Kalibrasyon merkezinden ölçülebilir.'**
   String get phoneMountNote;
 
   /// No description provided for @vec3Value.
@@ -3643,6 +3643,390 @@ abstract class AppLocalizations {
   /// In tr, this message translates to:
   /// **'Yenile'**
   String get hlthRefresh;
+
+  /// No description provided for @layNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensörü çizimde sürükleyerek taşıyın veya aşağıdaki denetimlerle düzenleyin. Çizimde +X (ileri) yukarı, +Y (sol) soldadır.'**
+  String get layNote;
+
+  /// No description provided for @layBuiltIn.
+  ///
+  /// In tr, this message translates to:
+  /// **'Hazır profillerin yerleşimi değiştirilemez. Düzenlemek için bir kopya oluşturun.'**
+  String get layBuiltIn;
+
+  /// No description provided for @layMakeCopy.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenlenebilir kopya oluştur'**
+  String get layMakeCopy;
+
+  /// No description provided for @layAdd.
+  ///
+  /// In tr, this message translates to:
+  /// **'Sensör ekle'**
+  String get layAdd;
+
+  /// No description provided for @layResetAuto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Otomatik yerleşime dön'**
+  String get layResetAuto;
+
+  /// No description provided for @layResetConfirm.
+  ///
+  /// In tr, this message translates to:
+  /// **'Elle yapılan bütün yerleşim değişiklikleri silinecek ve sensörler araç ölçülerinden yeniden türetilecek.'**
+  String get layResetConfirm;
+
+  /// No description provided for @layAuto.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerleşim araç ölçülerinden otomatik türetiliyor'**
+  String get layAuto;
+
+  /// No description provided for @layManual.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerleşim elle düzenlendi'**
+  String get layManual;
+
+  /// No description provided for @layUnsaved.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kaydedilmemiş değişiklik var'**
+  String get layUnsaved;
+
+  /// No description provided for @layNoSelection.
+  ///
+  /// In tr, this message translates to:
+  /// **'Düzenlemek için bir sensör seçin.'**
+  String get layNoSelection;
+
+  /// No description provided for @layName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ad'**
+  String get layName;
+
+  /// No description provided for @layPosX.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boyuna konum (X, ileri +)'**
+  String get layPosX;
+
+  /// No description provided for @layPosY.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanal konum (Y, sol +)'**
+  String get layPosY;
+
+  /// No description provided for @layHeight.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yerden yükseklik'**
+  String get layHeight;
+
+  /// No description provided for @layYaw.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bakış yönü (0° ileri, sola +)'**
+  String get layYaw;
+
+  /// No description provided for @layFov.
+  ///
+  /// In tr, this message translates to:
+  /// **'Görüş açısı'**
+  String get layFov;
+
+  /// No description provided for @layMaxRange.
+  ///
+  /// In tr, this message translates to:
+  /// **'En büyük menzil'**
+  String get layMaxRange;
+
+  /// No description provided for @layEnabled.
+  ///
+  /// In tr, this message translates to:
+  /// **'Etkin'**
+  String get layEnabled;
+
+  /// No description provided for @layNewName.
+  ///
+  /// In tr, this message translates to:
+  /// **'{type} {n}'**
+  String layNewName(String n, String type);
+
+  /// No description provided for @layCoverage.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bölge kapsaması'**
+  String get layCoverage;
+
+  /// No description provided for @layCoverageNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yalnızca geometrik hesaptır: sensörün konumu, yönü, görüş açısı ve menzili kullanılır. Gövdenin veya treylerin görüşü kapatması ve gerçek algılama başarımı dahil değildir.'**
+  String get layCoverageNote;
+
+  /// No description provided for @layZoneLabel.
+  ///
+  /// In tr, this message translates to:
+  /// **'{kind} · {side}'**
+  String layZoneLabel(String kind, String side);
+
+  /// No description provided for @layErrDuplicate.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: sensör kimliği yineleniyor'**
+  String layErrDuplicate(String name);
+
+  /// No description provided for @layErrName.
+  ///
+  /// In tr, this message translates to:
+  /// **'Adı boş olan sensör var'**
+  String get layErrName;
+
+  /// No description provided for @layErrNumber.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: geçersiz sayı'**
+  String layErrNumber(String name);
+
+  /// No description provided for @layErrOutside.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: araç gövdesinin dışında'**
+  String layErrOutside(String name);
+
+  /// No description provided for @layErrHeight.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: yükseklik araç yüksekliğini aşıyor'**
+  String layErrHeight(String name);
+
+  /// No description provided for @layErrFov.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: görüş açısı 0–360° aralığında olmalı'**
+  String layErrFov(String name);
+
+  /// No description provided for @layErrRange.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: menzil değerleri tutarsız'**
+  String layErrRange(String name);
+
+  /// No description provided for @layErrRate.
+  ///
+  /// In tr, this message translates to:
+  /// **'{name}: ölçüm sıklığı sıfırdan büyük olmalı'**
+  String layErrRate(String name);
+
+  /// No description provided for @calNote.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalibrasyon değerleri yalnızca bu adımlar yapıldığında dolar; yapılmayan değer \"kalibre edilmedi\" olarak kalır. Yordamlar gerçek bir araçta doğrulanmamıştır.'**
+  String get calNote;
+
+  /// No description provided for @calMountTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon montajı'**
+  String get calMountTitle;
+
+  /// No description provided for @calStationary.
+  ///
+  /// In tr, this message translates to:
+  /// **'Dururken kalibre et'**
+  String get calStationary;
+
+  /// No description provided for @calStationaryHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Araç dururken ve telefon tutucusunda sabitken başlatın. 3 saniye boyunca telefona dokunmayın. Eğim ve jiroskop sapması ölçülür.'**
+  String get calStationaryHint;
+
+  /// No description provided for @calForward.
+  ///
+  /// In tr, this message translates to:
+  /// **'İleri yönü öğren'**
+  String get calForward;
+
+  /// No description provided for @calForwardHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Bir yolcu, araç düz bir hatta sabit biçimde hızlanırken başlatsın. 3 saniyelik ortalama ivmenin yönü \"ileri\" kabul edilir. Sürücü sürüş sırasında telefonu kullanmamalıdır.'**
+  String get calForwardHint;
+
+  /// No description provided for @calCapturing.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ölçülüyor…'**
+  String get calCapturing;
+
+  /// No description provided for @calStatus.
+  ///
+  /// In tr, this message translates to:
+  /// **'Durum'**
+  String get calStatus;
+
+  /// No description provided for @calTilt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ekranın düşeyle açısı'**
+  String get calTilt;
+
+  /// No description provided for @calRoll.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yana yatış'**
+  String get calRoll;
+
+  /// No description provided for @calGravity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ölçülen yer çekimi'**
+  String get calGravity;
+
+  /// No description provided for @calGyroBias.
+  ///
+  /// In tr, this message translates to:
+  /// **'Jiroskop sapması'**
+  String get calGyroBias;
+
+  /// No description provided for @calForwardState.
+  ///
+  /// In tr, this message translates to:
+  /// **'İleri yön'**
+  String get calForwardState;
+
+  /// No description provided for @calForwardKnown.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ölçüldü'**
+  String get calForwardKnown;
+
+  /// No description provided for @calForwardUnknown.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ölçülmedi — boyuna / yanal ivme hesaplanmaz'**
+  String get calForwardUnknown;
+
+  /// No description provided for @calMeasuredAt.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ölçüm zamanı'**
+  String get calMeasuredAt;
+
+  /// No description provided for @calDegPerSec.
+  ///
+  /// In tr, this message translates to:
+  /// **'{value} °/s'**
+  String calDegPerSec(String value);
+
+  /// No description provided for @calAccelValue.
+  ///
+  /// In tr, this message translates to:
+  /// **'{value} m/s²'**
+  String calAccelValue(String value);
+
+  /// No description provided for @calResetMount.
+  ///
+  /// In tr, this message translates to:
+  /// **'Montaj kalibrasyonunu sil'**
+  String get calResetMount;
+
+  /// No description provided for @calFailNoSamples.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yeterli sensör verisi gelmedi. Cihazda ivmeölçer ve jiroskop olmalı.'**
+  String get calFailNoSamples;
+
+  /// No description provided for @calFailMoving.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon ölçüm sırasında hareket etti. Sabitleyip yeniden deneyin.'**
+  String get calFailMoving;
+
+  /// No description provided for @calFailGravity.
+  ///
+  /// In tr, this message translates to:
+  /// **'Ölçülen yer çekimi beklenen aralıkta değil; ivmeölçer güvenilir görünmüyor.'**
+  String get calFailGravity;
+
+  /// No description provided for @calFailWeak.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yatay ivme çok zayıf. Araç belirgin biçimde hızlanırken deneyin.'**
+  String get calFailWeak;
+
+  /// No description provided for @calDone.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kalibrasyon kaydedildi'**
+  String get calDone;
+
+  /// No description provided for @calCameraTitle.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera konumu'**
+  String get calCameraTitle;
+
+  /// No description provided for @calCameraHint.
+  ///
+  /// In tr, this message translates to:
+  /// **'Telefon kamerasının araç üzerindeki yerini ölçerek girin. Girilmezse varsayım kullanılır: aracın arkasında, ortada, geriye bakıyor.'**
+  String get calCameraHint;
+
+  /// No description provided for @calAssumed.
+  ///
+  /// In tr, this message translates to:
+  /// **'VARSAYIM'**
+  String get calAssumed;
+
+  /// No description provided for @calUserEntered.
+  ///
+  /// In tr, this message translates to:
+  /// **'KULLANICI GİRDİ'**
+  String get calUserEntered;
+
+  /// No description provided for @calCameraFov.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yatay görüş açısı'**
+  String get calCameraFov;
+
+  /// No description provided for @calCameraSave.
+  ///
+  /// In tr, this message translates to:
+  /// **'Kamera konumunu kaydet'**
+  String get calCameraSave;
+
+  /// No description provided for @calCameraReset.
+  ///
+  /// In tr, this message translates to:
+  /// **'Varsayıma dön'**
+  String get calCameraReset;
+
+  /// No description provided for @phoneLongAccel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Boyuna ivme (ileri +)'**
+  String get phoneLongAccel;
+
+  /// No description provided for @phoneLatAccel.
+  ///
+  /// In tr, this message translates to:
+  /// **'Yanal ivme (sol +)'**
+  String get phoneLatAccel;
+
+  /// No description provided for @phoneNeedsForward.
+  ///
+  /// In tr, this message translates to:
+  /// **'ileri yön kalibre edilmedi'**
+  String get phoneNeedsForward;
 
   /// No description provided for @moreComingPhase.
   ///

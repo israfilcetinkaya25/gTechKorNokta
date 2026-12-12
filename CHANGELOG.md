@@ -1,5 +1,21 @@
 # Değişiklik Günlüğü
 
+## [0.7.0] — 12.12.2026 — Kalibrasyon ve sensör yerleşimi (Aşama 12)
+
+### Eklendi
+
+- Sensör yerleşim düzenleyicisi: üstten görünümde sensör ekleme, sürükleme, döndürme, görüş açısı / menzil / yükseklik, aç-kapa, silme; otomatik yerleşime dönüş; yerleşim doğrulaması.
+- Risk bölgelerinin geometrik kapsanma oranı.
+- Kalibrasyon merkezi: durağan ölçüm (eğim, yer çekimi, jiroskop sapması), ileri yön ölçümü, kamera konumu.
+- Jiroskop sapması düzeltmesi; ileri yön ölçüldüyse boyuna / yanal ivme gösterimi.
+- 21 yeni test (toplam 221).
+
+### Değişti
+
+- `CalibrationProfile` yeniden tasarlandı: ölçülmeyen bütün değerler null (önceden varsayılan sayılar taşıyordu; hiçbir yerde kullanılmıyordu).
+- Kamera sensörünün konumu ve görüş açısı kalibrasyondan okunur; girilmediyse varsayım kullanılır.
+- `Vec3` türü `lib/core/math/vec3.dart` dosyasına taşındı.
+
 ## [0.6.0] — 12.12.2026 — Test merkezi, istatistik, sistem sağlığı (Aşama 11)
 
 ### Eklendi

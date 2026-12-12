@@ -15,6 +15,7 @@ G-TECH DENEYAP Teknoloji Takımı'nın, farklı araç türlerinin kör noktalar�
 - 20 hazır senaryo, elle sürüş ve sürükle-bırak sahne düzenleme içeren simülasyon laboratuvarı.
 - **Oturum kaydı ve yeniden oynatma:** kaydedilen sensör verisi algılama hattına yeniden verilir; uyarılar, oturumlar ve sensör çerçeveleri CSV / JSON olarak dışa aktarılır.
 - **Test ve doğrulama merkezi:** senaryolar uygulama içinden koşulur; ölçütler yalnızca simülasyonun referans verisinden hesaplanır ve SENTETİK etiketiyle gösterilir. İstatistik ve sistem sağlığı ekranları.
+- **Sensör yerleşim düzenleyicisi ve kalibrasyon merkezi:** sensörler araç çizimi üzerinde düzenlenir; telefonun montajı ve kameranın konumu ölçülür / girilir. Ölçülmeyen değer "kalibre edilmedi" kalır.
 - Görsel, sesli, titreşimli ve konuşmalı uyarılar; uyarı geçmişi yerel SQLite veri tabanında saklanır.
 - Türkçe / İngilizce arayüz, açık / koyu tema.
 

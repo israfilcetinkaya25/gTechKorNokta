@@ -35,6 +35,7 @@ class AppServices {
     required this.initialSettings,
     required this.initialProfiles,
     required this.initialScenarios,
+    this.initialCalibration = const CalibrationProfile(),
     this.databaseError,
   });
 
@@ -107,6 +108,7 @@ class AppServices {
         initialSettings: settings,
         initialProfiles: await profileRepo.getAll(),
         initialScenarios: await scenarioRepo.getAll(),
+        initialCalibration: await settingsRepo.loadCalibration(),
       );
     } catch (e) {
       return AppServices.memory(
@@ -140,6 +142,7 @@ class AppServices {
   final AppSettings initialSettings;
   final List<VehicleProfile> initialProfiles;
   final List<SimulationScenario> initialScenarios;
+  final CalibrationProfile initialCalibration;
 
   /// Veri tabanı açılamadıysa hata metni; aksi halde null.
   final String? databaseError;
@@ -186,6 +189,23 @@ class SettingsController extends Notifier<AppSettings> {
 final settingsProvider = NotifierProvider<SettingsController, AppSettings>(
   SettingsController.new,
 );
+
+/// Telefon montajı ve kamera konumu kalibrasyonu.
+class CalibrationController extends Notifier<CalibrationProfile> {
+  @override
+  CalibrationProfile build() =>
+      ref.read(appServicesProvider).initialCalibration;
+
+  void set(CalibrationProfile next) {
+    state = next;
+    ref.read(appServicesProvider).settings.saveCalibration(next);
+  }
+}
+
+final calibrationProvider =
+    NotifierProvider<CalibrationController, CalibrationProfile>(
+      CalibrationController.new,
+    );
 
 // ---------------------------------------------------------- Araç profilleri
 

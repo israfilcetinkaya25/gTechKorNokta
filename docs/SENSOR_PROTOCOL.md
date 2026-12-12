@@ -56,9 +56,9 @@ Kare → YUV 4:2:0'dan dik RGB'ye (320×320) → model → kutular → `CameraDe
 - **Görüntü saklanmaz ve gönderilmez.** Kareler yalnızca bellekte işlenir; ses açılmaz.
 - **Her işlenen kare bir çerçeve yollar**; ilgili nesne yoksa ölçüm listesi boştur.
 - **Süzme:** güven puanı eşiğin (varsayılan 0,5) altındakiler ve araç/yaya/hayvan dışındaki etiketler hatta girmez.
-- **Yön (`azimuth`):** kutunun merkezinden ve yatay görüş açısından. Görüş açısı (0,87 rad) VARSAYIMDIR, cihazdan okunmaz.
+- **Yön (`azimuth`):** kutunun merkezinden ve yatay görüş açısından. Görüş açısı cihazdan okunmaz: kalibrasyon merkezinde girilen değer, girilmediyse 0,87 rad VARSAYIMI kullanılır.
 - **Mesafe (`estimatedRange`):** kutu yüksekliği ve sınıfın tipik boyundan TAHMİN. Kutu görüntünün üst/alt kenarına dayanıyorsa veya çok küçükse `null`. Hiçbir yerde ölçüm olarak sunulmaz; takipte `rangeIsEstimate` olarak taşınır ve risk "orta" ile sınırlanır.
-- **Konum:** kameranın aracın arkasında, ortada, geriye baktığı VARSAYILIR (kalibrasyon Aşama 12).
+- **Konum:** kalibrasyon merkezinde girildiyse o konum, yön ve görüş açısı kullanılır (`calibration: estimated`); girilmediyse kameranın aracın arkasında, ortada, geriye baktığı VARSAYILIR (`notCalibrated`).
 - **Zaman damgası:** karenin alındığı an (çıkarım gecikmesi düşülür).
 - **Sağlık:** beklenen en düşük hız 1 kare/s; gerçek hız ölçülüp kamera ekranında gösterilir.
 

@@ -2,13 +2,15 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import '../../core/math/vec2.dart';
+import '../../core/math/vec3.dart';
+import '../../domain/algorithms/mount_calibration.dart';
 import '../../domain/interfaces/sensor_provider.dart';
+import '../../domain/models/app_models.dart';
 import '../../domain/models/enums.dart';
 import '../../domain/models/measurements.dart';
 import '../../domain/models/sensor.dart';
 
-/// Üç eksenli ham örnek (cihaz eksenlerinde).
-typedef Vec3 = ({double x, double y, double z});
+export '../../core/math/vec3.dart' show Vec3;
 
 /// Telefonun konum servisinden gelen tek ölçüm. Bilinmeyen alanlar null.
 class PhoneGpsFix {
@@ -70,6 +72,8 @@ class PhoneLiveData {
     this.accel,
     this.gyro,
     this.yawRate,
+    this.longitudinalAccel,
+    this.lateralAccel,
     this.fix,
     this.location,
   });
@@ -79,6 +83,11 @@ class PhoneLiveData {
 
   /// Düşey eksen etrafındaki dönüş hızı (rad/s, sola dönüş pozitif).
   final double? yawRate;
+
+  /// Aracın boyuna (ileri +) ve yanal (sol +) ivmesi (m/s²). Yalnızca
+  /// telefonun montajı ve ileri yönü kalibre edildiyse hesaplanır.
+  final double? longitudinalAccel;
+  final double? lateralAccel;
   final PhoneGpsFix? fix;
 
   /// Konum erişimi; henüz sorulmadıysa null.
@@ -92,9 +101,16 @@ class PhoneLiveData {
 /// dönüş hızı (sapma hızı) montajdan bağımsız hesaplanabilir: düşey yön,
 /// ivmeölçerin süzülmüş (yerçekimi) vektöründen alınır.
 class PhoneSensorProvider implements SensorProvider {
-  PhoneSensorProvider(this._source);
+  PhoneSensorProvider(
+    this._source, {
+    this.calibration = const CalibrationProfile(),
+  });
 
   final PhoneSensorSource _source;
+
+  /// Montaj kalibrasyonu. Jiroskop sapması ölçüldüyse dönüş hızından
+  /// çıkarılır; ileri yön ölçüldüyse boyuna / yanal ivme hesaplanır.
+  CalibrationProfile calibration;
 
   static const String imuId = 'phone_imu';
   static const String gpsId = 'phone_gps';
@@ -155,6 +171,8 @@ class PhoneSensorProvider implements SensorProvider {
     accel: _accel,
     gyro: _gyro,
     yawRate: _yawRate(),
+    longitudinalAccel: _vehicleAccel()?.longitudinal,
+    lateralAccel: _vehicleAccel()?.lateral,
     fix: _fix,
     location: _location,
   );
@@ -231,12 +249,21 @@ class PhoneSensorProvider implements SensorProvider {
 
   /// Düşey eksen etrafındaki dönüş hızı; ivmeölçer veya jiroskop yoksa null.
   double? _yawRate() {
-    final g = _gravity, w = _gyro;
-    if (g == null || w == null) return null;
+    final g = _gravity, raw = _gyro;
+    if (g == null || raw == null) return null;
+    final bias = calibration.gyroBias;
+    final w = bias == null ? raw : raw.minus(bias);
     final n = math.sqrt(g.x * g.x + g.y * g.y + g.z * g.z);
     // Serbest düşüş veya bozuk ölçüm: düşey yön güvenilir değil.
     if (n < 5 || n > 15) return null;
     return (w.x * g.x + w.y * g.y + w.z * g.z) / n;
+  }
+
+  ({double longitudinal, double lateral})? _vehicleAccel() {
+    final a = _accel;
+    return a == null
+        ? null
+        : MountCalibration.vehicleAcceleration(a, calibration);
   }
 
   @override

@@ -114,17 +114,24 @@ void main() {
     expect(loaded.onboardingDone, isTrue);
     expect(loaded.riskConfig.ttcCritical, 1.1);
 
-    expect(
-      (await repo.loadCalibration()).status,
-      CalibrationStatus.notCalibrated,
-    );
+    final empty = await repo.loadCalibration();
+    expect(empty.mountStatus, CalibrationStatus.notCalibrated);
+    expect(empty.gyroBias, isNull);
+    expect(empty.hasCamera, isFalse);
     await repo.saveCalibration(
-      const CalibrationProfile(
-        status: CalibrationStatus.calibrated,
-        gyroBiasZ: 0.01,
+      const CalibrationProfile().withMount(
+        up: (x: 0, y: 1, z: 0),
+        gravity: 9.8,
+        gyroBias: (x: 0, y: 0, z: 0.01),
+        at: DateTime(2026),
       ),
     );
-    expect((await repo.loadCalibration()).gyroBiasZ, 0.01);
+    final back = await repo.loadCalibration();
+    expect(back.gyroBias!.z, 0.01);
+    expect(back.mountUp!.y, 1);
+    expect(back.mountStatus, CalibrationStatus.estimated);
+    expect(back.mountCalibratedAt, DateTime(2026));
+    expect(back.mountForward, isNull);
   });
 
   test('senaryolar kaydedilir ve silinir', () async {

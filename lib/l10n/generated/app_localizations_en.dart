@@ -1639,7 +1639,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get phoneMountNote =>
-      'The phone\'s mounting angle is not calibrated; acceleration and rotation values are in device axes.';
+      'The phone\'s forward direction is not calibrated; acceleration and gyroscope values are in device axes. It can be measured in the calibration center.';
 
   @override
   String vec3Value(String x, String y, String z) {
@@ -1934,6 +1934,234 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hlthRefresh => 'Refresh';
+
+  @override
+  String get layNote =>
+      'Drag a sensor on the drawing or edit it with the controls below. On the drawing +X (forward) is up and +Y (left) is left.';
+
+  @override
+  String get layBuiltIn =>
+      'The layout of built-in profiles cannot be changed. Create a copy to edit it.';
+
+  @override
+  String get layMakeCopy => 'Create editable copy';
+
+  @override
+  String get layAdd => 'Add sensor';
+
+  @override
+  String get layResetAuto => 'Back to automatic layout';
+
+  @override
+  String get layResetConfirm =>
+      'All manual layout changes will be discarded and sensors will be derived from the vehicle dimensions again.';
+
+  @override
+  String get layAuto =>
+      'Layout is derived automatically from the vehicle dimensions';
+
+  @override
+  String get layManual => 'Layout was edited manually';
+
+  @override
+  String get layUnsaved => 'There are unsaved changes';
+
+  @override
+  String get layNoSelection => 'Select a sensor to edit it.';
+
+  @override
+  String get layName => 'Name';
+
+  @override
+  String get layPosX => 'Longitudinal position (X, forward +)';
+
+  @override
+  String get layPosY => 'Lateral position (Y, left +)';
+
+  @override
+  String get layHeight => 'Height above ground';
+
+  @override
+  String get layYaw => 'Facing direction (0° forward, left +)';
+
+  @override
+  String get layFov => 'Field of view';
+
+  @override
+  String get layMaxRange => 'Maximum range';
+
+  @override
+  String get layEnabled => 'Enabled';
+
+  @override
+  String layNewName(String n, String type) {
+    return '$type $n';
+  }
+
+  @override
+  String get layCoverage => 'Zone coverage';
+
+  @override
+  String get layCoverageNote =>
+      'Geometric only: sensor position, direction, field of view and range are used. Occlusion by the body or trailer and real detection performance are not included.';
+
+  @override
+  String layZoneLabel(String kind, String side) {
+    return '$kind · $side';
+  }
+
+  @override
+  String layErrDuplicate(String name) {
+    return '$name: duplicate sensor id';
+  }
+
+  @override
+  String get layErrName => 'A sensor has an empty name';
+
+  @override
+  String layErrNumber(String name) {
+    return '$name: invalid number';
+  }
+
+  @override
+  String layErrOutside(String name) {
+    return '$name: outside the vehicle body';
+  }
+
+  @override
+  String layErrHeight(String name) {
+    return '$name: height exceeds the vehicle height';
+  }
+
+  @override
+  String layErrFov(String name) {
+    return '$name: field of view must be within 0–360°';
+  }
+
+  @override
+  String layErrRange(String name) {
+    return '$name: inconsistent range values';
+  }
+
+  @override
+  String layErrRate(String name) {
+    return '$name: rate must be greater than zero';
+  }
+
+  @override
+  String get calNote =>
+      'Calibration values are filled only when these steps are performed; anything not done stays \"not calibrated\". The procedures have not been verified in a real vehicle.';
+
+  @override
+  String get calMountTitle => 'Phone mounting';
+
+  @override
+  String get calStationary => 'Calibrate while stationary';
+
+  @override
+  String get calStationaryHint =>
+      'Start while the vehicle is stopped and the phone is fixed in its holder. Do not touch the phone for 3 seconds. Tilt and gyroscope bias are measured.';
+
+  @override
+  String get calForward => 'Learn forward direction';
+
+  @override
+  String get calForwardHint =>
+      'A passenger should start this while the vehicle accelerates steadily in a straight line. The direction of the 3-second mean acceleration is taken as \"forward\". The driver must not operate the phone while driving.';
+
+  @override
+  String get calCapturing => 'Measuring…';
+
+  @override
+  String get calStatus => 'Status';
+
+  @override
+  String get calTilt => 'Screen angle from vertical';
+
+  @override
+  String get calRoll => 'Sideways roll';
+
+  @override
+  String get calGravity => 'Measured gravity';
+
+  @override
+  String get calGyroBias => 'Gyroscope bias';
+
+  @override
+  String get calForwardState => 'Forward direction';
+
+  @override
+  String get calForwardKnown => 'Measured';
+
+  @override
+  String get calForwardUnknown =>
+      'Not measured — longitudinal / lateral acceleration is not computed';
+
+  @override
+  String get calMeasuredAt => 'Measured at';
+
+  @override
+  String calDegPerSec(String value) {
+    return '$value °/s';
+  }
+
+  @override
+  String calAccelValue(String value) {
+    return '$value m/s²';
+  }
+
+  @override
+  String get calResetMount => 'Clear mounting calibration';
+
+  @override
+  String get calFailNoSamples =>
+      'Not enough sensor data arrived. The device needs an accelerometer and a gyroscope.';
+
+  @override
+  String get calFailMoving =>
+      'The phone moved during the measurement. Fix it in place and try again.';
+
+  @override
+  String get calFailGravity =>
+      'Measured gravity is outside the expected range; the accelerometer does not look reliable.';
+
+  @override
+  String get calFailWeak =>
+      'Horizontal acceleration is too weak. Try while the vehicle is clearly accelerating.';
+
+  @override
+  String get calDone => 'Calibration saved';
+
+  @override
+  String get calCameraTitle => 'Camera position';
+
+  @override
+  String get calCameraHint =>
+      'Measure and enter where the phone camera sits on the vehicle. If not entered, an assumption is used: at the rear, centred, facing backwards.';
+
+  @override
+  String get calAssumed => 'ASSUMED';
+
+  @override
+  String get calUserEntered => 'USER ENTERED';
+
+  @override
+  String get calCameraFov => 'Horizontal field of view';
+
+  @override
+  String get calCameraSave => 'Save camera position';
+
+  @override
+  String get calCameraReset => 'Back to assumption';
+
+  @override
+  String get phoneLongAccel => 'Longitudinal acceleration (forward +)';
+
+  @override
+  String get phoneLatAccel => 'Lateral acceleration (left +)';
+
+  @override
+  String get phoneNeedsForward => 'forward direction not calibrated';
 
   @override
   String moreComingPhase(String phase) {
